@@ -1,10 +1,16 @@
 /* Univers Syntropie — beta. Application navigateur.
-   Un espace unique et continu : les écritures d'Écritures en
-   Recherche 1 habitent l'espace comme un tout et circulent en lui,
-   les images des archives résonnent tout autour. Scène A-Frame
-   construite depuis la logique partagée (logique.js), état persisté
+   Un grand espace unique et continu : les poésies de Jackson
+   Cardoso Leite circulent en résonance vibratile parmi plus de
+   trois cents images des archives, composées en séries, en anneau
+   et en labyrinthe. Scène A-Frame construite depuis la logique
+   partagée (logique.js) et les données (donnees.js), état persisté
    en localStorage, dialogue adossé au pack de connaissances du
-   concierge épistémique (data/connaissances.json). */
+   concierge épistémique (data/connaissances.json).
+
+   Chargement progressif : la porte, le hub, l'anneau, les séries
+   proches et les écritures arrivent dès l'ouverture ; les panneaux
+   lointains et le labyrinthe complètent la scène juste après, pour
+   garder le premier affichage léger. */
 (function () {
   "use strict";
   var L = window.UniversLogique;
@@ -21,65 +27,99 @@
   function temps() { return (Date.now() - DEBUT) / 1000; }
 
   function echap(s) { return String(s).replace(/"/g, "&quot;"); }
+  function vers(s) { return String(s).replace(/\n/g, "<br>"); }
 
-  /* ---------- Construction de la scène : un espace unique ---------- */
+  var PLACEMENTS = L.placementsImages();
+
+  function panneauImage(p, vibrant) {
+    var h = 2.1 * p.echelle, w = h * 1.35;
+    var anim = vibrant
+      ? ' animation="property: scale; dir: alternate; dur: 2600; loop: true; easing: easeInOutSine; to: 1.03 1.03 1.03"' +
+        ' animation__lum="property: material.opacity; dir: alternate; dur: 2600; loop: true; easing: easeInOutSine; to: 0.82"'
+      : ' animation="property: position; dir: alternate; dur: ' + (5600 + (p.x * 7 % 5) * 600) + '; loop: true; easing: easeInOutSine; to: ' +
+        p.x + " " + (p.y + 0.35).toFixed(2) + " " + p.z + '"';
+    return '<a-plane src="assets/img/' + p.fichier + '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) + '"' +
+      ' position="' + p.x + " " + p.y + " " + p.z + '" rotation="0 ' + p.rotationY + ' 0"' +
+      ' material="side: double; opacity: 0.95"' + anim + "></a-plane>";
+  }
+
+  /* ---------- Construction de la scène : un grand espace unique ---------- */
   function construireScene() {
     var conteneur = document.getElementById("scene-conteneur");
     var html = "";
-    html += '<a-scene fog="type: linear; color: #0b1026; near: 20; far: 78" background="color: #0b1026">';
+    html += '<a-scene fog="type: linear; color: #0b1026; near: 25; far: 150" background="color: #0b1026">';
     html += '<a-sky color="#101736"></a-sky>';
-    html += '<a-entity light="type: ambient; intensity: 0.8"></a-entity>';
-    html += '<a-entity light="type: directional; intensity: 0.9" position="6 12 4"></a-entity>';
-    html += '<a-circle radius="32" rotation="-90 0 0" color="#141a33" position="0 0 0"></a-circle>';
-    html += '<a-ring radius-inner="19.4" radius-outer="19.62" rotation="-90 0 0" color="#3a6ea5" position="0 0.02 0"></a-ring>';
-    html += '<a-ring radius-inner="9.8" radius-outer="9.95" rotation="-90 0 0" color="#2a3a63" position="0 0.02 0"></a-ring>';
+    html += '<a-entity light="type: ambient; intensity: 0.85"></a-entity>';
+    html += '<a-entity light="type: directional; intensity: 0.9" position="10 18 6"></a-entity>';
+    html += '<a-circle radius="' + L.ESPACE.rayon + '" rotation="-90 0 0" color="#141a33" position="0 0 0"></a-circle>';
 
-    /* Anneau de résonance : 16 images des archives en panorama intérieur */
-    for (var p = 0; p < 16; p++) {
-      var pa = p * (360 / 16) * Math.PI / 180;
-      var px = 29 * Math.cos(pa), pz = -29 * Math.sin(pa);
-      html += '<a-plane src="assets/img/' + L.IMAGES[p] + '" width="10.5" height="6.6" position="' + px.toFixed(1) + ' 3.6 ' + pz.toFixed(1) + '" look-at="0 3.6 0" material="side: double; opacity: 0.92"></a-plane>';
-    }
-
-    /* Panneaux d'images répartis dans tout l'espace : les 32 autres
-       images flottent à des rayons et des hauteurs variés, en lente
-       pulsation verticale. */
-    for (var q = 16; q < L.IMAGES.length; q++) {
-      var qa = (q * 137.5) % 360 * Math.PI / 180;
-      var qr = 6.5 + ((q * 29) % 17);
-      var qx = qr * Math.cos(qa), qz = -qr * Math.sin(qa);
-      var qy = 1.7 + (q % 5) * 0.85;
-      var haut = 1.9 + (q % 3) * 0.5;
-      html += '<a-plane src="assets/img/' + L.IMAGES[q] + '" width="' + (haut * 1.35).toFixed(2) + '" height="' + haut.toFixed(2) + '"' +
-        ' position="' + qx.toFixed(1) + ' ' + qy.toFixed(2) + ' ' + qz.toFixed(1) + '" look-at="0 ' + qy.toFixed(2) + ' 0" material="side: double; opacity: 0.95"' +
-        ' animation="property: position; dir: alternate; dur: ' + (5200 + (q % 6) * 700) + '; loop: true; easing: easeInOutSine; to: ' +
-        qx.toFixed(1) + ' ' + (qy + 0.45).toFixed(2) + ' ' + qz.toFixed(1) + '"></a-plane>';
-    }
+    /* Séparabilités : anneaux au sol, arcs de cloisons basses, seuils */
+    L.SEPARATIONS.anneaux.forEach(function (r) {
+      html += '<a-ring radius-inner="' + (r - 0.12) + '" radius-outer="' + r + '" rotation="-90 0 0" color="#2a3a63" position="0 0.02 0"></a-ring>';
+    });
+    L.SEPARATIONS.arcs.forEach(function (arc) {
+      html += '<a-cylinder radius="' + arc.rayon + '" height="' + arc.hauteur + '" open-ended="true"' +
+        ' theta-start="' + arc.debut + '" theta-length="' + arc.longueur + '"' +
+        ' position="0 ' + (arc.hauteur / 2) + ' 0" material="color: #22304f; side: double; opacity: 0.55; transparent: true"></a-cylinder>';
+    });
+    L.SEPARATIONS.seuils.forEach(function (s) {
+      var a = s.angle * Math.PI / 180;
+      var x = s.rayon * Math.cos(a), z = -s.rayon * Math.sin(a);
+      html += '<a-box width="0.5" height="3.4" depth="0.5" position="' + x.toFixed(1) + ' 1.7 ' + z.toFixed(1) + '" color="#3a6ea5"></a-box>';
+    });
 
     /* Hub central : socle de l'entité */
     html += '<a-cylinder radius="2.2" height="0.35" position="0 0.17 0" color="#1d2547"></a-cylinder>';
     html += '<a-entity id="avatar3d" position="0 1.9 0"></a-entity>';
-    html += '<a-text value="UNIVERS SYNTROPIE" align="center" color="#cfe3f5" width="14" position="0 5.6 0" look-at="[camera]"></a-text>';
+    html += '<a-text value="UNIVERS SYNTROPIE" align="center" color="#cfe3f5" width="16" position="0 6.2 0" look-at="[camera]"></a-text>';
 
-    /* Les écritures circulantes : chaque fragment dérive autour du
-       centre sur sa propre orbite (entité parente en rotation lente,
-       sens et durée propres), lisible en s'approchant. */
+    /* Première couche : anneau, séries et images libres */
+    html += '<a-entity id="couche-images"></a-entity>';
+    /* Seconde couche (chargement progressif) : le labyrinthe vibrant */
+    html += '<a-entity id="couche-labyrinthe"></a-entity>';
+
+    /* Les écritures : les poésies circulent dans tout l'espace, en
+       pulsation douce — la résonance vibratile. */
     L.ECRITURES.forEach(function (e) {
       var duree = Math.round(360 / Math.abs(e.vitesse) * 1000);
       var arrivee = e.vitesse >= 0 ? e.angle + 360 : e.angle - 360;
       html += '<a-entity rotation="0 ' + e.angle + ' 0" animation="property: rotation; from: 0 ' + e.angle + ' 0; to: 0 ' + arrivee + ' 0; dur: ' + duree + '; loop: true; easing: linear">';
       html += '<a-entity position="' + e.rayon + ' ' + e.hauteur + ' 0" rotation="0 -90 0">';
-      html += '<a-plane width="6.4" height="2.5" color="#101736" material="opacity: 0.66; transparent: true; side: double"></a-plane>';
-      html += '<a-text value="' + echap(e.titre.toUpperCase()) + '" align="center" color="#f0d48a" width="6" position="0 0.72 0.02"></a-text>';
-      html += '<a-text value="' + echap(e.texte) + '" align="center" color="#e8eef7" width="5.6" position="0 -0.28 0.02"></a-text>';
-      html += '<a-sphere radius="0.09" position="0 -1.05 0" color="#7fb2d9" material="emissive: #7fb2d9; emissiveIntensity: 0.9"></a-sphere>';
+      html += '<a-plane width="7.2" height="2.9" color="#101736" material="opacity: 0.62; transparent: true; side: double"' +
+        ' animation="property: scale; dir: alternate; dur: 2600; delay: ' + Math.round(e.phase * 2600) + '; loop: true; easing: easeInOutSine; to: 1.04 1.04 1.04"></a-plane>';
+      html += '<a-text value="' + echap(e.texte) + '" align="center" color="#e8eef7" width="6.4" position="0 0.18 0.02"></a-text>';
+      html += '<a-text value="' + echap("— " + e.poeme) + '" align="center" color="#f0d48a" width="5.4" position="0 -1.12 0.02"></a-text>';
+      html += '<a-sphere radius="0.09" position="0 -1.32 0" color="#7fb2d9" material="emissive: #7fb2d9; emissiveIntensity: 0.9"' +
+        ' animation="property: scale; dir: alternate; dur: 1300; delay: ' + Math.round(e.phase * 1300) + '; loop: true; easing: easeInOutSine; to: 1.5 1.5 1.5"></a-sphere>';
       html += '</a-entity></a-entity>';
     });
 
+    /* Légendes discrètes des séries : un petit texte au pied de la
+       première image de chaque série composée. */
+    L.SERIES.forEach(function (s) {
+      var p = PLACEMENTS.find(function (x) { return x.serie === s.id; });
+      if (!p) return;
+      html += '<a-text value="' + echap(s.theme) + '" align="center" color="#8fa8c8" width="7" position="' +
+        p.x + " 0.55 " + p.z + '" rotation="0 ' + p.rotationY + ' 0"></a-text>';
+    });
+
     /* Joueur */
-    html += '<a-entity id="rig" position="0 0 11"><a-camera wasd-controls="acceleration: 22" look-controls="pointerLockEnabled: false"><a-cursor color="#cfe3f5"></a-cursor></a-camera></a-entity>';
+    html += '<a-entity id="rig" position="0 0 13"><a-camera wasd-controls="acceleration: 30" look-controls="pointerLockEnabled: false"><a-cursor color="#cfe3f5"></a-cursor></a-camera></a-entity>';
     html += "</a-scene>";
     conteneur.innerHTML = html;
+
+    /* Couche 1 : toutes les images hors labyrinthe */
+    var couche = document.getElementById("couche-images");
+    couche.innerHTML = PLACEMENTS.filter(function (p) { return p.role !== "labyrinthe"; })
+      .map(function (p) { return panneauImage(p, false); }).join("");
+
+    /* Couche 2 : le labyrinthe, juste après le premier affichage */
+    setTimeout(function () {
+      var lab = document.getElementById("couche-labyrinthe");
+      if (!lab) return;
+      lab.innerHTML = PLACEMENTS.filter(function (p) { return p.role === "labyrinthe"; })
+        .map(function (p) { return panneauImage(p, true); }).join("");
+    }, 900);
   }
 
   function rendreAvatar() {
@@ -104,12 +144,13 @@
     var total = L.ECRITURES.length;
     var niv = L.niveauPour(etat.ecrituresRencontrees.length);
     hud.innerHTML = "<strong>" + etat.entite.nom + "</strong> · entité " + etat.entite.element +
-      " · niveau d'articulation : <strong>" + niv + "</strong> (" + etat.ecrituresRencontrees.length + "/" + total + " écritures rencontrées)";
+      " · niveau d'articulation : <strong>" + niv + "</strong> (" + etat.ecrituresRencontrees.length + "/" + total + " poésies rencontrées)";
     document.getElementById("barre-niveau").style.width = (etat.ecrituresRencontrees.length / total * 100) + "%";
     var liste = document.getElementById("liste-ecritures");
     liste.innerHTML = L.ECRITURES.map(function (e) {
       var fait = etat.ecrituresRencontrees.indexOf(e.id) !== -1;
-      return '<li class="' + (fait ? "fait" : "") + '"><span>' + (fait ? "✓" : "○") + " " + e.titre + '</span>' +
+      var apercu = e.texte.split("\n")[0];
+      return '<li class="' + (fait ? "fait" : "") + '"><span>' + (fait ? "✓" : "○") + " " + e.poeme + " — " + apercu + '</span>' +
         '<button data-rejoindre="' + e.id + '">Rejoindre</button></li>';
     }).join("");
     liste.querySelectorAll("[data-rejoindre]").forEach(function (b) {
@@ -122,9 +163,8 @@
     if (!e) return;
     var pos = L.positionEcriture(e, temps());
     var rig = document.getElementById("rig");
-    /* se placer à 3,4 unités de l'écriture, côté centre */
     var d = Math.hypot(pos.x, pos.z) || 1;
-    var rx = pos.x - (pos.x / d) * 3.4, rz = pos.z - (pos.z / d) * 3.4;
+    var rx = pos.x - (pos.x / d) * 3.6, rz = pos.z - (pos.z / d) * 3.6;
     rig.setAttribute("position", rx.toFixed(1) + " 0 " + rz.toFixed(1));
   }
 
@@ -132,10 +172,10 @@
     etat.ecritureProche = e.id;
     var p = document.getElementById("panneau-ecriture");
     var fait = etat.ecrituresRencontrees.indexOf(e.id) !== -1;
-    p.innerHTML = "<h3>" + e.titre + "</h3><p>" + e.texte + "</p>" +
+    p.innerHTML = "<h3>" + e.poeme + "</h3><p class='fragment'>" + vers(e.texte) + "</p>" +
       "<p class='source'>Source : " + e.source + "</p>" +
-      (fait ? "<p class='validee'>Écriture rencontrée — elle résonne dans ton parcours.</p>"
-            : "<p>Cette écriture circule dans l'espace ; ta proximité la fait entrer dans ton journal.</p>") +
+      (fait ? "<p class='validee'>Poésie rencontrée — elle résonne dans ton parcours.</p>"
+            : "<p>Ce fragment circule dans l'espace ; ta proximité le fait entrer dans ton journal.</p>") +
       '<button id="btn-fermer-ecriture" class="secondaire">Fermer</button>';
     p.classList.remove("cache");
     document.getElementById("btn-fermer-ecriture").addEventListener("click", function () { p.classList.add("cache"); });
@@ -152,13 +192,13 @@
       var d = Math.hypot(pos.x - c.x, pos.z - c.z);
       if (d < dMin) { dMin = d; proche = e; }
     });
-    if (proche && dMin < 3.4) {
+    if (proche && dMin < 3.6) {
       if (etat.ecrituresRencontrees.indexOf(proche.id) === -1) {
         L.rencontrerEcriture(etat, proche.id);
         sauver(); majHud();
       }
       if (etat.ecritureProche !== proche.id) ouvrirEcriture(proche);
-    } else if (etat.ecritureProche && dMin >= 4.2) {
+    } else if (etat.ecritureProche && dMin >= 4.4) {
       etat.ecritureProche = null;
       document.getElementById("panneau-ecriture").classList.add("cache");
     }
@@ -231,3 +271,4 @@
     document.getElementById("champ-question").addEventListener("keydown", function (e) { if (e.key === "Enter") poserQuestion(); });
   });
 })();
+

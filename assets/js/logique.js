@@ -1,16 +1,21 @@
 /* Univers Syntropie — logique pure (navigateur et tests Node).
-   Génération d'entité transsubjective, écritures circulantes dans
-   un espace unique et continu, niveaux d'articulation et recherche
-   dans le pack de connaissances du concierge épistémique
-   (même principe TF-IDF que son widget).
+   Génération d'entité transsubjective, poésies de Jackson Cardoso
+   Leite en circulation vibratile dans un grand espace unique,
+   séries d'images des archives, labyrinthe d'images en résonance
+   vibratile, niveaux d'articulation et recherche dans le pack de
+   connaissances du concierge épistémique (même principe TF-IDF
+   que son widget).
 
-   Les écritures portent des fragments et des titres issus des
-   matériaux de Jackson : le whiteboard Canva « Écritures de
-   Recherche 1 » (design DAHYoK1U9ZE) et le portfolio « Travaux
-   Bidimensionnels — Syntropie » (Écritures en Recherche 1,
-   08/10/2026). Chaque écriture cite sa source. */
+   Les écritures sont de véritables poésies : chaque fragment vient
+   d'un poème du blog public de Jackson (étiquette Poésie), cité
+   comme source. Les données (fragments, images, séries) vivent
+   dans donnees.js, généré depuis les sources. */
 (function (racine) {
   "use strict";
+
+  var D = (typeof UniversDonnees !== "undefined") ? UniversDonnees
+    : (typeof require !== "undefined" ? require("./donnees.js") : null);
+  if (!D) throw new Error("UniversDonnees introuvable : charger donnees.js avant logique.js");
 
   var ELEMENTS = {
     eau:     { forme: "sphere",    syllabes: ["Ond", "Mar", "Flu", "Ner"],  matiereDefaut: "verre" },
@@ -33,76 +38,87 @@
     continu:{ dureeRotation: 14000, dureePulsation: 3200 }
   };
 
-  var SRC_CANVA = "Whiteboard « Écritures de Recherche 1 » — Canva";
-  var SRC_PORTFOLIO = "Travaux Bidimensionnels — Syntropie (Écritures en Recherche 1)";
+  /* ---------- Géométrie du grand espace ----------
+     Un espace unique et continu, de rayon 60, traversé par des
+     séparabilités : anneaux au sol, arcs de cloisons basses, seuils
+     de piliers, et un labyrinthe d'images dans un secteur. */
+  var ESPACE = { rayon: 60, hauteurMax: 9 };
 
-  /* Les écritures qui habitent l'espace comme un tout et circulent
-     en lui. rayon : distance au centre ; angle : position initiale
-     (degrés) ; vitesse : dérive angulaire (degrés/seconde, le signe
-     donne le sens) ; hauteur : altitude du fragment. */
-  var ECRITURES_BRUTES = [
-    /* — Titres d'œuvres du portfolio Travaux Bidimensionnels — */
-    { id: "geopolitique", titre: "Géopolitique",
-      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
-    { id: "sante-guerison", titre: "Santé, guérison, synergie et diversité",
-      texte: "Œuvre en MS Paint.", source: SRC_PORTFOLIO },
-    { id: "resonances-morphiques", titre: "Résonances Morphiques",
-      texte: "Stylo sur papier — pièce originale.", source: SRC_PORTFOLIO },
-    { id: "noise", titre: "Noise",
-      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
-    { id: "eclaboussures", titre: "Éclaboussures",
-      texte: "Œuvre sous Photoshop.", source: SRC_PORTFOLIO },
-    { id: "lotus-sacree", titre: "Lotus Sacrée",
-      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
-    { id: "scenarios-en-reseau", titre: "Scénarios en réseau",
-      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
-    { id: "structure-de-repetition", titre: "Quatre essais sur la structure de répétition",
-      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
-    /* — Fragments du whiteboard Écritures de Recherche 1 — */
-    { id: "champs-morphiques", titre: "Champs morphiques",
-      texte: "Champs énergétiques, morphiques, gravitationnels et vibrationnels.",
-      source: SRC_CANVA },
-    { id: "rythme-harmonie-melodie", titre: "Rythme · Harmonie · Mélodie",
-      texte: "Modulation, répétition, transposition, juxtaposition.",
-      source: SRC_CANVA },
-    { id: "subjectivite-polyphonique", titre: "Subjectivité polyphonique",
-      texte: "Pulsion, affection, cognition — champs de virtualités, tentacularité.",
-      source: SRC_CANVA },
-    { id: "pensee-rhizomatique", titre: "Pensée rhizomatique",
-      texte: "Racines et parcours ; connexions, intégrations.",
-      source: SRC_CANVA },
-    { id: "trame", titre: "Trame",
-      texte: "Relais de narratives morphiques-sémiotiques transversales : enfilage, feutrage, emmêlement, suivi, tri.",
-      source: SRC_CANVA },
-    { id: "syntropie", titre: "Syntropie",
-      texte: "Harmonie, synergie, gestion, durabilité, bien-vivre.",
-      source: SRC_CANVA },
-    { id: "devenir-flux", titre: "Devenir-flux",
-      texte: "Devenir-flux d'intensités vibratiles, cosmiques, dans un paysage morphique.",
-      source: SRC_CANVA },
-    { id: "creer-un-monde", titre: "Créer un monde",
-      texte: "Créer c'est remplir un monde avec des images, et alors les synergiser avec la théorie ; les images se transforment en quelque chose de vivant, et nous continuons à les nourrir.",
-      source: SRC_CANVA },
-    { id: "futurabilite", titre: "Futurabilité(s)",
-      texte: "Hybridations humain-machine-organismes ; imaginaires post-cybernétiques.",
-      source: SRC_CANVA },
-    { id: "resonance-morphique", titre: "Résonance morphique",
-      texte: "Production de réalités multiversiques ; mundifications — créer des mondes.",
-      source: SRC_CANVA }
-  ];
+  var SEPARATIONS = {
+    anneaux: [14, 26, 40, 52],
+    arcs: [
+      { rayon: 20, debut: 15,  longueur: 70,  hauteur: 1.1 },
+      { rayon: 20, debut: 130, longueur: 55,  hauteur: 1.1 },
+      { rayon: 33, debut: 300, longueur: 80,  hauteur: 1.3 },
+      { rayon: 33, debut: 60,  longueur: 45,  hauteur: 1.3 },
+      { rayon: 46, debut: 170, longueur: 65,  hauteur: 1.5 },
+      { rayon: 46, debut: 285, longueur: 50,  hauteur: 1.5 }
+    ],
+    seuils: [
+      { angle: 100, rayon: 26 }, { angle: 232, rayon: 26 },
+      { angle: 18,  rayon: 40 }, { angle: 322, rayon: 40 }
+    ]
+  };
 
-  var ECRITURES = ECRITURES_BRUTES.map(function (e, i) {
+  /* Labyrinthe d'images : plan en grille lu ligne par ligne.
+     « # » = panneau d'image à hauteur de regard, « · » = passage,
+     « E » = entrée du parcours. Le plan se place dans un secteur
+     de l'espace (origine polaire), tourné vers le centre. */
+  var LABYRINTHE = {
+    cellule: 4.2,
+    origine: { angle: 208, rayon: 30 },
+    plan: [
+      "#·#·#·#·#·#",
+      "#·#·····#·#",
+      "#·##·##·#·#",
+      "#····#··#·#",
+      "#·#·#·#·#·#",
+      "#·#·······#",
+      "#·##·###·##",
+      "#·········#",
+      "#####E#####"
+    ]
+  };
+
+  function positionsLabyrinthe() {
+    var o = LABYRINTHE.origine;
+    var a0 = o.angle * Math.PI / 180;
+    var ox = o.rayon * Math.cos(a0), oz = -o.rayon * Math.sin(a0);
+    var lignes = LABYRINTHE.plan.length, cols = LABYRINTHE.plan[0].length;
+    var murs = [], entree = null, k = 0;
+    for (var r = 0; r < lignes; r++) {
+      for (var c = 0; c < cols; c++) {
+        var car = LABYRINTHE.plan[r].charAt(c);
+        var lx = (c - (cols - 1) / 2) * LABYRINTHE.cellule;
+        var lz = (r - (lignes - 1) / 2) * LABYRINTHE.cellule;
+        /* rotation du repère local pour ouvrir le labyrinthe vers le centre */
+        var rot = -a0 + Math.PI;
+        var x = ox + lx * Math.cos(rot) - lz * Math.sin(rot);
+        var z = oz + lx * Math.sin(rot) + lz * Math.cos(rot);
+        if (car === "#") { murs.push({ x: x, z: z, rotationY: -rot * 180 / Math.PI, ordre: k++ }); }
+        if (car === "E") { entree = { x: x, z: z }; }
+      }
+    }
+    return { murs: murs, entree: entree };
+  }
+
+  /* ---------- Écritures : les poésies en circulation vibratile ----------
+     Chaque fragment reçoit une orbite dans tout l'espace (rayon
+     10 à 54, hauteur 2 à 8,6) et une phase de pulsation propre :
+     la résonance vibratile les fait battre doucement, en phase
+     décalée les unes des autres. */
+  var ECRITURES = D.ECRITURES_BRUTES.map(function (e, i) {
     return {
-      id: e.id, titre: e.titre, texte: e.texte, source: e.source,
-      rayon: 9 + ((i * 37) % 13),
-      angle: Math.round(i * (360 / ECRITURES_BRUTES.length) + (i % 3) * 7),
-      vitesse: (i % 2 === 0 ? 1 : -1) * (1.1 + (i % 4) * 0.35),
-      hauteur: 2.1 + (i % 5) * 0.55
+      id: e.id, poeme: e.poeme, texte: e.texte,
+      source: "Poème « " + e.poeme + " » — blog de Jackson Cardoso Leite",
+      rayon: 10 + ((i * 41) % 45),
+      angle: Math.round(i * (360 / D.ECRITURES_BRUTES.length) + (i % 5) * 4.3),
+      vitesse: (i % 2 === 0 ? 1 : -1) * (0.55 + (i % 5) * 0.22),
+      hauteur: 2 + (i % 9) * 0.8,
+      phase: (i % 12) / 12
     };
   });
 
-  /* Position d'une écriture à l'instant t (secondes) : la dérive
-     angulaire la fait circuler autour du centre de l'espace. */
   function positionEcriture(ecriture, tSecondes) {
     var a = (ecriture.angle + ecriture.vitesse * tSecondes) * Math.PI / 180;
     return {
@@ -112,25 +128,103 @@
     };
   }
 
-  /* Les 48 images des archives qui résonnent autour de l'espace :
-     série Résonances (espace-res), premières expériences visuelles
-     (espace-vis) et images du whiteboard Écritures de Recherche 1
-     (espace-01 à espace-28, extraites des 1 944 images du Canva). */
-  var IMAGES = [];
-  (function () {
-    var i, n;
-    for (i = 1; i <= 10; i++) { n = String(i).padStart(2, "0"); IMAGES.push("espace-res-" + n + ".jpg"); }
-    for (i = 1; i <= 10; i++) { n = String(i).padStart(2, "0"); IMAGES.push("espace-vis-" + n + ".jpg"); }
-    for (i = 1; i <= 28; i++) { n = String(i).padStart(2, "0"); IMAGES.push("espace-" + n + ".jpg"); }
-  })();
+  /* Pulsation de la résonance vibratile : valeur 0..1, période
+     commune de 5,2 s, phase propre à chaque écriture et à chaque
+     panneau du labyrinthe. */
+  function pulsation(phase, tSecondes) {
+    return 0.5 + 0.5 * Math.sin(2 * Math.PI * (tSecondes / 5.2 + phase));
+  }
 
-  /* Niveaux d'articulation : seuils recalculés sur les 18 écritures
-     rencontrées. */
+  /* ---------- Images : placements dans l'espace ----------
+     Chaque image reçoit un placement déterministe : les séries se
+     composent (grille, arc, spirale, constellation), le labyrinthe
+     suit son plan, l'anneau entoure l'espace, les images libres se
+     répartissent en spirale d'or. Les échelles varient de 0,55
+     (petits travaux) à 2,9 (grands travaux). */
+  var ECHELLES = [0.55, 0.8, 1, 1.3, 1.7, 2.2, 2.9];
+
+  function placementsImages() {
+    var parFichier = {};
+    D.IMAGES.forEach(function (im) { parFichier[im.fichier] = im; });
+    var sortie = [];
+    function borne(x, z) {
+      var d = Math.hypot(x, z);
+      if (d > 57) { x = x * 57 / d; z = z * 57 / d; }
+      return [x, z];
+    }
+    function pousse(im, x, z, y, rotationY) {
+      var idx = sortie.length;
+      var b = borne(x, z);
+      sortie.push({
+        fichier: im.fichier, source: im.source, role: im.role, serie: im.serie,
+        x: Math.round(b[0] * 10) / 10, z: Math.round(b[1] * 10) / 10, y: y,
+        rotationY: Math.round(rotationY * 10) / 10,
+        echelle: ECHELLES[idx % ECHELLES.length]
+      });
+    }
+    /* Anneau de résonance : les images entourent tout l'espace */
+    var anneau = D.IMAGES.filter(function (im) { return im.role === "anneau"; });
+    anneau.forEach(function (im, i) {
+      var a = i * (360 / anneau.length) * Math.PI / 180;
+      pousse(im, 56 * Math.cos(a), -56 * Math.sin(a), 4.6, -i * (360 / anneau.length) + 90);
+    });
+    /* Séries composées, chacune dans son secteur de l'espace */
+    D.SERIES.forEach(function (s, si) {
+      var aC = (si * (360 / D.SERIES.length) + 12) * Math.PI / 180;
+      var rC = 30 + (si % 3) * 7;
+      var cx = rC * Math.cos(aC), cz = -rC * Math.sin(aC);
+      var n = s.images.length;
+      s.images.forEach(function (f, j) {
+        var lx = 0, lz = 0, y = 2.6, rot = -aC * 180 / Math.PI + 90;
+        if (s.composition === "grille") {
+          var col = j % 5, lig = Math.floor(j / 5);
+          lx = (col - 2) * 3.6; lz = lig * 1.2; y = 2.1 + lig * 2.6;
+        } else if (s.composition === "arc") {
+          var aa = (j - (n - 1) / 2) * 0.16;
+          lx = 11 * Math.sin(aa); lz = -11 * (1 - Math.cos(aa)); rot += -aa * 180 / Math.PI; y = 2.8;
+        } else if (s.composition === "spirale") {
+          var as = j * 0.85, rs = 1.6 + j * 0.55;
+          lx = rs * Math.cos(as); lz = rs * Math.sin(as); y = 1.9 + (j % 4) * 0.9; rot = -as * 180 / Math.PI;
+        } else { /* constellation */
+          lx = ((j * 47) % 17) - 8; lz = ((j * 31) % 11) - 5; y = 1.8 + (j % 6) * 1.1;
+        }
+        var rr = -aC + Math.PI / 2;
+        pousse(parFichier[f], cx + lx * Math.cos(rr) - lz * Math.sin(rr),
+               cz + lx * Math.sin(rr) + lz * Math.cos(rr), y, rot);
+      });
+    });
+    /* Labyrinthe : un panneau par mur du plan */
+    var lab = positionsLabyrinthe();
+    var imgLab = D.IMAGES.filter(function (im) { return im.role === "labyrinthe"; });
+    lab.murs.forEach(function (m, i) {
+      var im = imgLab[i % imgLab.length];
+      var b = borne(m.x, m.z);
+      sortie.push({
+        fichier: im.fichier, source: im.source, role: "labyrinthe", serie: null,
+        x: Math.round(b[0] * 10) / 10, z: Math.round(b[1] * 10) / 10, y: 2.5,
+        rotationY: Math.round(m.rotationY * 10) / 10,
+        echelle: 1.55, phase: (i % 12) / 12
+      });
+    });
+    /* Images libres : spirale d'or dans tout l'espace */
+    var libres = D.IMAGES.filter(function (im) { return im.role === "libre"; });
+    libres.forEach(function (im, j) {
+      var a = j * 137.5 * Math.PI / 180;
+      var r = 13 + (j * 1.55) % 40;
+      pousse(im, r * Math.cos(a), -r * Math.sin(a), 1.8 + (j % 7) * 0.95, -j * 137.5 + 90);
+    });
+    return sortie;
+  }
+
+  /* ---------- Progression : la rencontre des poésies ----------
+     Seuils proportionnés au nombre d'écritures : 0 %, 25 %, 55 %,
+     85 % des fragments poétiques rencontrés. */
+  var TOTAL = ECRITURES.length;
   var NIVEAUX = [
-    { seuil: 0,  nom: "Dialogue" },
-    { seuil: 4,  nom: "Exploration" },
-    { seuil: 10, nom: "Immersion" },
-    { seuil: 16, nom: "Articulation continue" }
+    { seuil: 0, nom: "Dialogue" },
+    { seuil: Math.ceil(TOTAL * 0.25), nom: "Exploration" },
+    { seuil: Math.ceil(TOTAL * 0.55), nom: "Immersion" },
+    { seuil: Math.ceil(TOTAL * 0.85), nom: "Articulation continue" }
   ];
 
   function niveauPour(ecrituresRencontrees) {
@@ -169,9 +263,10 @@
     return { entite: null, ecrituresRencontrees: [], ecritureProche: null };
   }
 
-  /* Migration de l'état persisté : l'ancienne progression par salles
-     laisse place à la rencontre des écritures ; l'entité du
-     participant traverse la migration intacte. */
+  /* Migration de l'état persisté : l'entité traverse intacte ; les
+     rencontres anciennes (titres d'œuvres et fragments du
+     whiteboard) laissent la place aux rencontres de poésies, seuls
+     les identifiants encore présents dans l'espace survivent. */
   function migrerEtat(brut) {
     var etat = nouvelEtat();
     if (!brut || typeof brut !== "object") return etat;
@@ -231,7 +326,10 @@
 
   var api = {
     ELEMENTS: ELEMENTS, MATIERES: MATIERES, RYTHMES: RYTHMES,
-    ECRITURES: ECRITURES, IMAGES: IMAGES, NIVEAUX: NIVEAUX,
+    ECRITURES: ECRITURES, IMAGES: D.IMAGES, SERIES: D.SERIES,
+    ESPACE: ESPACE, SEPARATIONS: SEPARATIONS, LABYRINTHE: LABYRINTHE,
+    positionsLabyrinthe: positionsLabyrinthe, placementsImages: placementsImages,
+    pulsation: pulsation, NIVEAUX: NIVEAUX,
     niveauPour: niveauPour, genererEntite: genererEntite,
     nouvelEtat: nouvelEtat, migrerEtat: migrerEtat,
     rencontrerEcriture: rencontrerEcriture,

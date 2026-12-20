@@ -1,6 +1,6 @@
 # Journal de tests — Univers Syntropie beta
 
-Journal tenu par étapes datées : chaque section décrit l'état du dépôt au moment de sa vérification. La section la plus récente (refonte — espace unique et écritures circulantes) décrit l'état courant.
+Journal tenu par étapes datées : chaque section décrit l'état du dépôt au moment de sa vérification. La section la plus récente (expansion — grand espace, 328 images, 133 poésies en circulation vibratile, labyrinthe) décrit l'état courant.
 
 Vérifications du 20 décembre 2026, en local, avant publication.
 
@@ -62,3 +62,16 @@ Refonte appliquée :
 - Progression : la rencontre des écritures par proximité remplace les quêtes ; niveaux Dialogue (0), Exploration (4), Immersion (10), Articulation continue (16). L'ancien état persisté migre proprement : l'entité traverse, l'ancienne progression disparaît.
 
 Vérifications après refonte : `node tests/test_univers.js` — **32 tests verts, 0 échec** (génération d'entité, absence de structure de salles, écritures et orbites, circulation aller-retour sur un tour complet, 48 images présentes sur disque, progression par rencontres, migration d'état, recherche dans le pack) ; syntaxe des deux scripts vérifiée par `node --check` ; serveur HTTP local (`python3 -m http.server 8932`) — `/`, `assets/css/univers.css`, `assets/js/logique.js`, `assets/js/univers.js`, `data/connaissances.json` et un échantillon d'images anciennes et nouvelles (`espace-01`, `espace-28`, `espace-res-01`, `espace-vis-10`) tous en 200.
+
+## Expansion — grand espace, 328 images, 133 poésies, labyrinthe — 20 décembre 2026
+
+Instructions de Jackson (06:14) : plus de 300 images et plus de 100 écritures en circulation ; un espace plus grand avec des séparabilités entre espaces, des espaces délimités, des sérialités de travaux, des compositions, des travaux grands et petits ; un grand espace à explorer et un labyrinthe d'images en résonance vibratile ; corrections orthographiques autour des textes ; les écritures deviennent de véritables poésies en circulation vibratile autour des résonances morphiques affectives et sensorielles, les titres d'œuvres et descriptions sortent du rôle d'écritures.
+
+Expansion appliquée :
+
+- **Images : 328** copies web (700 px, JPEG qualité 68, ~21,9 Mo au total ; originaux intacts), chacune traçable vers son fichier d'archive `exp-vis-*` : 15 séries composées depuis des suites d'une même planche du Canva (239 panneaux, compositions grille, arc, spirale, constellation — la série *Résonances* rassemble ses 20 dessins de la planche 4), 50 panneaux de labyrinthe (44 images), 24 images en anneau de résonance, 24 images libres en spirale d'or. Échelles de 0,55 à 2,9. Chargement progressif en deux couches (le labyrinthe complète la scène après le premier affichage).
+- **Écritures : 133 fragments poétiques** tirés tels quels des 7 poèmes du blog public de Jackson (étiquette Poésie) : *J'écris à toi* 21, *Processus* 5, *Formation* 8, *La puissance de l'amour* 8, *Rêve* 14, *Que faire avec l'âme ?* 32, *Guérison* 45. Les 18 anciennes écritures (titres d'œuvres et fragments du whiteboard) sortent du rôle d'écritures ; les titres de séries subsistent en légendes discrètes. Correction orthographique simple consignée fragment par fragment dans le document de chantier (Syntropie > IA, dossier 06).
+- **Espace** : rayon porté de 32 à 60 ; séparabilités — 4 anneaux au sol (rayons 14, 26, 40, 52), 6 arcs de cloisons basses (hauteurs 1,1 à 1,5), 4 seuils de piliers ; labyrinthe de 50 murs d'images à hauteur de regard (plan 9 × 11, cellule 4,2, entrée ouverte vers le centre) avec pulsation lumineuse et micro-agrandissement synchronisés (période 5,2 s, phases décalées) ; les poésies pulsent sur la même période et circulent dans tout l'espace, au-dessus et à travers le labyrinthe.
+- **Progression** : seuils recalculés sur les 133 fragments — Dialogue (0), Exploration (34), Immersion (74), Articulation continue (114), soit 0 %, 25 %, 55 %, 85 %. Migration propre de l'état persisté vérifiée par test.
+
+Vérifications après expansion : `node tests/test_univers.js` — **53 tests verts, 0 échec** ; syntaxe des trois scripts vérifiée par `node --check` ; serveur HTTP local (`python3 -m http.server 8931`) — `/` (200), CSS, `donnees.js`, `logique.js`, `univers.js`, pack JSON et images `img-001`, `img-160`, `img-328` tous en 200.
