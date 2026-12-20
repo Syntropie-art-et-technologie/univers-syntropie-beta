@@ -379,7 +379,7 @@
   {
    "id": "ame-19",
    "poeme": "Que faire avec l'âme ?",
-   "texte": "Une image n'existe avant d'être aperçu."
+   "texte": "Une image n'existe avant d'être aperçue."
   },
   {
    "id": "ame-20",
