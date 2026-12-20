@@ -152,15 +152,17 @@
       if (d > 57) { x = x * 57 / d; z = z * 57 / d; }
       return [x, z];
     }
-    function pousse(im, x, z, y, rotationY) {
+    function pousse(im, x, z, y, rotationY, extra) {
       var idx = sortie.length;
       var b = borne(x, z);
-      sortie.push({
+      var p = {
         fichier: im.fichier, source: im.source, role: im.role, serie: im.serie,
         x: Math.round(b[0] * 10) / 10, z: Math.round(b[1] * 10) / 10, y: y,
         rotationY: Math.round(rotationY * 10) / 10,
         echelle: ECHELLES[idx % ECHELLES.length]
-      });
+      };
+      if (extra) Object.keys(extra).forEach(function (k) { p[k] = extra[k]; });
+      sortie.push(p);
     }
     /* Anneau de résonance : les images entourent tout l'espace */
     var anneau = D.IMAGES.filter(function (im) { return im.role === "anneau"; });
@@ -189,8 +191,19 @@
           lx = ((j * 47) % 17) - 8; lz = ((j * 31) % 11) - 5; y = 1.8 + (j % 6) * 1.1;
         }
         var rr = -aC + Math.PI / 2;
+        /* Repère du groupe de la série : le groupe porte le centre
+           (gx, gz) et la rotation du repère local ; chaque panneau
+           garde ses coordonnées locales (lx, lz) et sa rotation
+           locale, pour que la scène anime la dérive lente du groupe
+           entier autour du centre de l'espace. */
         pousse(parFichier[f], cx + lx * Math.cos(rr) - lz * Math.sin(rr),
-               cz + lx * Math.sin(rr) + lz * Math.cos(rr), y, rot);
+               cz + lx * Math.sin(rr) + lz * Math.cos(rr), y, rot, {
+          groupe: s.id,
+          gx: Math.round(cx * 10) / 10, gz: Math.round(cz * 10) / 10,
+          lx: Math.round(lx * 10) / 10, lz: Math.round(lz * 10) / 10,
+          rotationGroupe: Math.round(-rr * 180 / Math.PI * 10) / 10,
+          rotationYLocale: Math.round((rot + rr * 180 / Math.PI) * 10) / 10
+        });
       });
     });
     /* Labyrinthe : un panneau par mur du plan */
@@ -289,6 +302,47 @@
     return niveauPour(etat.ecrituresRencontrees.length);
   }
 
+  /* ---------- Vie particulaire ----------
+     Un champ de points lumineux en suspension dans tout l'espace :
+     positions déterministes (même champ à chaque visite), dérive
+     lente par rotation d'ensemble et respiration verticale propre à
+     chaque particule. La luminosité du champ répond à la proximité
+     du participant : facteur 1 au cœur de l'espace, 0 au-delà du
+     rayon de réaction réglé dans les données (DYNAMIQUE). */
+  function positionsParticules(nombre, rayon) {
+    var pts = [];
+    for (var i = 0; i < nombre; i++) {
+      var graine = Math.sin(i * 127.1) * 43758.5453;
+      var graine2 = Math.sin(i * 311.7) * 12543.1234;
+      var graine3 = Math.sin(i * 74.7) * 9876.5432;
+      var u = graine - Math.floor(graine);
+      var v = graine2 - Math.floor(graine2);
+      var w = graine3 - Math.floor(graine3);
+      var a = u * Math.PI * 2;
+      var r = rayon * Math.sqrt(v);
+      pts.push({
+        x: Math.round(r * Math.cos(a) * 100) / 100,
+        z: Math.round(-r * Math.sin(a) * 100) / 100,
+        y: Math.round((0.8 + w * 7.6) * 100) / 100,
+        phase: Math.round(u * 1000) / 1000
+      });
+    }
+    return pts;
+  }
+
+  function facteurProximite(distance, rayonReaction) {
+    if (rayonReaction <= 0) return 0;
+    var f = 1 - distance / rayonReaction;
+    return Math.max(0, Math.min(1, f));
+  }
+
+  /* Dérive lente d'un repère : angle tourné après tSecondes pour
+     une durée de tour complet donnée, dans le sens choisi. */
+  function angleDerive(tSecondes, dureeMs, sens) {
+    if (!dureeMs) return 0;
+    return sens * (tSecondes * 1000 / dureeMs) * 360;
+  }
+
   /* --- Recherche TF-IDF dans le pack de connaissances du concierge --- */
   function normaliser(texte) {
     return (texte || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
@@ -327,8 +381,11 @@
   var api = {
     ELEMENTS: ELEMENTS, MATIERES: MATIERES, RYTHMES: RYTHMES,
     ECRITURES: ECRITURES, IMAGES: D.IMAGES, SERIES: D.SERIES,
+    EXPANSIONS: D.EXPANSIONS || [], DYNAMIQUE: D.DYNAMIQUE || {},
     ESPACE: ESPACE, SEPARATIONS: SEPARATIONS, LABYRINTHE: LABYRINTHE,
     positionsLabyrinthe: positionsLabyrinthe, placementsImages: placementsImages,
+    positionsParticules: positionsParticules, facteurProximite: facteurProximite,
+    angleDerive: angleDerive,
     pulsation: pulsation, NIVEAUX: NIVEAUX,
     niveauPour: niveauPour, genererEntite: genererEntite,
     nouvelEtat: nouvelEtat, migrerEtat: migrerEtat,

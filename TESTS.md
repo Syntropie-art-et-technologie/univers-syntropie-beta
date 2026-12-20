@@ -75,3 +75,19 @@ Expansion appliquée :
 - **Progression** : seuils recalculés sur les 133 fragments — Dialogue (0), Exploration (34), Immersion (74), Articulation continue (114), soit 0 %, 25 %, 55 %, 85 %. Migration propre de l'état persisté vérifiée par test.
 
 Vérifications après expansion : `node tests/test_univers.js` — **53 tests verts, 0 échec** ; syntaxe des trois scripts vérifiée par `node --check` ; serveur HTTP local (`python3 -m http.server 8931`) — `/` (200), CSS, `donnees.js`, `logique.js`, `univers.js`, pack JSON et images `img-001`, `img-160`, `img-328` tous en 200.
+
+## Vague 2 — mouvement, vie, expansion +40 images — 20 décembre 2026
+
+Instructions de Jackson (06:45) : mettre en mouvement l'environnement immersif, le faire s'expande, lui donner plus de vie et de dynamique ; commencer à réfléchir aux recherches sonores immersives et atmosphériques ; remplir toujours des conquêtes à Syntropie > IA.
+
+Vague appliquée :
+
+- **Expansion** : +40 images des archives (copies web 700 px, JPEG qualité 68, 2,53 Mo ; originaux intacts), en trois séries nouvelles depuis des planches encore absentes de l'espace — planche 15 « Bio-art : installations plantes et machines, dessins de réseaux, serres » (14 images, grille), planche 21 « Dessins à l'encre, croquis biomécaniques, peintures abstraites » (14 images, arc), planche 27 « Installations et peintures pastel florales » (12 images, spirale). Total : **368 images**, 18 séries. La vague est consignée dans le registre `EXPANSIONS` des données (vague, date, ajouts, totaux, note).
+- **Mouvement ambiant** : dérive très lente des anneaux au sol et des arcs (sens alternés, un tour en 12 minutes et plus) et des groupes de séries entiers (un tour en 15 minutes, sens alterné par série) — les panneaux de séries portent désormais un repère de groupe (centre, coordonnées locales, rotations) dont la recomposition redonne leur position absolue. Balancement léger (±1,2°) des panneaux libres et des panneaux de séries. Respiration du labyrinthe à phases décalées par panneau.
+- **Vie particulaire** : champ de 900 points lumineux en suspension (positions déterministes), dérive lente d'ensemble et respiration verticale ; luminosité et taille croissent à l'approche du cœur de l'espace (facteur de proximité calculé dans la logique, testé en Node).
+- **Sillage de l'entité** : grains lumineux à la couleur de l'entité déposés le long des déplacements, gonflement et estompage en 4,2 s, file bornée.
+- **Résonance des rencontres** : halo bref (2,8 s) autour du fragment rencontré ; le point lumineux du fragment garde durablement la couleur verte des rencontres, réappliquée au chargement pour les rencontres passées.
+- **Fondus** : voile d'ouverture en fondu, écrans d'entrée en fondu sortant, panneaux en fondu montant (CSS).
+- Chaque dynamique se désactive par son interrupteur dans `DYNAMIQUE` (`assets/js/donnees.js`) ; la migration de l'état persisté reste inchangée et propre.
+
+Vérifications après vague 2 : `node tests/test_univers.js` — **70 tests verts, 0 échec** (17 tests nouveaux : registre d'expansion, séries nouvelles, interrupteurs, particules déterministes, proximité, dérive, repères de groupes) ; syntaxe des trois scripts vérifiée par `node --check` ; serveur HTTP local — page, CSS, scripts, pack JSON et images `img-329`, `img-350`, `img-368` en 200.

@@ -2640,6 +2640,246 @@
    "source": "exp-vis-1854.jpg",
    "role": "libre",
    "serie": null
+  },
+  {
+   "fichier": "img-329.jpg",
+   "source": "exp-vis-1155.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-330.jpg",
+   "source": "exp-vis-1157.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-331.jpg",
+   "source": "exp-vis-1159.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-332.jpg",
+   "source": "exp-vis-1162.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-333.jpg",
+   "source": "exp-vis-1164.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-334.jpg",
+   "source": "exp-vis-1166.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-335.jpg",
+   "source": "exp-vis-1168.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-336.jpg",
+   "source": "exp-vis-1171.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-337.jpg",
+   "source": "exp-vis-1173.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-338.jpg",
+   "source": "exp-vis-1175.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-339.jpg",
+   "source": "exp-vis-1177.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-340.jpg",
+   "source": "exp-vis-1180.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-341.jpg",
+   "source": "exp-vis-1182.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-342.jpg",
+   "source": "exp-vis-1184.jpg",
+   "role": "serie",
+   "serie": "planche-15"
+  },
+  {
+   "fichier": "img-343.jpg",
+   "source": "exp-vis-1493.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-344.jpg",
+   "source": "exp-vis-1497.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-345.jpg",
+   "source": "exp-vis-1502.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-346.jpg",
+   "source": "exp-vis-1505.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-347.jpg",
+   "source": "exp-vis-1509.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-348.jpg",
+   "source": "exp-vis-1513.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-349.jpg",
+   "source": "exp-vis-1517.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-350.jpg",
+   "source": "exp-vis-1522.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-351.jpg",
+   "source": "exp-vis-1525.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-352.jpg",
+   "source": "exp-vis-1529.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-353.jpg",
+   "source": "exp-vis-1533.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-354.jpg",
+   "source": "exp-vis-1537.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-355.jpg",
+   "source": "exp-vis-1543.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-356.jpg",
+   "source": "exp-vis-1547.jpg",
+   "role": "serie",
+   "serie": "planche-21"
+  },
+  {
+   "fichier": "img-357.jpg",
+   "source": "exp-vis-1661.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-358.jpg",
+   "source": "exp-vis-1665.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-359.jpg",
+   "source": "exp-vis-1669.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-360.jpg",
+   "source": "exp-vis-1673.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-361.jpg",
+   "source": "exp-vis-1677.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-362.jpg",
+   "source": "exp-vis-1681.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-363.jpg",
+   "source": "exp-vis-1687.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-364.jpg",
+   "source": "exp-vis-1691.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-365.jpg",
+   "source": "exp-vis-1695.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-366.jpg",
+   "source": "exp-vis-1699.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-367.jpg",
+   "source": "exp-vis-1703.jpg",
+   "role": "serie",
+   "serie": "planche-27"
+  },
+  {
+   "fichier": "img-368.jpg",
+   "source": "exp-vis-1707.jpg",
+   "role": "serie",
+   "serie": "planche-27"
   }
  ],
  "SERIES": [
@@ -2986,8 +3226,110 @@
     "img-238.jpg",
     "img-239.jpg"
    ]
+  },
+  {
+   "id": "planche-15",
+   "theme": "Bio-art : installations plantes et machines, dessins de réseaux, serres (planche 15)",
+   "composition": "grille",
+   "images": [
+    "img-329.jpg",
+    "img-330.jpg",
+    "img-331.jpg",
+    "img-332.jpg",
+    "img-333.jpg",
+    "img-334.jpg",
+    "img-335.jpg",
+    "img-336.jpg",
+    "img-337.jpg",
+    "img-338.jpg",
+    "img-339.jpg",
+    "img-340.jpg",
+    "img-341.jpg",
+    "img-342.jpg"
+   ]
+  },
+  {
+   "id": "planche-21",
+   "theme": "Dessins à l'encre, croquis biomécaniques, peintures abstraites (planche 21)",
+   "composition": "arc",
+   "images": [
+    "img-343.jpg",
+    "img-344.jpg",
+    "img-345.jpg",
+    "img-346.jpg",
+    "img-347.jpg",
+    "img-348.jpg",
+    "img-349.jpg",
+    "img-350.jpg",
+    "img-351.jpg",
+    "img-352.jpg",
+    "img-353.jpg",
+    "img-354.jpg",
+    "img-355.jpg",
+    "img-356.jpg"
+   ]
+  },
+  {
+   "id": "planche-27",
+   "theme": "Installations et peintures pastel florales (planche 27)",
+   "composition": "spirale",
+   "images": [
+    "img-357.jpg",
+    "img-358.jpg",
+    "img-359.jpg",
+    "img-360.jpg",
+    "img-361.jpg",
+    "img-362.jpg",
+    "img-363.jpg",
+    "img-364.jpg",
+    "img-365.jpg",
+    "img-366.jpg",
+    "img-367.jpg",
+    "img-368.jpg"
+   ]
   }
- ]
+ ],
+ "EXPANSIONS": [
+  {
+   "vague": 1,
+   "date": "2026-12-20",
+   "imagesAjoutees": 328,
+   "fragmentsAjoutes": 133,
+   "totalImages": 328,
+   "totalFragments": 133,
+   "note": "Ouverture du grand espace : 328 images des archives en 15 séries, anneau, labyrinthe et spirale libre ; 133 fragments de poésies en circulation vibratile."
+  },
+  {
+   "vague": 2,
+   "date": "2026-12-20",
+   "imagesAjoutees": 40,
+   "fragmentsAjoutes": 0,
+   "totalImages": 368,
+   "totalFragments": 133,
+   "note": "Trois séries nouvelles depuis les planches 15 (bio-art), 21 (encre et croquis biomécaniques) et 27 (installations pastel florales) ; dynamiques de vie : dérive des anneaux et des séries, champ de particules, sillage de l'entité, halos de résonance."
+  }
+ ],
+ "DYNAMIQUE": {
+  "deriveAnneaux": true,
+  "dureeDeriveAnneaux": 720000,
+  "deriveSeries": true,
+  "dureeDeriveSeries": 900000,
+  "balancementPanneaux": true,
+  "amplitudeBalancementDeg": 1.2,
+  "dureeBalancement": 7000,
+  "respirationLabyrinthe": true,
+  "particules": true,
+  "nombreParticules": 900,
+  "rayonReactionParticules": 26,
+  "sillage": true,
+  "dureeSillage": 4200,
+  "intervalleSillage": 140,
+  "seuilSillage": 0.45,
+  "haloRencontre": true,
+  "dureeHalo": 2800,
+  "fondus": true,
+  "dureeFondu": 700
+ }
 };
   racine.UniversDonnees = DONNEES;
   if (typeof module !== "undefined" && module.exports) module.exports = DONNEES;

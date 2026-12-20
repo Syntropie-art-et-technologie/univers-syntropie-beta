@@ -51,13 +51,13 @@ verifie("la pulsation vibratile oscille entre 0 et 1",
 verifie("la pulsation varie dans le temps", L.pulsation(0, 0) !== L.pulsation(0, 1.3));
 
 /* 4. Images : plus de 300, séries, labyrinthe, compositions, échelles */
-verifie("au moins 300 images des archives", L.IMAGES.length >= 300);
-verifie("328 images sélectionnées", L.IMAGES.length === 328);
+verifie("au moins 360 images des archives", L.IMAGES.length >= 360);
+verifie("368 images sélectionnées", L.IMAGES.length === 368);
 const base = path.join(__dirname, "..", "assets", "img");
 verifie("toutes les images existent sur disque", L.IMAGES.every(im => fs.existsSync(path.join(base, im.fichier))));
 verifie("chaque image garde sa source d'archive (exp-vis)",
   L.IMAGES.every(im => /^exp-vis-\d{3,4}\.jpg$/.test(im.source)));
-verifie("15 séries composées", L.SERIES.length === 15);
+verifie("18 séries composées", L.SERIES.length === 18);
 verifie("les compositions couvrent grille, arc, spirale et constellation",
   ["grille", "arc", "spirale", "constellation"].every(c => L.SERIES.some(s => s.composition === c)));
 const serieRes = L.SERIES.find(s => s.id === "resonances");
@@ -115,6 +115,51 @@ const r = L.rechercher(pack.unites, "qu'est-ce que la sculpture cybernétique", 
 verifie("recherche sculpture cybernétique répond", r.length > 0);
 const r2 = L.rechercher(pack.unites, "énergie morphique réseau", 2);
 verifie("recherche énergie morphique répond", r2.length > 0);
+
+/* 8. Expansion par vagues et dynamiques de vie (vague 2) */
+verifie("registre d'expansion présent, deux vagues consignées",
+  Array.isArray(L.EXPANSIONS) && L.EXPANSIONS.length === 2);
+verifie("la vague 2 ajoute 40 images",
+  L.EXPANSIONS[1].imagesAjoutees === 40 && L.EXPANSIONS[1].fragmentsAjoutes === 0);
+verifie("les totaux du registre suivent les données réelles",
+  L.EXPANSIONS[L.EXPANSIONS.length - 1].totalImages === L.IMAGES.length &&
+  L.EXPANSIONS[L.EXPANSIONS.length - 1].totalFragments === L.ECRITURES.length);
+verifie("chaque vague porte une date et une note de conquête",
+  L.EXPANSIONS.every(v => /^\d{4}-\d{2}-\d{2}$/.test(v.date) && typeof v.note === "string" && v.note.length > 20));
+["planche-15", "planche-21", "planche-27"].forEach(id => {
+  const s = L.SERIES.find(x => x.id === id);
+  verifie("série nouvelle " + id + " composée depuis sa planche",
+    !!s && s.images.length >= 12 && s.theme.indexOf("planche") !== -1);
+});
+verifie("les images de la vague 2 viennent des planches 15, 21 et 27",
+  L.IMAGES.slice(328).every(im => ["planche-15", "planche-21", "planche-27"].includes(im.serie)));
+verifie("chaque réglage de dynamique est un interrupteur booléen",
+  ["deriveAnneaux", "deriveSeries", "balancementPanneaux", "respirationLabyrinthe",
+   "particules", "sillage", "haloRencontre", "fondus"]
+    .every(k => typeof L.DYNAMIQUE[k] === "boolean"));
+const ptsP = L.positionsParticules(900, 58);
+verifie("le champ de particules compte le nombre demandé", ptsP.length === 900);
+verifie("les particules restent dans l'espace, en suspension",
+  ptsP.every(p => Math.hypot(p.x, p.z) <= 58 && p.y >= 0.5 && p.y <= 9));
+verifie("le champ de particules est déterministe",
+  JSON.stringify(L.positionsParticules(12, 58)) === JSON.stringify(L.positionsParticules(12, 58)));
+verifie("la proximité éclaire le champ : plein au cœur, nul au loin",
+  L.facteurProximite(0, 26) === 1 && L.facteurProximite(26, 26) === 0 && L.facteurProximite(60, 26) === 0);
+verifie("la proximité croît en approchant du cœur",
+  L.facteurProximite(6, 26) > L.facteurProximite(18, 26));
+verifie("la dérive tourne d'un tour complet sur sa durée",
+  Math.abs(L.angleDerive(900, 900000, 1) - 360) < 1e-9 && Math.abs(L.angleDerive(450, 900000, -1) + 180) < 1e-9);
+const groupes = placements.filter(p => p.groupe);
+verifie("chaque panneau de série porte son repère de groupe",
+  groupes.length === L.IMAGES.filter(im => im.role === "serie").length &&
+  groupes.every(p => typeof p.lx === "number" && typeof p.rotationGroupe === "number" && typeof p.rotationYLocale === "number"));
+verifie("le repère de groupe recompose la position absolue du panneau",
+  groupes.every(p => {
+    const th = p.rotationGroupe * Math.PI / 180;
+    const x = p.gx + p.lx * Math.cos(th) + p.lz * Math.sin(th);
+    const z = p.gz - p.lx * Math.sin(th) + p.lz * Math.cos(th);
+    return Math.hypot(x - p.x, z - p.z) < 0.25;
+  }));
 
 console.log(`\n${ok} tests verts, ${ko} échecs`);
 process.exit(ko ? 1 : 0);
