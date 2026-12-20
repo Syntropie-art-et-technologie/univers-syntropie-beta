@@ -1,7 +1,14 @@
 /* Univers Syntropie — logique pure (navigateur et tests Node).
-   Génération d'entité transsubjective, quêtes des cinq salles,
-   niveaux d'articulation et recherche dans le pack de connaissances
-   du concierge épistémique (même principe TF-IDF que son widget). */
+   Génération d'entité transsubjective, écritures circulantes dans
+   un espace unique et continu, niveaux d'articulation et recherche
+   dans le pack de connaissances du concierge épistémique
+   (même principe TF-IDF que son widget).
+
+   Les écritures portent des fragments et des titres issus des
+   matériaux de Jackson : le whiteboard Canva « Écritures de
+   Recherche 1 » (design DAHYoK1U9ZE) et le portfolio « Travaux
+   Bidimensionnels — Syntropie » (Écritures en Recherche 1,
+   08/10/2026). Chaque écriture cite sa source. */
 (function (racine) {
   "use strict";
 
@@ -26,57 +33,109 @@
     continu:{ dureeRotation: 14000, dureePulsation: 3200 }
   };
 
-  /* Les cinq salles de pédagogie esthétique et phénoménologique.
-     angle : position sur le cercle de l'univers (degrés).
-     images : fichiers de assets/img (archives Syntropie réduites pour le web). */
-  var SALLES = [
-    {
-      id: "godard", nom: "Salle du Montage vivant", axe: "Le regard",
-      couleur: "#3a6ea5",
-      texte: "Godard apprend le regard comme un montage vivant : chaque image appelle la suivante et la contredit en la prolongeant. Dans cette salle, les dessins et les images générées de Syntropie se succèdent en coupes franches. Avance lentement, laisse une image remplacer l'autre dans ton champ, et écoute la résonance qui naît entre les deux.",
-      quete: "Traverse la salle en t'arrêtant devant chaque panneau au moins une fois, puis reviens au centre et valide la quête du regard.",
-      images: ["salle-res-01.jpg", "salle-exp-01.jpg", "salle-res-02.jpg", "salle-exp-02.jpg"]
-    },
-    {
-      id: "neorealisme", nom: "Salle de la Durée du réel", axe: "La durée du réel",
-      couleur: "#7a8b5a",
-      texte: "Le néoréalisme filme la vie comme elle vient : les rues, les gestes, le temps ordinaire deviennent matière d'attention. Cette salle dispose les images d'expériences visuelles de Syntropie comme des fragments de journées. La pédagogie commence par l'attention au plus simple : une texture, une lumière, une présence.",
-      quete: "Choisis le panneau le plus ordinaire de la salle, reste devant lui le temps de trois respirations lentes, puis valide la quête de la durée.",
-      images: ["salle-exp-03.jpg", "salle-res-03.jpg", "salle-exp-04.jpg", "salle-res-04.jpg"]
-    },
-    {
-      id: "bresson", nom: "Salle du Fragment fertile", axe: "Le silence et le fragment",
-      couleur: "#8d8577",
-      texte: "Bresson compose par soustraction fertile : un fragment de geste, un son, un silence portent le tout. Les panneaux de cette salle laissent de grands vides entre eux. Marche dans ces vides : l'espace entre les images fait partie de l'œuvre, et ton corps y devient le lien.",
-      quete: "Traverse la salle entière sans courir, en passant par chacun des vides entre les panneaux, puis valide la quête du silence.",
-      images: ["salle-res-05.jpg", "salle-exp-05.jpg", "salle-res-06.jpg", "salle-exp-06.jpg"]
-    },
-    {
-      id: "kurosawa", nom: "Salle des Courants", axe: "L'espace et le mouvement",
-      couleur: "#a5533a",
-      texte: "Kurosawa met le vent, la pluie et la foule en mouvement dans le cadre : l'espace respire et les corps y tracent des courants. Cette salle ouvre ses panneaux comme des plans traversés par un même flux. Suis le courant des images, laisse la cartographie de la salle se dessiner dans ton déplacement.",
-      quete: "Fais le tour complet de la salle en suivant le sens des panneaux, du premier au dernier, puis valide la quête de l'espace.",
-      images: ["salle-exp-07.jpg", "salle-res-07.jpg", "salle-exp-08.jpg", "salle-res-08.jpg"]
-    },
-    {
-      id: "hitchcock", nom: "Salle des Angles morts", axe: "Le suspense du point de vue",
-      couleur: "#4a3f66",
-      texte: "Hitchcock construit le suspense avec le point de vue : savoir, attendre, regarder par le trou de la serrure du cadre. Cette salle joue sur les angles morts et les apparitions progressives des images. Approche chaque panneau par le côté, découvre ce que le centre de la salle cachait.",
-      quete: "Découvre le panneau que le centre de la salle masquait à ton arrivée, puis valide la quête du point de vue.",
-      images: ["salle-res-09.jpg", "salle-exp-09.jpg", "salle-res-10.jpg", "salle-exp-10.jpg"]
-    }
+  var SRC_CANVA = "Whiteboard « Écritures de Recherche 1 » — Canva";
+  var SRC_PORTFOLIO = "Travaux Bidimensionnels — Syntropie (Écritures en Recherche 1)";
+
+  /* Les écritures qui habitent l'espace comme un tout et circulent
+     en lui. rayon : distance au centre ; angle : position initiale
+     (degrés) ; vitesse : dérive angulaire (degrés/seconde, le signe
+     donne le sens) ; hauteur : altitude du fragment. */
+  var ECRITURES_BRUTES = [
+    /* — Titres d'œuvres du portfolio Travaux Bidimensionnels — */
+    { id: "geopolitique", titre: "Géopolitique",
+      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
+    { id: "sante-guerison", titre: "Santé, guérison, synergie et diversité",
+      texte: "Œuvre en MS Paint.", source: SRC_PORTFOLIO },
+    { id: "resonances-morphiques", titre: "Résonances Morphiques",
+      texte: "Stylo sur papier — pièce originale.", source: SRC_PORTFOLIO },
+    { id: "noise", titre: "Noise",
+      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
+    { id: "eclaboussures", titre: "Éclaboussures",
+      texte: "Œuvre sous Photoshop.", source: SRC_PORTFOLIO },
+    { id: "lotus-sacree", titre: "Lotus Sacrée",
+      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
+    { id: "scenarios-en-reseau", titre: "Scénarios en réseau",
+      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
+    { id: "structure-de-repetition", titre: "Quatre essais sur la structure de répétition",
+      texte: "Œuvre en p5.js.", source: SRC_PORTFOLIO },
+    /* — Fragments du whiteboard Écritures de Recherche 1 — */
+    { id: "champs-morphiques", titre: "Champs morphiques",
+      texte: "Champs énergétiques, morphiques, gravitationnels et vibrationnels.",
+      source: SRC_CANVA },
+    { id: "rythme-harmonie-melodie", titre: "Rythme · Harmonie · Mélodie",
+      texte: "Modulation, répétition, transposition, juxtaposition.",
+      source: SRC_CANVA },
+    { id: "subjectivite-polyphonique", titre: "Subjectivité polyphonique",
+      texte: "Pulsion, affection, cognition — champs de virtualités, tentacularité.",
+      source: SRC_CANVA },
+    { id: "pensee-rhizomatique", titre: "Pensée rhizomatique",
+      texte: "Racines et parcours ; connexions, intégrations.",
+      source: SRC_CANVA },
+    { id: "trame", titre: "Trame",
+      texte: "Relais de narratives morphiques-sémiotiques transversales : enfilage, feutrage, emmêlement, suivi, tri.",
+      source: SRC_CANVA },
+    { id: "syntropie", titre: "Syntropie",
+      texte: "Harmonie, synergie, gestion, durabilité, bien-vivre.",
+      source: SRC_CANVA },
+    { id: "devenir-flux", titre: "Devenir-flux",
+      texte: "Devenir-flux d'intensités vibratiles, cosmiques, dans un paysage morphique.",
+      source: SRC_CANVA },
+    { id: "creer-un-monde", titre: "Créer un monde",
+      texte: "Créer c'est remplir un monde avec des images, et alors les synergiser avec la théorie ; les images se transforment en quelque chose de vivant, et nous continuons à les nourrir.",
+      source: SRC_CANVA },
+    { id: "futurabilite", titre: "Futurabilité(s)",
+      texte: "Hybridations humain-machine-organismes ; imaginaires post-cybernétiques.",
+      source: SRC_CANVA },
+    { id: "resonance-morphique", titre: "Résonance morphique",
+      texte: "Production de réalités multiversiques ; mundifications — créer des mondes.",
+      source: SRC_CANVA }
   ];
 
+  var ECRITURES = ECRITURES_BRUTES.map(function (e, i) {
+    return {
+      id: e.id, titre: e.titre, texte: e.texte, source: e.source,
+      rayon: 9 + ((i * 37) % 13),
+      angle: Math.round(i * (360 / ECRITURES_BRUTES.length) + (i % 3) * 7),
+      vitesse: (i % 2 === 0 ? 1 : -1) * (1.1 + (i % 4) * 0.35),
+      hauteur: 2.1 + (i % 5) * 0.55
+    };
+  });
+
+  /* Position d'une écriture à l'instant t (secondes) : la dérive
+     angulaire la fait circuler autour du centre de l'espace. */
+  function positionEcriture(ecriture, tSecondes) {
+    var a = (ecriture.angle + ecriture.vitesse * tSecondes) * Math.PI / 180;
+    return {
+      x: ecriture.rayon * Math.cos(a),
+      z: -ecriture.rayon * Math.sin(a),
+      y: ecriture.hauteur
+    };
+  }
+
+  /* Les 48 images des archives qui résonnent autour de l'espace :
+     série Résonances (espace-res), premières expériences visuelles
+     (espace-vis) et images du whiteboard Écritures de Recherche 1
+     (espace-01 à espace-28, extraites des 1 944 images du Canva). */
+  var IMAGES = [];
+  (function () {
+    var i, n;
+    for (i = 1; i <= 10; i++) { n = String(i).padStart(2, "0"); IMAGES.push("espace-res-" + n + ".jpg"); }
+    for (i = 1; i <= 10; i++) { n = String(i).padStart(2, "0"); IMAGES.push("espace-vis-" + n + ".jpg"); }
+    for (i = 1; i <= 28; i++) { n = String(i).padStart(2, "0"); IMAGES.push("espace-" + n + ".jpg"); }
+  })();
+
+  /* Niveaux d'articulation : seuils recalculés sur les 18 écritures
+     rencontrées. */
   var NIVEAUX = [
-    { seuil: 0, nom: "Dialogue" },
-    { seuil: 1, nom: "Exploration" },
-    { seuil: 3, nom: "Immersion" },
-    { seuil: 5, nom: "Articulation continue" }
+    { seuil: 0,  nom: "Dialogue" },
+    { seuil: 4,  nom: "Exploration" },
+    { seuil: 10, nom: "Immersion" },
+    { seuil: 16, nom: "Articulation continue" }
   ];
 
-  function niveauPour(sallesValidees) {
+  function niveauPour(ecrituresRencontrees) {
     var n = NIVEAUX[0];
-    NIVEAUX.forEach(function (niv) { if (sallesValidees >= niv.seuil) n = niv; });
+    NIVEAUX.forEach(function (niv) { if (ecrituresRencontrees >= niv.seuil) n = niv; });
     return n.nom;
   }
 
@@ -107,12 +166,32 @@
   }
 
   function nouvelEtat() {
-    return { entite: null, sallesValidees: [], salleCourante: null };
+    return { entite: null, ecrituresRencontrees: [], ecritureProche: null };
   }
 
-  function validerQuete(etat, salleId) {
-    if (etat.sallesValidees.indexOf(salleId) === -1) etat.sallesValidees.push(salleId);
-    return niveauPour(etat.sallesValidees.length);
+  /* Migration de l'état persisté : l'ancienne progression par salles
+     laisse place à la rencontre des écritures ; l'entité du
+     participant traverse la migration intacte. */
+  function migrerEtat(brut) {
+    var etat = nouvelEtat();
+    if (!brut || typeof brut !== "object") return etat;
+    if (brut.entite) etat.entite = brut.entite;
+    if (Array.isArray(brut.ecrituresRencontrees)) {
+      etat.ecrituresRencontrees = brut.ecrituresRencontrees.filter(function (id) {
+        return ECRITURES.some(function (e) { return e.id === id; });
+      });
+    }
+    return etat;
+  }
+
+  function rencontrerEcriture(etat, ecritureId) {
+    if (!ECRITURES.some(function (e) { return e.id === ecritureId; })) {
+      return niveauPour(etat.ecrituresRencontrees.length);
+    }
+    if (etat.ecrituresRencontrees.indexOf(ecritureId) === -1) {
+      etat.ecrituresRencontrees.push(ecritureId);
+    }
+    return niveauPour(etat.ecrituresRencontrees.length);
   }
 
   /* --- Recherche TF-IDF dans le pack de connaissances du concierge --- */
@@ -152,9 +231,11 @@
 
   var api = {
     ELEMENTS: ELEMENTS, MATIERES: MATIERES, RYTHMES: RYTHMES,
-    SALLES: SALLES, NIVEAUX: NIVEAUX,
+    ECRITURES: ECRITURES, IMAGES: IMAGES, NIVEAUX: NIVEAUX,
     niveauPour: niveauPour, genererEntite: genererEntite,
-    nouvelEtat: nouvelEtat, validerQuete: validerQuete, rechercher: rechercher
+    nouvelEtat: nouvelEtat, migrerEtat: migrerEtat,
+    rencontrerEcriture: rencontrerEcriture,
+    positionEcriture: positionEcriture, rechercher: rechercher
   };
   racine.UniversLogique = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

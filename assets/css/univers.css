@@ -50,18 +50,19 @@ pastille { display: inline-block; }
 #barre-niveau { height: 100%; width: 0; background: linear-gradient(90deg, #3a6ea5, #7fb2d9); transition: width 0.6s; }
 .panneau { position: fixed; z-index: 22; background: var(--panneau); border: 1px solid var(--bord);
   border-radius: 12px; padding: 1rem 1.2rem; max-width: 430px; box-shadow: 0 12px 40px rgba(0,0,0,0.5); }
-#panneau-salle { left: 1rem; bottom: 1rem; }
-#panneau-salle h3 { margin: 0 0 0.5rem; color: var(--accent); }
-#panneau-salle p { line-height: 1.5; font-size: 0.92rem; color: var(--doux); }
-#panneau-salle p strong { color: var(--texte); }
-#panneau-salle .validee { color: #9ed48a; }
-#panneau-quetes { right: 1rem; top: 64px; width: 380px; }
-#panneau-quetes h3, #panneau-dialogue h3 { margin: 0 0 0.6rem; color: var(--accent); }
-#panneau-quetes ul { list-style: none; margin: 0; padding: 0; }
-#panneau-quetes li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
+#panneau-ecriture { left: 1rem; bottom: 1rem; }
+#panneau-ecriture h3 { margin: 0 0 0.5rem; color: var(--accent); }
+#panneau-ecriture p { line-height: 1.5; font-size: 0.92rem; color: var(--doux); }
+#panneau-ecriture p strong { color: var(--texte); }
+#panneau-ecriture .source { font-size: 0.8rem; color: var(--accent); }
+#panneau-ecriture .validee { color: #9ed48a; }
+#panneau-ecritures { right: 1rem; top: 64px; width: 380px; }
+#panneau-ecritures h3, #panneau-dialogue h3 { margin: 0 0 0.6rem; color: var(--accent); }
+#panneau-ecritures ul { list-style: none; margin: 0; padding: 0; }
+#panneau-ecritures li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
   padding: 0.45rem 0; border-bottom: 1px solid #22305a; font-size: 0.88rem; }
-#panneau-quetes li.fait span { color: #9ed48a; }
-#panneau-quetes button { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
+#panneau-ecritures li.fait span { color: #9ed48a; }
+#panneau-ecritures button { padding: 0.3rem 0.6rem; font-size: 0.78rem; }
 #panneau-dialogue { right: 1rem; bottom: 1rem; width: 400px; }
 #panneau-dialogue .rangee { display: flex; gap: 0.5rem; }
 #panneau-dialogue input { flex: 1; }
