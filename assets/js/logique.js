@@ -31,35 +31,35 @@
      images : fichiers de assets/img (archives Syntropie réduites pour le web). */
   var SALLES = [
     {
-      id: "godard", nom: "Salle Godard", axe: "Le regard",
+      id: "godard", nom: "Salle du Montage vivant", axe: "Le regard",
       couleur: "#3a6ea5",
       texte: "Godard apprend le regard comme un montage vivant : chaque image appelle la suivante et la contredit en la prolongeant. Dans cette salle, les dessins et les images générées de Syntropie se succèdent en coupes franches. Avance lentement, laisse une image remplacer l'autre dans ton champ, et écoute la résonance qui naît entre les deux.",
       quete: "Traverse la salle en t'arrêtant devant chaque panneau au moins une fois, puis reviens au centre et valide la quête du regard.",
       images: ["salle-res-01.jpg", "salle-exp-01.jpg", "salle-res-02.jpg", "salle-exp-02.jpg"]
     },
     {
-      id: "neorealisme", nom: "Salle Néoréalisme", axe: "La durée du réel",
+      id: "neorealisme", nom: "Salle de la Durée du réel", axe: "La durée du réel",
       couleur: "#7a8b5a",
       texte: "Le néoréalisme filme la vie comme elle vient : les rues, les gestes, le temps ordinaire deviennent matière d'attention. Cette salle dispose les images d'expériences visuelles de Syntropie comme des fragments de journées. La pédagogie commence par l'attention au plus simple : une texture, une lumière, une présence.",
       quete: "Choisis le panneau le plus ordinaire de la salle, reste devant lui le temps de trois respirations lentes, puis valide la quête de la durée.",
       images: ["salle-exp-03.jpg", "salle-res-03.jpg", "salle-exp-04.jpg", "salle-res-04.jpg"]
     },
     {
-      id: "bresson", nom: "Salle Bresson", axe: "Le silence et le fragment",
+      id: "bresson", nom: "Salle du Fragment fertile", axe: "Le silence et le fragment",
       couleur: "#8d8577",
       texte: "Bresson compose par soustraction fertile : un fragment de geste, un son, un silence portent le tout. Les panneaux de cette salle laissent de grands vides entre eux. Marche dans ces vides : l'espace entre les images fait partie de l'œuvre, et ton corps y devient le lien.",
       quete: "Traverse la salle entière sans courir, en passant par chacun des vides entre les panneaux, puis valide la quête du silence.",
       images: ["salle-res-05.jpg", "salle-exp-05.jpg", "salle-res-06.jpg", "salle-exp-06.jpg"]
     },
     {
-      id: "kurosawa", nom: "Salle Kurosawa", axe: "L'espace et le mouvement",
+      id: "kurosawa", nom: "Salle des Courants", axe: "L'espace et le mouvement",
       couleur: "#a5533a",
       texte: "Kurosawa met le vent, la pluie et la foule en mouvement dans le cadre : l'espace respire et les corps y tracent des courants. Cette salle ouvre ses panneaux comme des plans traversés par un même flux. Suis le courant des images, laisse la cartographie de la salle se dessiner dans ton déplacement.",
       quete: "Fais le tour complet de la salle en suivant le sens des panneaux, du premier au dernier, puis valide la quête de l'espace.",
       images: ["salle-exp-07.jpg", "salle-res-07.jpg", "salle-exp-08.jpg", "salle-res-08.jpg"]
     },
     {
-      id: "hitchcock", nom: "Salle Hitchcock", axe: "Le suspense du point de vue",
+      id: "hitchcock", nom: "Salle des Angles morts", axe: "Le suspense du point de vue",
       couleur: "#4a3f66",
       texte: "Hitchcock construit le suspense avec le point de vue : savoir, attendre, regarder par le trou de la serrure du cadre. Cette salle joue sur les angles morts et les apparitions progressives des images. Approche chaque panneau par le côté, découvre ce que le centre de la salle cachait.",
       quete: "Découvre le panneau que le centre de la salle masquait à ton arrivée, puis valide la quête du point de vue.",

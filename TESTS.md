@@ -31,3 +31,19 @@ Syntaxe des deux scripts vérifiée par `node --check`.
 ## Parcours complet simulé
 
 Le parcours navigateur (création d'avatar → entrée → visite d'une salle → validation de quête → montée de niveau) repose sur la logique testée ci-dessus : `genererEntite`, `validerQuete`, `niveauPour` et la persistance `localStorage` partagent le même code entre la page et les tests. La couche A-Frame (rendu 3D, contrôles WASD, proximité) se vérifie visuellement à l'ouverture de la page dans un navigateur ; la scène se construit entièrement depuis `SALLES` de `logique.js`, source unique des positions, textes et quêtes affichés par les panneaux.
+
+## Transfiguration des noms de salles — 20 décembre 2026
+
+Correction conceptuelle de Jackson : les salles portent des concepts du vocabulaire Syntropie ; la lignée des cinéastes vit dans les textes de parcours.
+
+| Nom précédent | Nom transfiguré | Axe |
+|---|---|---|
+| Salle Godard | Salle du Montage vivant | Le regard |
+| Salle Néoréalisme | Salle de la Durée du réel | La durée du réel |
+| Salle Bresson | Salle du Fragment fertile | Le silence et le fragment |
+| Salle Kurosawa | Salle des Courants | L'espace et le mouvement |
+| Salle Hitchcock | Salle des Angles morts | Le suspense du point de vue |
+
+Les identifiants techniques des salles (godard, neorealisme, bresson, kurosawa, hitchcock) restent inchangés : la persistance `localStorage` des parcours en cours est préservée.
+
+Vérifications après renommage : `node tests/test_univers.js` — **18 tests verts, 0 échec** ; syntaxe de `logique.js` vérifiée par `node --check` ; serveur HTTP local — `/` en 200, `assets/js/logique.js` en 200, les cinq noms transfigurés présents dans le script servi, zéro occurrence des anciens noms de salles.
