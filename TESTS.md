@@ -1,6 +1,6 @@
 # Journal de tests — Univers Syntropie beta
 
-Journal tenu par étapes datées : chaque section décrit l'état du dépôt au moment de sa vérification. La section la plus récente (expansion — grand espace, 328 images, 133 poésies en circulation vibratile, labyrinthe) décrit l'état courant.
+Journal tenu par étapes datées : chaque section décrit l'état du dépôt au moment de sa vérification. La section la plus récente (révision critique — seuil, entité née du parcours, rétroaction, régimes, parois généalogiques, dramaturgie, traces-mémoire, partition, sortie) décrit l'état courant.
 
 Vérifications du 20 décembre 2026, en local, avant publication.
 
@@ -91,3 +91,27 @@ Vague appliquée :
 - Chaque dynamique se désactive par son interrupteur dans `DYNAMIQUE` (`assets/js/donnees.js`) ; la migration de l'état persisté reste inchangée et propre.
 
 Vérifications après vague 2 : `node tests/test_univers.js` — **70 tests verts, 0 échec** (17 tests nouveaux : registre d'expansion, séries nouvelles, interrupteurs, particules déterministes, proximité, dérive, repères de groupes) ; syntaxe des trois scripts vérifiée par `node --check` ; serveur HTTP local — page, CSS, scripts, pack JSON et images `img-329`, `img-350`, `img-368` en 200.
+
+## Révision critique — le regard du critique d'art numérique — 20 décembre 2026
+
+Instruction de Jackson : « revisitez notre environnement immersif en incorporant un regard d'un exigeant critique d'art numérique contemporain et faites des révisions critiques dans ce système à partir des regards de ce critique ». Sources fusionnées : la critique de ChatGPT en posture de critique (dix révisions hiérarchisées) et la recherche de Gemini sur les critères du champ (effet d'inventaire, poème comme événement situé, particules vecteurs d'information, sortie assumée).
+
+Révision appliquée, dans l'ordre de nécessité du critique :
+
+- **Seuil** : la porte commerciale et le questionnaire d'identité sortent du code et de la page ; l'œuvre apparaît dès l'ouverture (titre, artiste, indication minimale de déplacement qui s'efface doucement) ; l'accès participant devient un lien discret en marge, vers la page /acces/ du site principal.
+- **Entité née du parcours** : le profil local de session (immobilités, vitesse, retours, distances, temps auprès des poèmes et des images, densité locale) compose l'entité à partir de 45 secondes de parcours, pleine présence vers 150 secondes ; couleur dérivée de la série de l'image la plus contemplée ; état entièrement en mémoire de session, la persistance `localStorage` sort de l'application.
+- **Boucle de rétroaction** : contemplation de 6 secondes → attraction de 90 secondes sur les deux poèmes les plus proches → rencontre → modification d'un troisième élément vers l'antipode (teinte chaude, facteur 1,18 hors labyrinthe), persistante pendant la session.
+- **Régimes de densité** : raréfaction 24, concentration 50, constellation 217 (fenêtre de 3, rotation 45 s), suspension 62, réapparition 24 (miroir, entrée par événements) ; **120 panneaux visibles sur 377 à l'ouverture**.
+- **Parois généalogiques** : mesures réelles extraites des 20 dessins Résonances par `outils/analyser-resonances.py` (densités 0,179–0,329 ; orientations 71,0–142,6° ; intervalles 5,3–11,3 px ; traversées 20,4–43,0) ; la paroi n° i hérite du dessin (i mod 20) : hauteur (facteur 0,98–1,12), inclinaison (−5,4° à +6,0°), interruption (largeur 0,62) pour les dessins aux grands intervalles — 13 parois interrompues sur 50.
+- **Dramaturgie de la poésie** : six comportements lus dans la structure des textes — perte 3, répétitif 4, bref 19, long 5, dense 15, errant 87 ; un seul poème pleinement lisible dans le champ central, lecture stable à l'arrêt du visiteur, suite des poèmes de perte révélée à la deuxième rencontre.
+- **Particules-mémoire** : le champ démarre éteint ; traces de rencontre (12 points), de contemplation (8), de trajectoire répétée (5 au troisième passage) ; effacement selon la durée propre de chaque trace ; capacité bornée à 900.
+- **Partition et irréversible** : six phases sur dix minutes ; première rencontre préparée (jecris-12 passe à moins de 6 unités du voisinage du départ vers 60 s) ; présence dominante img-305 (image libre, regard initial) ; élément familier img-307 déplacé au miroir à 330 s ; retour transformé à 480 s ; perte de la dominante à la bifurcation (anneau des 40 unités ou entrée du labyrinthe), définitive pour la session.
+- **Silence** : aucun son ajouté ; la matière sonore future forme un chantier séparé.
+- **Sortie et signature** : composition canvas de la traversée (ligne du parcours, traces résiduelles, forme de l'entité, fragment du poème le plus rencontré), bloc de signature du critique, export PNG local.
+
+Vérifications après révision :
+
+- `node tests/test_univers.js` — **127 tests verts, 0 échec** : les 70 tests précédents, adaptés là où la révision change la règle (migration : l'entité du questionnaire sort de l'état ; interrupteurs `DYNAMIQUE` de la révision), plus 57 tests nouveaux — profil et émergence de l'entité, rétroaction complète, régimes et comptage des visibles, généalogie des parois, dramaturgie, traces-mémoire, partition, perte, sortie.
+- Syntaxe des trois scripts vérifiée par `node --check` ; zéro occurrence de « Prix à valider », des anciens écrans d'entrée et de `localStorage` dans le code de l'application.
+- **Fumée navigateur headless** (Chromium + SwiftShader, A-Frame 1.6.0 injecté à l'octet près depuis le fichier officiel — le proxy de la machine refuse le CDN à Chromium, limite de l'environnement de test) : seuil direct sans porte ni questionnaire ; HUD de session actif ; **120 panneaux visibles sur 377** à l'ouverture, compte identique à la logique ; champ de traces à **0 point** au départ ; poème lointain déplacé de **1,68 unité en 3 s** ; contemplation simulée devant une image libre → attraction déclenchée, rencontre poème-image produite, **1 modification durable** et **20 traces-mémoire** visibles ; composition de sortie ouverte avec le bloc de signature complet (date du jour, durée, compteurs de la traversée) ; captures du seuil et de la sortie relues visuellement.
+- Écart consigné : l'erreur CORS sur la police MSDF par défaut d'A-Frame (`cdn.aframe.io/fonts/Roboto-msdf.json`) apparaît dans la fumée locale comme dans la version précédente — le chargement de la police vit chez l'hébergeur du CDN, hors du code de la révision ; les textes des poèmes se lisent sur le site en ligne, comme Jackson les a relus lors des passes orthographiques.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Univers Syntropie — beta · Sculpture cybernétique</title>
-<meta name="description" content="Version beta de travail de l'univers Syntropie : sculpture cybernétique, entités transsubjectives, un grand espace unique où les poésies de Jackson Cardoso Leite circulent en résonance vibratile parmi plus de trois cents images des archives de Syntropie.">
+<title>Univers Syntropie — Jackson Cardoso Leite · Sculpture cybernétique évolutive</title>
+<meta name="description" content="Univers Syntropie, sculpture cybernétique évolutive de Jackson Cardoso Leite : un grand espace unique où ses poésies circulent en résonance vibratile parmi les images de ses archives, et où chaque traversée compose l'entité, les traces et la mémoire de la session.">
 <link rel="stylesheet" href="assets/css/univers.css">
 <script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
 <script src="assets/js/donnees.js"></script>
@@ -16,102 +16,19 @@
 <div id="voile" aria-hidden="true"></div>
 <div id="scene-conteneur" aria-hidden="true"></div>
 
-<!-- Porte de la sculpture cybernétique -->
-<section id="ecran-porte" class="ecran">
-  <div class="carte">
-    <h1>Univers Syntropie</h1>
-    <p><strong>La sculpture cybernétique ouvre son système relationnel aux participants.</strong>
-    L'expérience syntropique donne accès au système vivant de Syntropie : ses concepts, ses archives
-    d'images générées, ses machines et son réseau de relations. Le paiement de l'accès participant
-    soutient le système et fait entrer chaque personne dans son fonctionnement.</p>
-    <div class="niveaux">
-      <div class="niveau">
-        <h3>1 · Dialogue</h3>
-        <p>Conversation avec le concierge épistémique, nourri par le corpus vivant de Syntropie.</p>
-        <span class="prix">Prix à valider par Jackson</span>
-      </div>
-      <div class="niveau">
-        <h3>2 · Immersion</h3>
-        <p>Entrée dans l'univers immersif : une entité transsubjective, un avatar né de ta personnalité,
-        un grand espace unique où les poésies circulent en résonance vibratile parmi les images des archives.</p>
-        <span class="prix">Prix à valider par Jackson</span>
-      </div>
-      <div class="niveau">
-        <h3>3 · Articulation continue</h3>
-        <p>Participation durable au système relationnel : diagnostics, projets et coopérations avec Syntropie.</p>
-        <span class="prix">Prix à valider par Jackson</span>
-      </div>
-    </div>
-    <p id="txt-porte-etat">Cette beta de travail circule librement pendant la phase de construction.
-    Les paiements arriveront avec la validation de Jackson.</p>
-    <div class="actions">
-      <button id="btn-entrer" class="cache">Entrer dans l'univers</button>
-      <button id="btn-creer">Créer mon entité transsubjective</button>
-    </div>
-  </div>
-</section>
-
-<!-- Création d'avatar depuis la personnalité -->
-<section id="ecran-avatar" class="ecran cache">
-  <div class="carte">
-    <h2>Naissance d'une entité transsubjective</h2>
-    <p>Tes réponses dessinent la forme de ton entité : élément, couleur, rythme et matière composent
-    un avatar qui te prolonge dans l'univers et augmente ta possibilité de créer tes réalités.</p>
-    <form id="form-avatar">
-      <fieldset>
-        <legend>Ton nom d'entité (champ libre, génération automatique en laissant vide)</legend>
-        <input type="text" name="nom" maxlength="28" placeholder="Ex. Ondéa">
-      </fieldset>
-      <fieldset>
-        <legend>Élément qui te traverse</legend>
-        <label class="opt"><input type="radio" name="element" value="eau" required> Eau</label>
-        <label class="opt"><input type="radio" name="element" value="terre"> Terre</label>
-        <label class="opt"><input type="radio" name="element" value="feu"> Feu</label>
-        <label class="opt"><input type="radio" name="element" value="air"> Air</label>
-        <label class="opt"><input type="radio" name="element" value="lumiere"> Lumière</label>
-      </fieldset>
-      <fieldset>
-        <legend>Couleur de résonance</legend>
-        <label class="opt"><input type="radio" name="couleur" value="#7fb2d9" required> Bleu morphique</label>
-        <label class="opt"><input type="radio" name="couleur" value="#d98a4a"> Ocre</label>
-        <label class="opt"><input type="radio" name="couleur" value="#7fae6e"> Vert syntropique</label>
-        <label class="opt"><input type="radio" name="couleur" value="#b06ea5"> Violet</label>
-        <label class="opt"><input type="radio" name="couleur" value="#d95f4a"> Rouge braise</label>
-        <label class="opt"><input type="radio" name="couleur" value="#e8e4d8"> Blanc os</label>
-      </fieldset>
-      <fieldset>
-        <legend>Rythme intérieur</legend>
-        <label class="opt"><input type="radio" name="rythme" value="lent" required> Lent</label>
-        <label class="opt"><input type="radio" name="rythme" value="pulsant"> Pulsant</label>
-        <label class="opt"><input type="radio" name="rythme" value="continu"> Continu</label>
-      </fieldset>
-      <fieldset>
-        <legend>Matière de ton entité</legend>
-        <label class="opt"><input type="radio" name="matiere" value="verre" required> Verre</label>
-        <label class="opt"><input type="radio" name="matiere" value="metal"> Métal</label>
-        <label class="opt"><input type="radio" name="matiere" value="pierre"> Pierre</label>
-        <label class="opt"><input type="radio" name="matiere" value="nuage"> Nuage</label>
-      </fieldset>
-      <fieldset>
-        <legend>Un mot-intention pour ton parcours</legend>
-        <input type="text" name="intention" maxlength="40" placeholder="Ex. traversée, écoute, jardin…">
-      </fieldset>
-      <div class="actions">
-        <button type="submit">Donner naissance à mon entité et entrer</button>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- Barre haute -->
-<header id="barre-haut" class="cache">
-  <span class="titre">UNIVERS SYNTROPIE · BETA</span>
+<!-- Barre haute : titre, artiste, état de la traversée -->
+<header id="barre-haut">
+  <span class="titre">Univers Syntropie — Jackson Cardoso Leite</span>
   <span id="hud-entite"></span>
   <button id="btn-ecritures">Journal des écritures</button>
   <button id="btn-dialogue">Dialogue avec le système</button>
+  <button id="btn-sortie" class="secondaire">Composer la sortie</button>
 </header>
 <div id="barre-niveau-fond"><div id="barre-niveau"></div></div>
-<p class="aide">Déplacement : Z Q S D ou flèches · Regard : souris · Approche une poésie qui circule pour la rencontrer.</p>
+<p class="aide">Déplacement : Z Q S D ou flèches · Regard : souris · Demeure auprès d'une image, approche une poésie qui circule.</p>
+
+<!-- Accès participant : commande secondaire, discrète, extérieure au champ de l'œuvre -->
+<a id="lien-acces" href="https://syntropie.netlify.app/acces/" target="_blank" rel="noopener">Accès participant</a>
 
 <!-- Panneau écriture -->
 <aside id="panneau-ecriture" class="panneau cache"></aside>
@@ -131,6 +48,19 @@
   </div>
   <div id="zone-reponse"><p>Le concierge répond depuis le pack de connaissances publié de Syntropie, avec la source de chaque passage.</p></div>
 </aside>
+
+<!-- Sortie : la composition de la traversée, puis la signature -->
+<section id="ecran-sortie" class="ecran cache">
+  <div class="carte carte-sortie">
+    <canvas id="toile-sortie" width="900" height="1150"></canvas>
+    <div id="signature-sortie"></div>
+    <div class="actions">
+      <button id="btn-conserver">Conserver cette composition</button>
+      <button id="btn-revenir" class="secondaire">Revenir dans l'espace</button>
+    </div>
+    <p class="apres-sortie">Après la traversée : <a href="https://syntropie.netlify.app/acces/" target="_blank" rel="noopener">l'accès participant</a> et <a href="https://syntropie.netlify.app" target="_blank" rel="noopener">le site de Syntropie</a>.</p>
+  </div>
+</section>
 
 </body>
 </html>

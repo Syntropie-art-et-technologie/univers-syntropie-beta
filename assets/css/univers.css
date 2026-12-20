@@ -9,53 +9,28 @@ html, body { margin: 0; height: 100%; background: var(--fond); color: var(--text
 a-scene { width: 100%; height: 100%; }
 .cache { display: none !important; }
 
-/* Fondus : le voile d'ouverture se lève doucement, les écrans
-   d'entrée se retirent en fondu, les panneaux apparaissent en
-   fondu montant. */
+/* Fondus : le voile d'ouverture se lève doucement sur l'œuvre,
+   les panneaux apparaissent en fondu montant. */
 #voile { position: fixed; inset: 0; background: var(--fond); z-index: 60;
   pointer-events: none; transition: opacity 0.9s ease; }
 #voile.fondu-sortie { opacity: 0; }
-.ecran { transition: opacity 0.7s ease; }
-.ecran.sortie { opacity: 0; pointer-events: none; }
 .panneau:not(.cache) { animation: fonduEntree 0.45s ease; }
 @keyframes fonduEntree { from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; } }
 
-/* Écrans d'entrée */
-.ecran { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
-  background: radial-gradient(ellipse at center, rgba(11,16,38,0.55), rgba(11,16,38,0.94)); padding: 1rem; overflow-y: auto; }
-.carte { background: var(--panneau); border: 1px solid var(--bord); border-radius: 14px;
-  max-width: 680px; width: 100%; padding: 2rem 2.2rem; box-shadow: 0 18px 60px rgba(0,0,0,0.55); }
-.carte h1 { font-size: 1.7rem; margin: 0 0 0.4rem; letter-spacing: 0.04em; }
-.carte h2 { font-size: 1.25rem; margin-top: 0; }
-.carte p { line-height: 1.55; color: var(--doux); }
-.carte p strong { color: var(--texte); }
-.niveaux { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 0.7rem; margin: 1.1rem 0; }
-.niveau { border: 1px solid #2a3a63; border-radius: 10px; padding: 0.8rem 0.9rem; background: rgba(255,255,255,0.03); }
-.niveau h3 { margin: 0 0 0.3rem; font-size: 0.98rem; color: var(--accent); }
-.niveau p { margin: 0; font-size: 0.86rem; }
-.prix { display: inline-block; margin-top: 0.5rem; font-size: 0.78rem; color: #f0d48a;
-  border: 1px solid #6d5c22; border-radius: 20px; padding: 0.12rem 0.55rem; }
 button { background: var(--accent); color: #0b1026; border: 0; border-radius: 8px;
   padding: 0.65rem 1.15rem; font-size: 0.95rem; font-weight: 600; cursor: pointer; }
 button:hover { background: #a5cbe9; }
-button.secondaire { background: transparent; color: var(--doux); border: 1px solid #2a3a63; margin-left: 0.5rem; }
-.actions { margin-top: 1.2rem; display: flex; gap: 0.6rem; flex-wrap: wrap; }
-
-/* Formulaire d'entité */
-fieldset { border: 1px solid #2a3a63; border-radius: 10px; margin: 0 0 0.9rem; padding: 0.7rem 0.9rem; }
-legend { color: var(--accent); font-size: 0.9rem; padding: 0 0.4rem; }
-label.opt { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0.25rem 0.7rem 0.25rem 0; font-size: 0.92rem; color: var(--texte); cursor: pointer; }
+button.secondaire { background: transparent; color: var(--doux); border: 1px solid #2a3a63; }
+button.secondaire:hover { color: var(--texte); border-color: var(--accent); background: transparent; }
 input[type="text"] { width: 100%; background: #0e1430; border: 1px solid #2a3a63; color: var(--texte);
   border-radius: 8px; padding: 0.55rem 0.7rem; font-size: 0.95rem; }
-input[type="radio"] { accent-color: var(--accent); }
-pastille { display: inline-block; }
 
 /* Barre haute et panneaux */
 #barre-haut { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; gap: 0.8rem;
   align-items: center; padding: 0.55rem 0.9rem; background: rgba(11,16,38,0.78); backdrop-filter: blur(6px);
   border-bottom: 1px solid #22305a; font-size: 0.9rem; }
-#barre-haut .titre { font-weight: 700; letter-spacing: 0.05em; color: var(--accent); }
+#barre-haut .titre { font-weight: 700; letter-spacing: 0.03em; color: var(--accent); white-space: nowrap; }
 #hud-entite { color: var(--doux); flex: 1; }
 #barre-haut button { padding: 0.4rem 0.8rem; font-size: 0.85rem; }
 #barre-niveau-fond { position: fixed; top: 49px; left: 0; right: 0; height: 4px; background: #1a213f; z-index: 20; }
@@ -68,7 +43,7 @@ pastille { display: inline-block; }
 #panneau-ecriture p strong { color: var(--texte); }
 #panneau-ecriture .source { font-size: 0.8rem; color: var(--accent); }
 #panneau-ecriture .validee { color: #9ed48a; }
-#panneau-ecritures { right: 1rem; top: 64px; width: 380px; }
+#panneau-ecritures { right: 1rem; top: 64px; width: 380px; max-height: calc(100vh - 90px); overflow-y: auto; }
 #panneau-ecritures h3, #panneau-dialogue h3 { margin: 0 0 0.6rem; color: var(--accent); }
 #panneau-ecritures ul { list-style: none; margin: 0; padding: 0; }
 #panneau-ecritures li { display: flex; justify-content: space-between; align-items: center; gap: 0.5rem;
@@ -80,6 +55,31 @@ pastille { display: inline-block; }
 #panneau-dialogue input { flex: 1; }
 #zone-reponse { margin-top: 0.7rem; max-height: 260px; overflow-y: auto; font-size: 0.88rem; color: var(--doux); line-height: 1.5; }
 #zone-reponse cite { color: var(--accent); font-size: 0.8rem; }
+
+/* L'indication de déplacement, minimale, s'efface doucement */
 .aide { position: fixed; left: 1rem; top: 64px; z-index: 15; font-size: 0.8rem; color: var(--doux);
-  background: rgba(11,16,38,0.6); padding: 0.35rem 0.6rem; border-radius: 8px; }
-@media (max-width: 720px) { .panneau { max-width: calc(100vw - 2rem); } .carte { padding: 1.3rem; } }
+  background: rgba(11,16,38,0.6); padding: 0.35rem 0.6rem; border-radius: 8px;
+  transition: opacity 2.5s ease; }
+.aide.aide-douce { opacity: 0.35; }
+
+/* Accès participant : discret, en marge du champ de l'œuvre */
+#lien-acces { position: fixed; right: 1rem; bottom: 1rem; z-index: 15; font-size: 0.78rem;
+  color: var(--doux); text-decoration: none; border: 1px solid rgba(58, 110, 165, 0.45);
+  border-radius: 20px; padding: 0.3rem 0.7rem; background: rgba(11,16,38,0.55); opacity: 0.75; }
+#lien-acces:hover { opacity: 1; color: var(--texte); }
+
+/* Sortie : la composition de la traversée et la signature sobre */
+.ecran { position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at center, rgba(11,16,38,0.6), rgba(11,16,38,0.95)); padding: 1rem; overflow-y: auto; }
+.carte { background: var(--panneau); border: 1px solid var(--bord); border-radius: 14px;
+  max-width: 680px; width: 100%; padding: 2rem 2.2rem; box-shadow: 0 18px 60px rgba(0,0,0,0.55); }
+.carte-sortie { max-width: 560px; text-align: center; }
+#toile-sortie { width: 100%; height: auto; border: 1px solid #22305a; border-radius: 8px; background: #0b1026; }
+#signature-sortie { margin-top: 1.1rem; color: var(--doux); line-height: 1.45; }
+#signature-sortie p { margin: 0.15rem 0; font-size: 0.92rem; }
+#signature-sortie .sig-titre { color: var(--texte); font-size: 1.15rem; font-weight: 700; letter-spacing: 0.04em; }
+.carte-sortie .actions { margin-top: 1.2rem; display: flex; gap: 0.6rem; flex-wrap: wrap; justify-content: center; }
+.apres-sortie { margin-top: 1.1rem; font-size: 0.85rem; color: var(--doux); }
+.apres-sortie a { color: var(--accent); }
+@media (max-width: 720px) { .panneau { max-width: calc(100vw - 2rem); } .carte { padding: 1.3rem; }
+  #barre-haut .titre { white-space: normal; } }

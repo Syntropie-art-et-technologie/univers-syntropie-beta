@@ -3318,9 +3318,8 @@
   "amplitudeBalancementDeg": 1.2,
   "dureeBalancement": 7000,
   "respirationLabyrinthe": true,
-  "particules": true,
-  "nombreParticules": 900,
-  "rayonReactionParticules": 26,
+  "particulesMemoire": true,
+  "tracesMax": 900,
   "sillage": true,
   "dureeSillage": 4200,
   "intervalleSillage": 140,
@@ -3328,7 +3327,12 @@
   "haloRencontre": true,
   "dureeHalo": 2800,
   "fondus": true,
-  "dureeFondu": 700
+  "dureeFondu": 700,
+  "entiteParcours": true,
+  "retroaction": true,
+  "regimesDensite": true,
+  "partition": true,
+  "sortie": true
  }
 };
   racine.UniversDonnees = DONNEES;

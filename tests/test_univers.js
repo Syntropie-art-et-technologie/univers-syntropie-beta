@@ -101,12 +101,16 @@ verifie("les 133 poésies sont rencontrables", etat.ecrituresRencontrees.length 
 /* 6. Migration de l'ancien état (écritures titres et whiteboard) */
 const ancien = { entite: e2, ecrituresRencontrees: ["trame", "geopolitique", "noise"], sallesValidees: ["godard"] };
 const migre = L.migrerEtat(ancien);
-verifie("migration : l'entité traverse intacte", migre.entite && migre.entite.nom === "RocTest");
+verifie("migration : l'entité du questionnaire sort de l'état, elle renaît du parcours",
+  migre.entite === null);
 verifie("migration : les anciennes rencontres sortent, la progression repart propre",
   Array.isArray(migre.ecrituresRencontrees) && migre.ecrituresRencontrees.length === 0 && migre.sallesValidees === undefined);
 const migre2 = L.migrerEtat({ entite: null, ecrituresRencontrees: [L.ECRITURES[3].id] });
 verifie("migration : une rencontre de poésie survit", migre2.ecrituresRencontrees.length === 1);
 verifie("migration : état absent → état neuf", L.migrerEtat(null).entite === null);
+verifie("état neuf : les systèmes de la révision vivent dans l'état de session",
+  (() => { const s = L.nouvelEtat(); return s.profil && s.contemplations && Array.isArray(s.attractions) &&
+    s.modifications && Array.isArray(s.traces) && Array.isArray(s.parcours) && s.perte === null; })());
 
 /* 7. Dialogue : recherche dans le pack du concierge */
 const pack = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "connaissances.json"), "utf8"));
@@ -135,7 +139,8 @@ verifie("les images de la vague 2 viennent des planches 15, 21 et 27",
   L.IMAGES.slice(328).every(im => ["planche-15", "planche-21", "planche-27"].includes(im.serie)));
 verifie("chaque réglage de dynamique est un interrupteur booléen",
   ["deriveAnneaux", "deriveSeries", "balancementPanneaux", "respirationLabyrinthe",
-   "particules", "sillage", "haloRencontre", "fondus"]
+   "particulesMemoire", "sillage", "haloRencontre", "fondus",
+   "entiteParcours", "retroaction", "regimesDensite", "partition", "sortie"]
     .every(k => typeof L.DYNAMIQUE[k] === "boolean"));
 const ptsP = L.positionsParticules(900, 58);
 verifie("le champ de particules compte le nombre demandé", ptsP.length === 900);
@@ -160,6 +165,196 @@ verifie("le repère de groupe recompose la position absolue du panneau",
     const z = p.gz - p.lx * Math.sin(th) + p.lz * Math.cos(th);
     return Math.hypot(x - p.x, z - p.z) < 0.25;
   }));
+
+/* 9. Entité née du parcours (révision critique 02) */
+verifie("profil neuf : aucune entité avant 45 secondes de parcours",
+  L.entiteDepuisParcours(L.nouveauProfil(), {}, placements) === null);
+verifie("émergence nulle avant 30 s, pleine à 150 s et au-delà",
+  L.facteurEmergence({ duree: 20 }) === 0 && L.facteurEmergence({ duree: 90 }) > 0 &&
+  L.facteurEmergence({ duree: 90 }) < 1 && L.facteurEmergence({ duree: 200 }) === 1);
+const profCalme = L.nouveauProfil();
+for (let i = 0; i < 120; i++) L.nourrirProfil(profCalme, { dt: 1, x: 2, z: 10, vitesse: 0, distImage: 9, distPoeme: 2, densiteLocale: 1 });
+const entCalme = L.entiteDepuisParcours(profCalme, {}, placements);
+verifie("visiteur immobile auprès des poèmes : une entité naît du parcours",
+  !!entCalme && entCalme.neeDuParcours === true && entCalme.nom.length > 0);
+verifie("immobilité dominante → forme sphère", entCalme.forme === "sphere");
+verifie("temps auprès des poèmes → matière nuage", entCalme.matiere === "nuage");
+verifie("l'entité née du parcours ne porte aucune intention déclarée", entCalme.intention === "");
+const profVite = L.nouveauProfil();
+for (let i = 0; i < 100; i++) L.nourrirProfil(profVite, { dt: 1, x: i * 0.5, z: 20 - i * 0.2, vitesse: 3, distImage: 20, distPoeme: 20, densiteLocale: 3 });
+verifie("visiteur rapide → forme cône", L.entiteDepuisParcours(profVite, {}, placements).forme === "cone");
+const profRetours = L.nouveauProfil();
+[[0, 0], [20, 0], [0, 0], [20, 0], [0, 0]].forEach(([x, z], i) =>
+  L.nourrirProfil(profRetours, { dt: 12, x, z, vitesse: 1, distImage: 30, distPoeme: 30, densiteLocale: 3 }));
+verifie("les retours vers une cellule déjà traversée se comptent",
+  L.resumerProfil(profRetours).retours >= 2);
+const resumeCalme = L.resumerProfil(profCalme);
+verifie("le résumé du profil donne des parts entre 0 et 1",
+  resumeCalme.partImmobile === 1 && resumeCalme.partPresPoemes === 1 && resumeCalme.vitesseMoyenne === 0);
+
+/* 10. Boucle de rétroaction (révision critique 03) */
+const etatR = L.nouvelEtat();
+const imgLibre = placements.find(p => p.role === "libre");
+verifie("contemplation sous le seuil : aucune attraction",
+  L.contempler(etatR, imgLibre.fichier, 3, 10) === null);
+const attractions = L.contempler(etatR, imgLibre.fichier, 3.5, 13.5);
+verifie("six secondes de contemplation chargent l'image d'attraction",
+  Array.isArray(attractions) && attractions.length === 2);
+verifie("l'attraction vise des poèmes réels et dure 90 secondes",
+  attractions.every(a => L.ECRITURES.some(e => e.id === a.poemeId) && a.fin - a.debut === 90));
+const poemeAttire = L.ECRITURES.find(e => e.id === attractions[0].poemeId);
+verifie("l'attraction est active pendant sa fenêtre, inactive après",
+  !!L.attractionActive(etatR, poemeAttire.id, 40) && L.attractionActive(etatR, poemeAttire.id, 200) === null);
+const baseAtt = L.positionEcriture(poemeAttire, 60);
+const posAtt = L.positionAttiree(baseAtt, poemeAttire, 60, etatR);
+verifie("le poème attiré glisse vers l'image contemplée",
+  Math.hypot(posAtt.x - imgLibre.x, posAtt.z - imgLibre.z) < Math.hypot(baseAtt.x - imgLibre.x, baseAtt.z - imgLibre.z));
+const tracesAvant = etatR.traces.length;
+const evFb = L.rencontreFeedback(etatR, poemeAttire, { x: imgLibre.x, y: imgLibre.y, z: imgLibre.z }, 60);
+verifie("la rencontre poème-image produit un événement de rétroaction", !!evFb && evFb.type === "rencontre-poeme-image");
+verifie("la rencontre modifie un troisième élément, ailleurs que l'image source",
+  !!etatR.modifications[evFb.cible] && evFb.cible !== imgLibre.fichier);
+verifie("la modification porte le facteur de résonance de session",
+  etatR.modifications[evFb.cible].facteur === 1.18);
+verifie("la rencontre dépose ses traces-mémoire", etatR.traces.length >= tracesAvant + 12);
+verifie("l'attraction consommée ne se redéclenche pas",
+  L.rencontreFeedback(etatR, poemeAttire, { x: imgLibre.x, y: imgLibre.y, z: imgLibre.z }, 61) === null);
+verifie("une image ne charge qu'une attraction par session",
+  L.contempler(etatR, imgLibre.fichier, 10, 300) === null);
+
+/* 11. Régimes de densité (révision critique 04) */
+verifie("chaque placement porte l'un des cinq régimes",
+  placements.every(p => ["rarefaction", "constellation", "concentration", "suspension", "reapparition"].includes(p.regime)));
+verifie("concentration = les 50 parois, raréfaction et réapparition = 24 chacune",
+  placements.filter(p => p.regime === "concentration").length === 50 &&
+  placements.filter(p => p.regime === "rarefaction").length === 24 &&
+  placements.filter(p => p.regime === "reapparition").length === 24);
+const etatD = L.nouvelEtat();
+const visibles0 = L.compterVisibles(placements, 0, etatD);
+verifie("à l'ouverture, environ un tiers du corpus est visible, deux tiers en réserve",
+  visibles0 >= 100 && visibles0 <= 145 && visibles0 < placements.length / 2);
+verifie("la fenêtre de constellation compte trois images et tourne avec le temps",
+  L.fenetreConstellation(15, 0).length === 3 &&
+  JSON.stringify(L.fenetreConstellation(15, 0)) !== JSON.stringify(L.fenetreConstellation(15, 45)));
+const taillesSeries = {};
+placements.forEach(p => { if (p.serie) taillesSeries[p.serie] = (taillesSeries[p.serie] || 0) + 1; });
+const pSusp = placements.find(p => p.regime === "suspension");
+verifie("suspension : invisible au début, affleure à la phase de profondeur",
+  L.imageVisible(pSusp, 10, etatD, taillesSeries) === false &&
+  L.imageVisible(pSusp, 200, etatD, taillesSeries) === true);
+verifie("suspension : le premier événement de rétroaction lève aussi la suspension",
+  (() => { const s2 = L.nouvelEtat(); s2.evenements.push({ type: "x" }); return L.imageVisible(pSusp, 10, s2, taillesSeries) === true; })());
+const pAnneau = placements.find(p => p.regime === "reapparition" && p.indice === 10);
+verifie("réapparition : l'anneau entre au fil des événements",
+  L.imageVisible(pAnneau, 0, etatD, taillesSeries) === false &&
+  (() => { const s3 = L.nouvelEtat(); for (let i = 0; i < 4; i++) s3.evenements.push({ type: "x" });
+           return L.imageVisible(pAnneau, 0, s3, taillesSeries) === true; })());
+verifie("la réapparition place l'image au miroir de son emplacement",
+  (() => { const m = L.positionReapparition(pAnneau); return m.x === -pAnneau.x && m.z === -pAnneau.z; })());
+
+/* 12. Parois généalogiques (révision critique 05) */
+verifie("la généalogie couvre les 20 dessins Résonances du corpus",
+  L.PAROIS_GENEALOGIE.length === 20 &&
+  L.PAROIS_GENEALOGIE.every((g, i) => g.fichier === "img-" + String(i + 1).padStart(3, "0") + ".jpg"));
+verifie("chaque mesure de dessin est complète et bornée",
+  L.PAROIS_GENEALOGIE.every(g => g.densite > 0 && g.densite < 0.6 && g.orientation >= 0 && g.orientation < 180 &&
+    g.coherence >= 0 && g.coherence <= 1 && g.intervalle > 0 && g.traversees > 0));
+verifie("la paroi n° i hérite du dessin (i mod 20)",
+  L.parametresParoi(0).dessin === "img-001.jpg" && L.parametresParoi(20).dessin === "img-001.jpg" &&
+  L.parametresParoi(7).dessin === "img-008.jpg");
+verifie("les paramètres dérivés restent dans leurs plages",
+  placements.filter(p => p.role === "labyrinthe").every(p => p.paroi &&
+    p.paroi.hauteurFacteur >= 0.9 && p.paroi.hauteurFacteur <= 1.15 &&
+    Math.abs(p.paroi.inclinaison) <= 9 && (p.paroi.largeurFacteur === 1 || p.paroi.largeurFacteur === 0.62)));
+verifie("au moins une paroi s'interrompt (le blanc du dessin devient passage)",
+  placements.filter(p => p.role === "labyrinthe").some(p => p.paroi.largeurFacteur === 0.62));
+
+/* 13. Dramaturgie de la poésie (révision critique 06) */
+const comportements = ["perte", "repetitif", "bref", "long", "dense", "errant"];
+verifie("chaque écriture porte un comportement lu dans sa structure",
+  L.ECRITURES.every(e => comportements.includes(e.comportement)));
+const distComp = {};
+L.ECRITURES.forEach(e => { distComp[e.comportement] = (distComp[e.comportement] || 0) + 1; });
+verifie("les six comportements vivent dans le corpus",
+  distComp.perte >= 1 && distComp.repetitif >= 1 && distComp.bref >= 10 && distComp.long >= 1 && distComp.dense >= 5);
+const eBref = L.ECRITURES.find(e => e.comportement === "bref");
+const eLong = L.ECRITURES.find(e => e.comportement === "long");
+verifie("le poème bref traverse plus vite que son orbite de base",
+  Math.abs(L.vitesseEffective(eBref, {})) > Math.abs(eBref.vitesse));
+verifie("le poème long ralentit à l'approche du lecteur",
+  Math.abs(L.vitesseEffective(eLong, { distanceVisiteur: 3 })) < Math.abs(eLong.vitesse) &&
+  Math.abs(L.vitesseEffective(eLong, { distanceVisiteur: 30 })) === Math.abs(eLong.vitesse));
+verifie("la lecture stable immobilise le poème en lecture",
+  L.vitesseEffective(eBref, { lecture: true }) === 0 && L.vitesseEffective(eBref, { gelDense: true }) === 0);
+const eRep = L.ECRITURES.find(e => e.comportement === "repetitif");
+verifie("le poème répétitif respire en allers et retours sur son orbite",
+  L.rayonEffectif(eRep, 0) !== L.rayonEffectif(eRep, 11.75) &&
+  L.rayonEffectif(eBref, 0) === eBref.rayon && L.rayonEffectif(eBref, 30) === eBref.rayon);
+const ePerte = L.ECRITURES.find(e => e.comportement === "perte");
+verifie("le poème de perte circule par sa première ligne, sa suite attend une nouvelle rencontre",
+  L.texteVisibleEspace(ePerte, 0) === ePerte.texte.split("\n")[0] &&
+  L.texteVisibleEspace(ePerte, 1) === ePerte.texte.split("\n")[0] &&
+  L.texteVisibleEspace(ePerte, 2) === ePerte.texte &&
+  L.texteVisibleEspace(eBref, 0) === eBref.texte);
+verifie("le poème en lecture est le plus proche dans le rayon de lecture, un seul à la fois",
+  L.poemeEnLecture([{ id: "a", x: 3, z: 0 }, { id: "b", x: 1, z: 1 }], 0, 0, 6.5) === "b" &&
+  L.poemeEnLecture([{ id: "a", x: 30, z: 0 }], 0, 0, 6.5) === null);
+
+/* 14. Particules-mémoire (révision critique 07) */
+const etatT = L.nouvelEtat();
+verifie("le champ de particules démarre éteint", etatT.traces.length === 0 && L.tracesActives(etatT, 0).length === 0);
+verifie("deux passages dans une cellule ne déposent encore rien",
+  L.noterPassage(etatT, 2, 2, 0) === 0 && L.noterPassage(etatT, 2.5, 2, 5) === 0);
+verifie("le troisième passage dépose la densité de la trajectoire répétée",
+  L.noterPassage(etatT, 2, 2.5, 10) === 5 && etatT.traces.length === 5);
+const act10 = L.tracesActives(etatT, 10), act100 = L.tracesActives(etatT, 100);
+verifie("les traces portent leur âge : pleines à la naissance, en effacement ensuite",
+  act10.length === 5 && act10.every(tr => tr.alpha > 0.9) && act100.every(tr => tr.alpha < act10[0].alpha));
+verifie("les traces s'effacent entièrement après leur durée propre",
+  L.tracesActives(etatT, 400).length === 0);
+const etatCap = L.nouvelEtat();
+for (let i = 0; i < 950; i++) L.ajouterTrace(etatCap, "rencontre", i, 1, 0, 0, 100);
+verifie("le champ de traces reste borné à sa capacité", etatCap.traces.length === L.TRACES_MAX);
+
+/* 15. Partition des dix minutes et irréversible (révision critique 08) */
+verifie("la partition couvre les dix premières minutes en six phases",
+  L.PARTITION.length === 6 && L.phasePartition(10) === "presence" && L.phasePartition(60) === "rencontre" &&
+  L.phasePartition(120) === "profondeur" && L.phasePartition(240) === "consequence" &&
+  L.phasePartition(360) === "disparition" && L.phasePartition(500) === "retour" && L.phasePartition(700) === "ouverte");
+const dominante = L.imageDominante(placements);
+verifie("la présence dominante est une image libre, dans le regard initial, de grande échelle",
+  dominante.role === "libre" && dominante.z <= 13.5 && dominante.echelle >= 1.3);
+const familier = L.elementFamilier(placements, dominante);
+verifie("l'élément familier est une autre image libre, proche du départ",
+  familier.fichier !== dominante.fichier && Math.hypot(familier.x, familier.z - 13) < 8);
+const prem = L.anglePremiereRencontre();
+const poemePrem = L.ECRITURES.find(e => e.id === prem.poemeId);
+const posPrem = L.positionEcriture(Object.assign({}, poemePrem, { angle: prem.angle }), 60);
+verifie("la première rencontre poétique passe près du départ vers la soixantième seconde",
+  Math.hypot(posPrem.x - 3.5, posPrem.z - 10) < 6);
+const etatP = L.nouvelEtat();
+verifie("la perte se déclenche une fois et rend l'image définitivement invisible",
+  !!L.declencherPerte(etatP, dominante.fichier, "anneau-40", 200) &&
+  L.declencherPerte(etatP, dominante.fichier, "anneau-40", 300) === null &&
+  L.imageVisible(dominante, 500, etatP, taillesSeries) === false);
+verifie("le retour transformé vise la dominante vivante, puis l'élément déplacé après la perte",
+  L.cibleRetourTransforme(L.nouvelEtat(), dominante, familier) === dominante.fichier &&
+  (() => { const s4 = L.nouvelEtat(); s4.perte = { fichier: dominante.fichier }; s4.deplacement = { fichier: familier.fichier };
+           return L.cibleRetourTransforme(s4, dominante, familier) === familier.fichier; })());
+
+/* 16. Sortie et signature (révision critique 10) */
+const etatS = L.nouvelEtat();
+etatS.parcours.push({ x: 0, z: 13, t: 0 }, { x: 5, z: 8, t: 60 }, { x: -3, z: 2, t: 120 });
+L.rencontrerEcriture(etatS, L.ECRITURES[5].id);
+L.ajouterTrace(etatS, "rencontre", 4, 2, 6, 100, 300);
+const sortie = L.composerSortie(etatS, 180);
+verifie("la composition de sortie rassemble parcours, fragment, traces et durée",
+  sortie.parcours.length === 3 && sortie.duree === 180 && sortie.traces.length === 1 &&
+  typeof sortie.fragment === "string" && sortie.fragment.length > 0 && sortie.rencontres === 1);
+verifie("le fragment de sortie vient du poème le plus rencontré",
+  sortie.poeme === L.ECRITURES[5].poeme && sortie.fragment === L.ECRITURES[5].texte);
+verifie("sans entité née, la composition garde la place de la forme à venir",
+  sortie.entite === null);
 
 console.log(`\n${ok} tests verts, ${ko} échecs`);
 process.exit(ko ? 1 : 0);

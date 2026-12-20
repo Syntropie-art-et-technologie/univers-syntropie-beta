@@ -1,43 +1,56 @@
 /* Univers Syntropie — beta. Application navigateur.
    Un grand espace unique et continu : les poésies de Jackson
-   Cardoso Leite circulent en résonance vibratile parmi plus de
-   trois cents images des archives, composées en séries, en anneau
-   et en labyrinthe. Scène A-Frame construite depuis la logique
-   partagée (logique.js) et les données (donnees.js), état persisté
-   en localStorage, dialogue adossé au pack de connaissances du
-   concierge épistémique (data/connaissances.json).
+   Cardoso Leite circulent en résonance vibratile parmi les
+   images des archives, composées en séries, en anneau et en
+   labyrinthe. Scène A-Frame construite depuis la logique
+   partagée (logique.js) et les données (donnees.js), dialogue
+   adossé au pack de connaissances du concierge épistémique
+   (data/connaissances.json).
 
-   Chargement progressif : la porte, le hub, l'anneau, les séries
-   proches et les écritures arrivent dès l'ouverture ; les panneaux
-   lointains et le labyrinthe complètent la scène juste après, pour
-   garder le premier affichage léger.
+   Révision critique du 20 décembre 2026 (regard du critique
+   d'art numérique contemporain, fusionné avec les critères du
+   champ) : l'œuvre apparaît dès l'ouverture, sans vestibule ;
+   l'entité naît du parcours, en mémoire de session uniquement ;
+   une boucle de rétroaction relie contemplation, poèmes attirés
+   et modifications persistantes de la session ; les deux tiers
+   du corpus vivent en réserve sous cinq régimes de densité ;
+   les parois du labyrinthe héritent des dessins Résonances ;
+   chaque poésie suit la dramaturgie de sa structure ; les
+   particules deviennent la mémoire des événements ; une
+   partition de dix minutes et une perte irréversible composent
+   la durée ; la sortie compose une image signée de la traversée.
 
-   Dynamiques de vie (vague 2) : dérive lente des anneaux et des
-   groupes de séries, balancement des panneaux libres, respiration
-   du labyrinthe à phases décalées, champ de particules réactif à
-   la proximité, sillage lumineux de l'entité, halo de résonance
-   aux rencontres et fondus d'entrée. Chaque dynamique se règle
-   et se désactive dans DYNAMIQUE (donnees.js). */
+   Chargement progressif : l'espace, l'anneau, les séries proches
+   et les écritures arrivent dès l'ouverture ; le labyrinthe
+   complète la scène juste après. */
 (function () {
   "use strict";
   var L = window.UniversLogique;
-  var CLE = "univers-syntropie-beta-v1";
   var DEBUT = Date.now();
 
+  /* État de session : éphémère et local, le temps de la traversée. */
   var etat = L.nouvelEtat();
-  try {
-    var lu = JSON.parse(localStorage.getItem(CLE) || "null");
-    if (lu) etat = L.migrerEtat(lu);
-  } catch (e) { /* état neuf */ }
 
-  function sauver() { localStorage.setItem(CLE, JSON.stringify(etat)); }
   function temps() { return (Date.now() - DEBUT) / 1000; }
-
   function echap(s) { return String(s).replace(/"/g, "&quot;"); }
   function vers(s) { return String(s).replace(/\n/g, "<br>"); }
 
   var PLACEMENTS = L.placementsImages();
   var DYN = L.DYNAMIQUE || {};
+  var TAILLES_SERIES = {};
+  PLACEMENTS.forEach(function (p) { if (p.serie) TAILLES_SERIES[p.serie] = (TAILLES_SERIES[p.serie] || 0) + 1; });
+  var DOMINANTE = L.imageDominante(PLACEMENTS);
+  var FAMILIER = L.elementFamilier(PLACEMENTS, DOMINANTE);
+  var PREMIERE = L.anglePremiereRencontre();
+  var LAB = L.positionsLabyrinthe();
+
+  /* Éléments d'images par fichier (un fichier du labyrinthe peut
+     porter plusieurs parois : la résonance les touche ensemble). */
+  var elementsParFichier = {};
+  function enregistrerElement(fichier, id) {
+    (elementsParFichier[fichier] = elementsParFichier[fichier] || []).push(id);
+  }
+  PLACEMENTS.forEach(function (p, idx) { enregistrerElement(p.fichier, "img-" + idx); });
 
   function balancement(rotationY) {
     if (!DYN.balancementPanneaux) return "";
@@ -46,33 +59,60 @@
       '; loop: true; easing: easeInOutSine; from: 0 ' + rotationY + " " + (-amp) + '; to: 0 ' + rotationY + " " + amp + '"';
   }
 
-  function panneauImage(p, vibrant) {
+  function visibleInitial(p) {
+    if (!DYN.regimesDensite) return true;
+    return L.imageVisible(p, 0, etat, TAILLES_SERIES);
+  }
+
+  function panneauImage(p, idx, vibrant) {
     var h = 2.1 * p.echelle, w = h * 1.35;
+    var rotation = "0 " + p.rotationY + " 0";
+    var px = p.x, pz = p.z;
+    if (p.regime === "reapparition") {
+      /* L'anneau réapparaît à la position miroir de son
+         emplacement d'origine. */
+      var mir0 = L.positionReapparition(p);
+      px = mir0.x; pz = mir0.z;
+    }
+    if (vibrant && p.paroi) {
+      /* Paroi généalogique : hauteur, inclinaison et interruption
+         viennent de son dessin Résonances. */
+      h = h * p.paroi.hauteurFacteur;
+      w = w * p.paroi.largeurFacteur;
+      rotation = "0 " + p.rotationY + " " + p.paroi.inclinaison;
+    }
     var anim = "";
     if (vibrant) {
-      /* Respiration du labyrinthe : pulsation d'échelle et de
-         lumière, phase propre à chaque panneau (délai décalé). */
       if (DYN.respirationLabyrinthe) {
         var delai = Math.round((p.phase || 0) * 2600);
         anim = ' animation="property: scale; dir: alternate; dur: 2600; delay: ' + delai + '; loop: true; easing: easeInOutSine; to: 1.03 1.03 1.03"' +
           ' animation__lum="property: material.opacity; dir: alternate; dur: 2600; delay: ' + delai + '; loop: true; easing: easeInOutSine; to: 0.82"';
       }
+    } else if (p.regime === "reapparition" || (FAMILIER && p.fichier === FAMILIER.fichier && p.role === "libre")) {
+      /* Ces panneaux changent de place pendant la traversée
+         (réapparition, déplacement) : le balancement seul les
+         anime, la position reste au moteur. */
+      anim = balancement(p.rotationY);
     } else {
       anim = ' animation="property: position; dir: alternate; dur: ' + (5600 + (p.x * 7 % 5) * 600) + '; loop: true; easing: easeInOutSine; to: ' +
         p.x + " " + (p.y + 0.35).toFixed(2) + " " + p.z + '"' + balancement(p.rotationY);
     }
-    return '<a-plane src="assets/img/' + p.fichier + '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) + '"' +
-      ' position="' + p.x + " " + p.y + " " + p.z + '" rotation="0 ' + p.rotationY + ' 0"' +
-      ' material="side: double; opacity: 0.95"' + anim + "></a-plane>";
+    var echelle = "";
+    if (DOMINANTE && p.fichier === DOMINANTE.fichier && p.role === "libre") echelle = ' scale="1.3 1.3 1.3"';
+    return '<a-plane id="img-' + idx + '" src="assets/img/' + p.fichier + '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) + '"' +
+      ' position="' + px + " " + p.y + " " + pz + '" rotation="' + rotation + '"' +
+      ' material="side: double; opacity: 0.95"' + echelle + anim +
+      (visibleInitial(p) ? "" : ' visible="false"') + "></a-plane>";
   }
 
   /* Panneau d'une série composée : coordonnées locales du groupe,
      la dérive du groupe entier porte le mouvement d'ensemble. */
-  function panneauSerie(p) {
+  function panneauSerie(p, idx) {
     var h = 2.1 * p.echelle, w = h * 1.35;
-    return '<a-plane src="assets/img/' + p.fichier + '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) + '"' +
+    return '<a-plane id="img-' + idx + '" src="assets/img/' + p.fichier + '" width="' + w.toFixed(2) + '" height="' + h.toFixed(2) + '"' +
       ' position="' + p.lx + " " + p.y + " " + p.lz + '" rotation="0 ' + p.rotationYLocale + ' 0"' +
-      ' material="side: double; opacity: 0.95"' + balancement(p.rotationYLocale) + "></a-plane>";
+      ' material="side: double; opacity: 0.95"' + balancement(p.rotationYLocale) +
+      (visibleInitial(p) ? "" : ' visible="false"') + "></a-plane>";
   }
 
   /* ---------- Construction de la scène : un grand espace unique ---------- */
@@ -85,9 +125,6 @@
     html += '<a-entity light="type: directional; intensity: 0.9" position="10 18 6"></a-entity>';
     html += '<a-circle radius="' + L.ESPACE.rayon + '" rotation="-90 0 0" color="#141a33" position="0 0 0"></a-circle>';
 
-    /* Séparabilités : anneaux au sol, arcs de cloisons basses, seuils.
-       Les anneaux et les arcs dérivent très lentement autour du
-       centre, en sens alternés, quand la dérive est active. */
     function deriveAutour(contenu, duree, sens) {
       if (!DYN.deriveAnneaux) return contenu;
       return '<a-entity animation="property: rotation; from: 0 0 0; to: 0 ' + (sens * 360) + ' 0; dur: ' +
@@ -109,22 +146,20 @@
       html += '<a-box width="0.5" height="3.4" depth="0.5" position="' + x.toFixed(1) + ' 1.7 ' + z.toFixed(1) + '" color="#3a6ea5"></a-box>';
     });
 
-    /* Hub central : socle de l'entité */
+    /* Hub central : le socle où l'entité naîtra du parcours */
     html += '<a-cylinder radius="2.2" height="0.35" position="0 0.17 0" color="#1d2547"></a-cylinder>';
     html += '<a-entity id="avatar3d" position="0 1.9 0"></a-entity>';
     html += '<a-text value="UNIVERS SYNTROPIE" align="center" color="#cfe3f5" width="16" position="0 6.2 0" look-at="[camera]"></a-text>';
 
-    /* Champ de particules en suspension (rempli après chargement) */
+    /* Champ de traces-mémoire (rempli par le moteur, éteint au départ) */
     html += '<a-entity id="champ-particules"></a-entity>';
 
-    /* Les séries composées vivent en groupes : chaque groupe porte
-       son centre et dérive lentement autour du cœur de l'espace,
-       en sens alterné d'une série à l'autre. La légende discrète
-       de la série voyage avec son groupe. */
+    /* Les séries composées vivent en groupes dérivants. */
     L.SERIES.forEach(function (s, si) {
-      var panneaux = PLACEMENTS.filter(function (p) { return p.groupe === s.id; });
+      var panneaux = [];
+      PLACEMENTS.forEach(function (p, idx) { if (p.groupe === s.id) panneaux.push({ p: p, idx: idx }); });
       if (!panneaux.length) return;
-      var g0 = panneaux[0];
+      var g0 = panneaux[0].p;
       var animG = "";
       if (DYN.deriveSeries) {
         var sens = si % 2 === 0 ? 1 : -1;
@@ -132,102 +167,436 @@
           (g0.rotationGroupe + sens * 360) + ' 0; dur: ' + (DYN.dureeDeriveSeries || 900000) + '; loop: true; easing: linear"';
       }
       html += '<a-entity position="' + g0.gx + " 0 " + g0.gz + '" rotation="0 ' + g0.rotationGroupe + ' 0"' + animG + ">";
-      panneaux.forEach(function (p) { html += panneauSerie(p); });
-      html += '<a-text value="' + echap(s.theme) + '" align="center" color="#8fa8c8" width="7" position="' +
+      panneaux.forEach(function (entree) { html += panneauSerie(entree.p, entree.idx); });
+      html += '<a-text id="etiquette-' + s.id + '" value="' + echap(s.theme) + '" align="center" color="#8fa8c8" width="7" position="' +
         g0.lx + " 0.55 " + g0.lz + '" rotation="0 ' + g0.rotationYLocale + ' 0"></a-text>';
       html += "</a-entity>";
     });
 
-    /* Première couche : anneau et images libres */
     html += '<a-entity id="couche-images"></a-entity>';
-    /* Seconde couche (chargement progressif) : le labyrinthe vibrant */
     html += '<a-entity id="couche-labyrinthe"></a-entity>';
 
-    /* Les écritures : les poésies circulent dans tout l'espace, en
-       pulsation douce — la résonance vibratile. */
+    /* Les écritures : le moteur les déplace désormais tick par
+       tick (dramaturgie, attraction, lecture stable) ; la
+       pulsation de la résonance vibratile reste portée par le
+       panneau. Les poèmes de perte circulent par leur première
+       ligne, la suite attend une nouvelle rencontre. */
     L.ECRITURES.forEach(function (e) {
-      var duree = Math.round(360 / Math.abs(e.vitesse) * 1000);
-      var arrivee = e.vitesse >= 0 ? e.angle + 360 : e.angle - 360;
-      html += '<a-entity id="ecr-' + e.id + '" rotation="0 ' + e.angle + ' 0" animation="property: rotation; from: 0 ' + e.angle + ' 0; to: 0 ' + arrivee + ' 0; dur: ' + duree + '; loop: true; easing: linear">';
-      html += '<a-entity id="ecr-corps-' + e.id + '" position="' + e.rayon + ' ' + e.hauteur + ' 0" rotation="0 -90 0">';
+      var texteEspace = L.texteVisibleEspace(e, 0);
+      html += '<a-entity id="ecr-' + e.id + '">';
+      html += '<a-entity id="ecr-corps-' + e.id + '">';
       html += '<a-plane width="7.2" height="2.9" color="#101736" material="opacity: 0.62; transparent: true; side: double"' +
         ' animation="property: scale; dir: alternate; dur: 2600; delay: ' + Math.round(e.phase * 2600) + '; loop: true; easing: easeInOutSine; to: 1.04 1.04 1.04"></a-plane>';
-      html += '<a-text value="' + echap(e.texte) + '" align="center" color="#e8eef7" width="6.4" position="0 0.18 0.02"></a-text>';
+      html += '<a-text class="ecr-texte" value="' + echap(texteEspace) + '" align="center" color="#e8eef7" width="6.4" position="0 0.18 0.02"></a-text>';
       html += '<a-text value="' + echap("— " + e.poeme) + '" align="center" color="#f0d48a" width="5.4" position="0 -1.12 0.02"></a-text>';
       html += '<a-sphere id="ecr-point-' + e.id + '" radius="0.09" position="0 -1.32 0" color="#7fb2d9" material="emissive: #7fb2d9; emissiveIntensity: 0.9"' +
         ' animation="property: scale; dir: alternate; dur: 1300; delay: ' + Math.round(e.phase * 1300) + '; loop: true; easing: easeInOutSine; to: 1.5 1.5 1.5"></a-sphere>';
       html += '</a-entity></a-entity>';
     });
 
-    /* Joueur */
     html += '<a-entity id="rig" position="0 0 13"><a-camera wasd-controls="acceleration: 30" look-controls="pointerLockEnabled: false"><a-cursor color="#cfe3f5"></a-cursor></a-camera></a-entity>';
     html += "</a-scene>";
     conteneur.innerHTML = html;
 
-    /* Couche 1 : anneau et images libres (les séries vivent dans
-       leurs groupes, construits avec la scène) */
     var couche = document.getElementById("couche-images");
-    couche.innerHTML = PLACEMENTS.filter(function (p) { return p.role !== "labyrinthe" && p.role !== "serie"; })
-      .map(function (p) { return panneauImage(p, false); }).join("");
+    var morceaux = [];
+    PLACEMENTS.forEach(function (p, idx) {
+      if (p.role !== "labyrinthe" && p.role !== "serie") morceaux.push(panneauImage(p, idx, false));
+    });
+    couche.innerHTML = morceaux.join("");
 
-    /* Couche 2 : le labyrinthe, juste après le premier affichage */
     setTimeout(function () {
       var lab = document.getElementById("couche-labyrinthe");
       if (!lab) return;
-      lab.innerHTML = PLACEMENTS.filter(function (p) { return p.role === "labyrinthe"; })
-        .map(function (p) { return panneauImage(p, true); }).join("");
+      var murs = [];
+      PLACEMENTS.forEach(function (p, idx) {
+        if (p.role === "labyrinthe") murs.push(panneauImage(p, idx, true));
+      });
+      lab.innerHTML = murs.join("");
+      rafraichirRegimes(true);
     }, 900);
   }
 
-  function rendreAvatar() {
+  /* ---------- Moteur de la traversée ----------
+     Chaque battement : le profil du parcours se nourrit, les
+     poèmes avancent selon leur dramaturgie et les attractions,
+     la contemplation charge les images, les rencontres de
+     rétroaction modifient l'espace, la partition avance, la
+     perte guette sa bifurcation. */
+  var moteur = {
+    poemes: {}, dernierePos: null, vitesse: 0, cellule: null,
+    dernierEchantillon: 0, dernierParcours: 0, focus: null,
+    signatureEntite: "", seauEmergence: -1, horlogeRegimes: 0,
+    horlogeTraces: 0, horlogeEntite: 0, horlogeProximite: 0, horlogeFocus: 0, actif: false
+  };
+
+  L.ECRITURES.forEach(function (e) {
+    var angle = (PREMIERE && PREMIERE.poemeId === e.id && DYN.partition) ? PREMIERE.angle : e.angle;
+    moteur.poemes[e.id] = { angle: angle, x: 0, y: e.hauteur, z: 0, racine: null, corps: null, plan: null, texte: null };
+  });
+
+  function initialiserMoteur() {
+    L.ECRITURES.forEach(function (e) {
+      var m = moteur.poemes[e.id];
+      m.racine = document.getElementById("ecr-" + e.id);
+      m.corps = document.getElementById("ecr-corps-" + e.id);
+      if (m.corps) {
+        m.plan = m.corps.querySelector("a-plane");
+        m.texte = m.corps.querySelector(".ecr-texte");
+      }
+      var pos = L.positionEcriture(Object.assign({}, e, { angle: m.angle }), 0);
+      m.x = pos.x; m.z = pos.z;
+    });
+    moteur.actif = true;
+    requestAnimationFrame(battre);
+  }
+
+  function positionRig() {
+    var rig = document.getElementById("rig");
+    if (!rig) return null;
+    var p = rig.getAttribute("position");
+    return { x: p.x, z: p.z };
+  }
+
+  /* Position effective d'un placement dans la traversée en
+     cours : l'anneau vit à sa position miroir, l'élément familier
+     à sa position déplacée après la phase de disparition. */
+  function positionEffective(p) {
+    if (etat.deplacement && p.fichier === etat.deplacement.fichier && p.role === "libre") {
+      return { x: etat.deplacement.x, z: etat.deplacement.z };
+    }
+    if (p.regime === "reapparition") {
+      var mir = L.positionReapparition(p);
+      return { x: mir.x, z: mir.z };
+    }
+    return { x: p.x, z: p.z };
+  }
+
+  function placementEffectif(fichier) {
+    var p = PLACEMENTS.filter(function (pl) { return pl.fichier === fichier; })[0];
+    if (!p) return null;
+    var eff = positionEffective(p);
+    return { fichier: p.fichier, x: eff.x, z: eff.z, y: p.y };
+  }
+
+  function battre() {
+    if (!moteur.actif) return;
+    var maintenant = performance.now() / 1000;
+    if (!moteur.dernierBattement) moteur.dernierBattement = maintenant;
+    var dt = Math.min(0.25, maintenant - moteur.dernierBattement);
+    moteur.dernierBattement = maintenant;
+    var t = temps();
+    var pos = positionRig();
+    if (pos && dt > 0) {
+      /* Vitesse du visiteur */
+      if (moteur.dernierePos) {
+        var vInst = Math.hypot(pos.x - moteur.dernierePos.x, pos.z - moteur.dernierePos.z) / dt;
+        moteur.vitesse = moteur.vitesse * 0.7 + Math.min(12, vInst) * 0.3;
+      }
+      moteur.dernierePos = { x: pos.x, z: pos.z };
+
+      /* Distances et densité locale (positions de base des
+         placements ; la dérive lente des groupes déplace les
+         panneaux de séries de quelques unités au plus). */
+      var distImage = 1e9, distPoeme = 1e9, densite = 0;
+      PLACEMENTS.forEach(function (p) {
+        var eff = positionEffective(p);
+        var d = Math.hypot(pos.x - eff.x, pos.z - eff.z);
+        if (d < distImage) distImage = d;
+        if (d < 9) densite++;
+      });
+      L.ECRITURES.forEach(function (e) {
+        var m = moteur.poemes[e.id];
+        var d = Math.hypot(pos.x - m.x, pos.z - m.z);
+        if (d < distPoeme) distPoeme = d;
+      });
+
+      /* Profil du parcours — la matière de l'entité */
+      if (DYN.entiteParcours) {
+        L.nourrirProfil(etat.profil, {
+          dt: dt, x: pos.x, z: pos.z, vitesse: moteur.vitesse,
+          distImage: distImage, distPoeme: distPoeme, densiteLocale: densite
+        });
+      }
+
+      /* Trajectoire répétée : une trace naît au troisième passage */
+      if (DYN.particulesMemoire) {
+        var cellule = Math.floor(pos.x / 4) + "," + Math.floor(pos.z / 4);
+        if (cellule !== moteur.cellule) {
+          moteur.cellule = cellule;
+          L.noterPassage(etat, pos.x, pos.z, t);
+        }
+        if (t - moteur.dernierParcours > 1.5) {
+          moteur.dernierParcours = t;
+          etat.parcours.push({ x: Math.round(pos.x * 10) / 10, z: Math.round(pos.z * 10) / 10, t: Math.round(t) });
+          if (etat.parcours.length > 1200) etat.parcours.shift();
+        }
+      }
+
+      /* Contemplation : demeurer devant une image la charge */
+      if (DYN.retroaction) {
+        var proche = null, dProche = L.RETROACTION.rayon;
+        PLACEMENTS.forEach(function (p) {
+          var eff = positionEffective(p);
+          var d = Math.hypot(pos.x - eff.x, pos.z - eff.z);
+          if (d < dProche) { dProche = d; proche = p; }
+        });
+        if (proche) {
+          var creees = L.contempler(etat, proche.fichier, dt, t, placementEffectif);
+          if (creees && creees.length) signalerAttraction(proche);
+        }
+      }
+
+      /* Poèmes : dramaturgie, attraction, rencontre */
+      var lectureId = null;
+      var positionsPoemes = L.ECRITURES.map(function (e) {
+        var m = moteur.poemes[e.id];
+        return { id: e.id, x: m.x, z: m.z };
+      });
+      lectureId = L.poemeEnLecture(positionsPoemes, pos.x, pos.z, 6.5);
+      var denseEnLecture = null;
+      if (lectureId) {
+        var eDense = L.ECRITURES.filter(function (e) { return e.id === lectureId; })[0];
+        if (eDense && eDense.comportement === "dense" && moteur.vitesse < 0.2) denseEnLecture = moteur.poemes[lectureId];
+      }
+      L.ECRITURES.forEach(function (e) {
+        var m = moteur.poemes[e.id];
+        var dVisiteur = Math.hypot(pos.x - m.x, pos.z - m.z);
+        var gel = denseEnLecture && denseEnLecture !== m &&
+          Math.hypot(denseEnLecture.x - m.x, denseEnLecture.z - m.z) < 12;
+        var vEff = L.vitesseEffective(e, {
+          vitesseVisiteur: moteur.vitesse, distanceVisiteur: dVisiteur,
+          lecture: lectureId === e.id && moteur.vitesse < 0.2, gelDense: gel
+        });
+        m.angle += vEff * dt;
+        var r = L.rayonEffectif(e, t);
+        var a = m.angle * Math.PI / 180;
+        var base = { x: r * Math.cos(a), z: -r * Math.sin(a), y: e.hauteur };
+        var finale = DYN.retroaction ? L.positionAttiree(base, e, t, etat, placementEffectif) : base;
+        m.x = finale.x; m.z = finale.z; m.y = finale.y;
+        if (m.racine) {
+          m.racine.setAttribute("position", m.x.toFixed(2) + " " + m.y.toFixed(2) + " " + m.z.toFixed(2));
+          var cap = Math.atan2(-m.x, -m.z) * 180 / Math.PI;
+          if (m.corps) m.corps.setAttribute("rotation", "0 " + cap.toFixed(1) + " 0");
+        }
+        if (DYN.retroaction && L.attractionActive(etat, e.id, t)) {
+          var ev = L.rencontreFeedback(etat, e, m, t, placementEffectif);
+          if (ev) appliquerModification(ev.cible);
+        }
+      });
+      if (t - moteur.horlogeFocus > 0.25) { moteur.horlogeFocus = t; appliquerFocus(lectureId, pos); }
+
+      /* Partition : disparition, retour transformé, perte */
+      if (DYN.partition) {
+        if (t >= 330 && !etat.partitionFaite.disparition && FAMILIER) {
+          etat.partitionFaite.disparition = true;
+          etat.deplacement = { fichier: FAMILIER.fichier, x: -FAMILIER.x, z: -FAMILIER.z, t: t };
+          deplacerElement(FAMILIER);
+        }
+        if (t >= 480 && !etat.partitionFaite.retour) {
+          etat.partitionFaite.retour = true;
+          var cibleRetour = L.cibleRetourTransforme(etat, DOMINANTE, FAMILIER);
+          if (cibleRetour) transformerElement(cibleRetour);
+        }
+        if (!etat.perte && DOMINANTE) {
+          var dCentre = Math.hypot(pos.x, pos.z);
+          var dLab = LAB.entree ? Math.hypot(pos.x - LAB.entree.x, pos.z - LAB.entree.z) : 1e9;
+          if (dCentre > 40 || dLab < 6) {
+            var declencheur = dCentre > 40 ? "anneau des 40 unités" : "entrée du labyrinthe";
+            if (L.declencherPerte(etat, DOMINANTE.fichier, declencheur, t)) masquerFichier(DOMINANTE.fichier);
+          }
+        }
+      }
+
+      /* Horloges lentes */
+      if (t - moteur.horlogeRegimes > 2) { moteur.horlogeRegimes = t; rafraichirRegimes(false); }
+      if (t - moteur.horlogeTraces > 0.15) { moteur.horlogeTraces = t; majTraces(); }
+      if (t - moteur.horlogeEntite > 0.5) { moteur.horlogeEntite = t; majEntite(); }
+      if (t - moteur.horlogeProximite > 0.3) { moteur.horlogeProximite = t; surveillerProximite(pos); }
+    }
+    requestAnimationFrame(battre);
+  }
+
+  function signalerAttraction(placement) {
+    (elementsParFichier[placement.fichier] || []).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute("material", "color", "#ffe9b0");
+    });
+    setTimeout(function () {
+      (elementsParFichier[placement.fichier] || []).forEach(function (id) {
+        var el = document.getElementById(id);
+        if (el && !etat.modifications[placement.fichier]) el.setAttribute("material", "color", "#ffffff");
+      });
+    }, 4000);
+  }
+
+  function appliquerModification(fichier) {
+    (elementsParFichier[fichier] || []).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute("material", "color", "#f5cf8a");
+      var p = PLACEMENTS[parseInt(id.slice(4), 10)];
+      if (p && p.role !== "labyrinthe") el.setAttribute("scale", "1.18 1.18 1.18");
+    });
+  }
+
+  function deplacerElement(placement) {
+    (elementsParFichier[placement.fichier] || []).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute("position", (-placement.x) + " " + placement.y + " " + (-placement.z));
+    });
+  }
+
+  function transformerElement(fichier) {
+    (elementsParFichier[fichier] || []).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      el.setAttribute("material", "color", "#f5cf8a");
+      var p = PLACEMENTS[parseInt(id.slice(4), 10)];
+      if (p && p.role !== "labyrinthe" && p.role !== "serie") el.setAttribute("scale", "1.55 1.55 1.55");
+    });
+  }
+
+  function masquerFichier(fichier) {
+    (elementsParFichier[fichier] || []).forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) el.setAttribute("visible", "false");
+    });
+  }
+
+  /* Régimes de densité : la visibilité suit le temps, les
+     événements et la perte. Les images de l'anneau réapparaissent
+     à leur position miroir. */
+  var visibilites = {};
+  function rafraichirRegimes(force) {
+    if (!DYN.regimesDensite) return;
+    var t = temps();
+    var seriesVisibles = {};
+    PLACEMENTS.forEach(function (p, idx) {
+      var v = L.imageVisible(p, t, etat, TAILLES_SERIES);
+      if (p.serie && v) seriesVisibles[p.serie] = true;
+      if (!force && visibilites[idx] === v) return;
+      visibilites[idx] = v;
+      var el = document.getElementById("img-" + idx);
+      if (!el) return;
+      el.setAttribute("visible", v ? "true" : "false");
+      if (v && p.regime === "reapparition") {
+        var mir = L.positionReapparition(p);
+        el.setAttribute("position", mir.x + " " + p.y + " " + mir.z);
+      }
+    });
+    /* L'étiquette d'une série suit la présence de ses panneaux */
+    L.SERIES.forEach(function (s) {
+      var et = document.getElementById("etiquette-" + s.id);
+      if (et) et.setAttribute("visible", seriesVisibles[s.id] ? "true" : "false");
+    });
+  }
+
+  /* Focus de lecture : un seul poème pleinement lisible dans le
+     champ central ; les voisins proches s'effacent doucement. */
+  function appliquerFocus(lectureId, pos) {
+    if (moteur.focus === lectureId && !lectureId) return;
+    var changement = moteur.focus !== lectureId;
+    moteur.focus = lectureId;
+    L.ECRITURES.forEach(function (e) {
+      var m = moteur.poemes[e.id];
+      if (!m.plan) return;
+      var d = Math.hypot(pos.x - m.x, pos.z - m.z);
+      if (lectureId && d < 16) {
+        var plein = e.id === lectureId;
+        m.plan.setAttribute("material", "opacity", plein ? "0.88" : "0.2");
+        if (m.texte) m.texte.setAttribute("opacity", plein ? "1" : "0.3");
+      } else if (changement || lectureId) {
+        m.plan.setAttribute("material", "opacity", "0.62");
+        if (m.texte) m.texte.setAttribute("opacity", "1");
+      }
+    });
+  }
+
+  /* ---------- Entité née du parcours ---------- */
+  function majEntite() {
+    if (!DYN.entiteParcours) return;
+    var entite = L.entiteDepuisParcours(etat.profil, etat.contemplations, PLACEMENTS);
+    var emergence = L.facteurEmergence(etat.profil);
+    etat.entite = entite;
+    if (!entite) { majHud(); return; }
+    var signature = [entite.forme, entite.couleur, entite.matiere, entite.nom].join("|");
+    var seau = Math.round(emergence * 10);
+    if (signature !== moteur.signatureEntite || seau !== moteur.seauEmergence) {
+      moteur.signatureEntite = signature;
+      moteur.seauEmergence = seau;
+      rendreAvatar(entite, emergence);
+    }
+    majHud();
+  }
+
+  function rendreAvatar(e, emergence) {
     var zone = document.getElementById("avatar3d");
-    if (!zone || !etat.entite) return;
-    var e = etat.entite;
+    if (!zone) return;
     var geo = { sphere: "a-sphere", box: "a-box", cone: "a-cone", torus: "a-torus", octahedron: "a-octahedron" }[e.forme] || "a-sphere";
     var dims = { sphere: 'radius="0.85"', box: 'width="1.3" height="1.3" depth="1.3"', cone: 'radius-bottom="0.9" radius-top="0.15" height="1.8"', torus: 'radius="0.8" radius-tubular="0.28"', octahedron: 'radius="1"' }[e.forme];
     var pm = e.proprietesMatiere;
+    var opacite = Math.round(pm.opacity * (0.2 + 0.8 * emergence) * 100) / 100;
+    var echelle = (0.45 + 0.55 * emergence).toFixed(2);
     zone.innerHTML =
-      "<" + geo + " " + dims + ' color="' + e.couleur + '" material="opacity: ' + pm.opacity + "; transparent: " + pm.transparent + "; roughness: " + pm.roughness + "; metalness: " + pm.metalness + '"' +
+      "<" + geo + " " + dims + ' color="' + e.couleur + '" material="opacity: ' + opacite + "; transparent: true; roughness: " + pm.roughness + "; metalness: " + pm.metalness + '"' +
+      ' scale="' + echelle + " " + echelle + " " + echelle + '"' +
       ' animation="property: rotation; to: 0 360 0; dur: ' + e.dureeRotation + '; loop: true; easing: linear"' +
-      ' animation__pulse="property: scale; dir: alternate; dur: ' + e.dureePulsation + '; loop: true; to: 1.12 1.12 1.12"></' + geo + ">" +
-      '<a-torus radius="1.35" radius-tubular="0.045" rotation="90 0 0" color="' + e.halo + '" material="opacity: 0.75; transparent: true"></a-torus>' +
+      ' animation__pulse="property: scale; dir: alternate; dur: ' + e.dureePulsation + '; loop: true; to: ' +
+      (echelle * 1.12).toFixed(2) + " " + (echelle * 1.12).toFixed(2) + " " + (echelle * 1.12).toFixed(2) + '"></' + geo + ">" +
+      '<a-torus radius="1.35" radius-tubular="0.045" rotation="90 0 0" color="' + e.halo + '" material="opacity: ' + (0.75 * emergence).toFixed(2) + '; transparent: true"></a-torus>' +
       '<a-text value="' + e.nom.replace(/"/g, "") + '" align="center" color="#ffffff" width="7" position="0 -1.5 0"></a-text>';
   }
 
-  /* ---------- Champ de particules : la vie en suspension ---------- */
-  var particulesActives = null;
-  function construireParticules() {
-    if (!DYN.particules || typeof THREE === "undefined") return;
+  /* ---------- Champ de traces-mémoire ----------
+     Éteint au commencement ; les points naissent des événements
+     et s'effacent lentement, leur couleur glissant vers le fond. */
+  var tracesPoints = null;
+  function construireTraces() {
+    if (!DYN.particulesMemoire || typeof THREE === "undefined") return;
     var zone = document.getElementById("champ-particules");
-    if (!zone || particulesActives) return;
-    var pts = L.positionsParticules(DYN.nombreParticules || 900, 58);
+    if (!zone || tracesPoints) return;
+    var max = L.TRACES_MAX;
     var geo = new THREE.BufferGeometry();
-    var arr = new Float32Array(pts.length * 3);
-    pts.forEach(function (p, i) { arr[i * 3] = p.x; arr[i * 3 + 1] = p.y; arr[i * 3 + 2] = p.z; });
-    geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+    geo.setAttribute("position", new THREE.BufferAttribute(new Float32Array(max * 3), 3));
+    geo.setAttribute("color", new THREE.BufferAttribute(new Float32Array(max * 3), 3));
     var mat = new THREE.PointsMaterial({
-      color: 0x9fc6e8, size: 0.22, transparent: true, opacity: 0.4,
+      size: 0.3, transparent: true, opacity: 0.95, vertexColors: true,
       sizeAttenuation: true, depthWrite: false
     });
     var nuage = new THREE.Points(geo, mat);
-    zone.setObject3D("nuage", nuage);
-    particulesActives = { objet: nuage, mat: mat };
+    nuage.frustumCulled = false;
+    zone.setObject3D("traces", nuage);
+    tracesPoints = { objet: nuage, geo: geo, max: max };
   }
 
-  function animerParticules() {
-    if (!particulesActives) return;
-    var rig = document.getElementById("rig");
-    if (!rig) return;
-    var pos = rig.getAttribute("position");
-    var d = Math.hypot(pos.x, pos.z);
-    var f = L.facteurProximite(d, DYN.rayonReactionParticules || 26);
-    particulesActives.mat.opacity = 0.3 + 0.5 * f;
-    particulesActives.mat.size = 0.17 + 0.24 * f;
-    particulesActives.objet.rotation.y += 0.0009;
-    particulesActives.objet.position.y = Math.sin(temps() * 0.11) * 0.35;
+  var COULEUR_TRACE = { rencontre: [1.0, 0.85, 0.45], contemplation: [0.62, 0.78, 0.95], trajectoire: [0.55, 0.85, 0.6] };
+  var FOND_TRACE = [0.043, 0.063, 0.149];
+  function majTraces() {
+    if (!tracesPoints) return;
+    var actives = L.tracesActives(etat, temps());
+    var posAttr = tracesPoints.geo.getAttribute("position");
+    var colAttr = tracesPoints.geo.getAttribute("color");
+    var n = Math.min(actives.length, tracesPoints.max);
+    for (var i = 0; i < tracesPoints.max; i++) {
+      if (i < n) {
+        var tr = actives[i];
+        posAttr.setXYZ(i, tr.x, tr.y, tr.z);
+        var c = COULEUR_TRACE[tr.type] || COULEUR_TRACE.rencontre;
+        colAttr.setXYZ(i,
+          FOND_TRACE[0] + (c[0] - FOND_TRACE[0]) * tr.alpha,
+          FOND_TRACE[1] + (c[1] - FOND_TRACE[1]) * tr.alpha,
+          FOND_TRACE[2] + (c[2] - FOND_TRACE[2]) * tr.alpha);
+      } else {
+        posAttr.setXYZ(i, 0, -50, 0);
+        colAttr.setXYZ(i, FOND_TRACE[0], FOND_TRACE[1], FOND_TRACE[2]);
+      }
+    }
+    posAttr.needsUpdate = true;
+    colAttr.needsUpdate = true;
   }
 
-  /* ---------- Sillage lumineux de l'entité ---------- */
+  /* ---------- Sillage lumineux du parcours ---------- */
   var dernierSillage = null, sillageEnCours = 0;
   function deposerSillage() {
     if (!DYN.sillage || sillageEnCours > 26) return;
@@ -255,10 +624,7 @@
     }, duree + 100);
   }
 
-  /* ---------- Résonance des rencontres ----------
-     À la rencontre d'une poésie : un halo bref entoure le fragment,
-     et son point lumineux garde durablement la couleur verte des
-     rencontres, marque douce du parcours dans l'espace. */
+  /* ---------- Résonance des rencontres ---------- */
   function peindrePointRencontre(id) {
     var point = document.getElementById("ecr-point-" + id);
     if (point) {
@@ -284,29 +650,30 @@
     setTimeout(function () { if (halo.parentNode) halo.parentNode.removeChild(halo); }, duree + 100);
   }
 
-  function appliquerMarquesDurables() {
-    etat.ecrituresRencontrees.forEach(peindrePointRencontre);
-  }
-
-  /* ---------- Fondus ---------- */
-  function masquerEcran(el) {
-    if (!el) return;
-    if (DYN.fondus) {
-      el.classList.add("sortie");
-      setTimeout(function () { el.classList.add("cache"); el.classList.remove("sortie"); }, DYN.dureeFondu || 700);
-    } else {
-      el.classList.add("cache");
-    }
+  /* Révélation des poèmes de perte : à la deuxième rencontre, le
+     texte intégral entre dans l'espace. */
+  function revelerPerte(e) {
+    var m = moteur.poemes[e.id];
+    if (m && m.texte) m.texte.setAttribute("value", e.texte);
   }
 
   /* ---------- Interfaces ---------- */
+  var signatureHud = "";
   function majHud() {
-    var hud = document.getElementById("hud-entite");
-    if (!etat.entite) { hud.textContent = ""; return; }
     var total = L.ECRITURES.length;
     var niv = L.niveauPour(etat.ecrituresRencontrees.length);
-    hud.innerHTML = "<strong>" + etat.entite.nom + "</strong> · entité " + etat.entite.element +
-      " · niveau d'articulation : <strong>" + niv + "</strong> (" + etat.ecrituresRencontrees.length + "/" + total + " poésies rencontrées)";
+    var sig = (etat.entite ? etat.entite.nom : "—") + "|" + etat.ecrituresRencontrees.length + "|" + niv;
+    if (sig === signatureHud) return;
+    signatureHud = sig;
+    var hud = document.getElementById("hud-entite");
+    if (etat.entite) {
+      var tr = etat.entite.traits;
+      hud.innerHTML = "<strong>" + etat.entite.nom + "</strong> · entité née du parcours — immobilité " + tr.immobilite +
+        " %, retours " + tr.retours + ", poèmes " + tr.presPoemes + " %, images " + tr.presImages +
+        " % · niveau d'articulation : <strong>" + niv + "</strong> (" + etat.ecrituresRencontrees.length + "/" + total + " poésies rencontrées)";
+    } else {
+      hud.textContent = "L'entité se compose de ton parcours… · " + etat.ecrituresRencontrees.length + "/" + total + " poésies rencontrées";
+    }
     document.getElementById("barre-niveau").style.width = (etat.ecrituresRencontrees.length / total * 100) + "%";
     var liste = document.getElementById("liste-ecritures");
     liste.innerHTML = L.ECRITURES.map(function (e) {
@@ -321,12 +688,11 @@
   }
 
   function rejoindre(ecritureId) {
-    var e = L.ECRITURES.find(function (x) { return x.id === ecritureId; });
-    if (!e) return;
-    var pos = L.positionEcriture(e, temps());
+    var m = moteur.poemes[ecritureId];
     var rig = document.getElementById("rig");
-    var d = Math.hypot(pos.x, pos.z) || 1;
-    var rx = pos.x - (pos.x / d) * 3.6, rz = pos.z - (pos.z / d) * 3.6;
+    if (!m || !rig) return;
+    var d = Math.hypot(m.x, m.z) || 1;
+    var rx = m.x - (m.x / d) * 3.6, rz = m.z - (m.z / d) * 3.6;
     rig.setAttribute("position", rx.toFixed(1) + " 0 " + rz.toFixed(1));
   }
 
@@ -334,7 +700,15 @@
     etat.ecritureProche = e.id;
     var p = document.getElementById("panneau-ecriture");
     var fait = etat.ecrituresRencontrees.indexOf(e.id) !== -1;
-    p.innerHTML = "<h3>" + e.poeme + "</h3><p class='fragment'>" + vers(e.texte) + "</p>" +
+    var rencontres = (etat.rencontresParPoeme || {})[e.id] || 0;
+    var corpsTexte;
+    if (e.comportement === "perte" && rencontres < 2) {
+      corpsTexte = "<p class='fragment'>" + vers(e.texte.split("\n")[0]) + "</p>" +
+        "<p>Ce poème garde sa suite : une nouvelle rencontre la révélera.</p>";
+    } else {
+      corpsTexte = "<p class='fragment'>" + vers(e.texte) + "</p>";
+    }
+    p.innerHTML = "<h3>" + e.poeme + "</h3>" + corpsTexte +
       "<p class='source'>Source : " + e.source + "</p>" +
       (fait ? "<p class='validee'>Poésie rencontrée — elle résonne dans ton parcours.</p>"
             : "<p>Ce fragment circule dans l'espace ; ta proximité le fait entrer dans ton journal.</p>") +
@@ -343,22 +717,24 @@
     document.getElementById("btn-fermer-ecriture").addEventListener("click", function () { p.classList.add("cache"); });
   }
 
-  function surveillerProximite() {
-    var rig = document.getElementById("rig");
-    if (!rig) return;
-    var pos = rig.getAttribute("position");
-    var t = temps();
+  function surveillerProximite(pos) {
     var proche = null, dMin = 1e9;
     L.ECRITURES.forEach(function (e) {
-      var c = L.positionEcriture(e, t);
-      var d = Math.hypot(pos.x - c.x, pos.z - c.z);
+      var m = moteur.poemes[e.id];
+      var d = Math.hypot(pos.x - m.x, pos.z - m.z);
       if (d < dMin) { dMin = d; proche = e; }
     });
     if (proche && dMin < 3.6) {
       if (etat.ecrituresRencontrees.indexOf(proche.id) === -1) {
         L.rencontrerEcriture(etat, proche.id);
         marquerRencontre(proche);
-        sauver(); majHud();
+        majHud();
+      } else {
+        var avant = (etat.rencontresParPoeme || {})[proche.id] || 0;
+        if (etat.ecritureProche !== proche.id) {
+          L.rencontrerEcriture(etat, proche.id);
+          if (proche.comportement === "perte" && avant < 2 && ((etat.rencontresParPoeme || {})[proche.id] || 0) >= 2) revelerPerte(proche);
+        }
       }
       if (etat.ecritureProche !== proche.id) ouvrirEcriture(proche);
     } else if (etat.ecritureProche && dMin >= 4.4) {
@@ -391,21 +767,112 @@
     }).join("");
   }
 
-  /* ---------- Flux d'entrée ---------- */
-  function entrer() {
-    masquerEcran(document.getElementById("ecran-porte"));
-    masquerEcran(document.getElementById("ecran-avatar"));
-    document.getElementById("barre-haut").classList.remove("cache");
-    majHud();
+  /* ---------- Sortie et signature ----------
+     La commande discrète de sortie compose l'image finale de la
+     traversée : la ligne du parcours, les traces résiduelles,
+     la forme de l'entité et le fragment du poème le plus
+     rencontré. Le bloc de signature sobre suit la composition ;
+     l'accès participant vit après cette conclusion. */
+  function ouvrirSortie() {
+    var compo = L.composerSortie(etat, temps());
+    var toile = document.getElementById("toile-sortie");
+    var ctx = toile.getContext("2d");
+    var W = toile.width, H = toile.height;
+    ctx.fillStyle = "#0b1026";
+    ctx.fillRect(0, 0, W, H);
+    function px(x) { return 70 + (x + 60) / 120 * (W - 140); }
+    function pz(z) { return 60 + (z + 60) / 120 * (W - 140); }
+    /* Anneaux de l'espace, en repère discret */
+    ctx.strokeStyle = "rgba(58, 110, 165, 0.35)";
+    ctx.lineWidth = 1;
+    [14, 26, 40, 52].forEach(function (r) {
+      ctx.beginPath();
+      ctx.arc(px(0), pz(0), r / 120 * (W - 140), 0, Math.PI * 2);
+      ctx.stroke();
+    });
+    /* Traces résiduelles */
+    compo.traces.forEach(function (tr) {
+      var c = COULEUR_TRACE[tr.type] || COULEUR_TRACE.rencontre;
+      ctx.fillStyle = "rgba(" + Math.round(c[0] * 255) + ", " + Math.round(c[1] * 255) + ", " + Math.round(c[2] * 255) + ", " + (0.25 + 0.75 * tr.alpha).toFixed(2) + ")";
+      ctx.beginPath();
+      ctx.arc(px(tr.x), pz(tr.z), 2.4, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    /* Ligne du parcours */
+    if (compo.parcours.length > 1) {
+      ctx.strokeStyle = "#7fb2d9";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      compo.parcours.forEach(function (pt, i) {
+        if (i === 0) ctx.moveTo(px(pt.x), pz(pt.z)); else ctx.lineTo(px(pt.x), pz(pt.z));
+      });
+      ctx.stroke();
+    }
+    /* Forme de l'entité, au cœur de la composition */
+    if (compo.entite) {
+      ctx.fillStyle = compo.entite.couleur;
+      ctx.strokeStyle = compo.entite.couleur;
+      var cx = px(0), cy = pz(0), R = 24;
+      ctx.beginPath();
+      if (compo.entite.forme === "box") ctx.rect(cx - R * 0.8, cy - R * 0.8, R * 1.6, R * 1.6);
+      else if (compo.entite.forme === "cone") { ctx.moveTo(cx, cy - R); ctx.lineTo(cx + R * 0.85, cy + R * 0.8); ctx.lineTo(cx - R * 0.85, cy + R * 0.8); ctx.closePath(); }
+      else if (compo.entite.forme === "torus") { ctx.arc(cx, cy, R * 0.85, 0, Math.PI * 2); ctx.moveTo(cx + R * 0.4, cy); ctx.arc(cx, cy, R * 0.4, 0, Math.PI * 2, true); }
+      else if (compo.entite.forme === "octahedron") {
+        for (var k = 0; k < 8; k++) { var ak = k * Math.PI / 4 + Math.PI / 8; var vx = cx + R * Math.cos(ak), vy = cy + R * Math.sin(ak); if (k === 0) ctx.moveTo(vx, vy); else ctx.lineTo(vx, vy); }
+        ctx.closePath();
+      } else ctx.arc(cx, cy, R * 0.8, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    /* Fragment poétique */
+    var yT = W - 40;
+    ctx.fillStyle = "#f0d48a";
+    ctx.font = "italic 21px Georgia, serif";
+    ctx.textAlign = "center";
+    ctx.fillText("— " + compo.poeme, W / 2, yT);
+    ctx.fillStyle = "#e8eef7";
+    ctx.font = "24px Georgia, serif";
+    var lignes = [];
+    compo.fragment.split("\n").forEach(function (versLigne) {
+      var mots = versLigne.split(" "), courant = "";
+      mots.forEach(function (mot) {
+        if ((courant + " " + mot).trim().length > 46 && courant) { lignes.push(courant); courant = mot; }
+        else courant = (courant + " " + mot).trim();
+      });
+      if (courant) lignes.push(courant);
+    });
+    lignes.slice(0, 6).forEach(function (ligne, i) {
+      ctx.fillText(ligne, W / 2, yT + 34 + i * 32);
+    });
+    /* Signature et état de la traversée */
+    var duree = compo.duree;
+    var dureeTxt = Math.floor(duree / 60) + " min " + String(duree % 60).padStart(2, "0") + " s";
+    var dateEtat = new Date().toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" });
+    document.getElementById("signature-sortie").innerHTML =
+      "<p class='sig-titre'>Univers Syntropie</p>" +
+      "<p>Jackson Cardoso Leite</p>" +
+      "<p>Paris, 2026–</p>" +
+      "<p>Sculpture cybernétique évolutive</p>" +
+      "<p>État de l'œuvre · " + dateEtat + "</p>" +
+      "<p>Traversée · " + dureeTxt + " · " + compo.rencontres + " poésies rencontrées · " +
+      compo.evenements + " rencontre(s) poème-image · " + compo.modifications + " modification(s) durable(s) de la session" +
+      (compo.perte ? " · une image du commencement est devenue inaccessible" : "") + "</p>";
+    document.getElementById("ecran-sortie").classList.remove("cache");
+    moteur.actif = false;
   }
 
+  function fermerSortie() {
+    document.getElementById("ecran-sortie").classList.add("cache");
+    moteur.dernierBattement = null;
+    moteur.actif = true;
+    requestAnimationFrame(battre);
+  }
+
+  /* ---------- Ouverture : l'œuvre apparaît dès l'adresse ---------- */
   document.addEventListener("DOMContentLoaded", function () {
     construireScene();
-    rendreAvatar();
     chargerPack();
-    setInterval(surveillerProximite, 450);
+    majHud();
 
-    /* Fondu d'ouverture : le voile se lève doucement sur l'espace */
     var voile = document.getElementById("voile");
     if (voile) {
       if (DYN.fondus) {
@@ -420,36 +887,26 @@
       }
     }
 
-    /* Marques durables des rencontres passées, puis vie de l'espace */
-    setTimeout(appliquerMarquesDurables, 400);
     var sceneEl = document.querySelector("a-scene");
-    if (sceneEl) {
-      if (sceneEl.hasLoaded) construireParticules();
-      else sceneEl.addEventListener("loaded", construireParticules);
+    function demarrerMoteur() {
+      if (moteur.actif) return;
+      construireTraces();
+      initialiserMoteur();
+      rafraichirRegimes(true);
     }
-    setTimeout(construireParticules, 2500);
-    setInterval(animerParticules, 60);
+    if (sceneEl) {
+      if (sceneEl.hasLoaded) demarrerMoteur();
+      else sceneEl.addEventListener("loaded", demarrerMoteur);
+    }
+    setTimeout(function () { if (!moteur.actif) demarrerMoteur(); }, 2500);
     setInterval(deposerSillage, DYN.intervalleSillage || 140);
 
-    var porte = document.getElementById("ecran-porte");
-    if (etat.entite) {
-      document.getElementById("btn-entrer").classList.remove("cache");
-      document.getElementById("txt-porte-etat").textContent = "Ton entité " + etat.entite.nom + " t'attend dans l'univers.";
-    }
-    document.getElementById("btn-entrer").addEventListener("click", entrer);
-    document.getElementById("btn-creer").addEventListener("click", function () {
-      masquerEcran(porte);
-      document.getElementById("ecran-avatar").classList.remove("cache");
-    });
-    document.getElementById("form-avatar").addEventListener("submit", function (ev) {
-      ev.preventDefault();
-      var f = new FormData(ev.target);
-      etat.entite = L.genererEntite({
-        nom: f.get("nom"), element: f.get("element"), couleur: f.get("couleur"),
-        rythme: f.get("rythme"), matiere: f.get("matiere"), intention: f.get("intention")
-      });
-      sauver(); rendreAvatar(); entrer();
-    });
+    /* L'indication de déplacement s'efface doucement */
+    setTimeout(function () {
+      var aide = document.querySelector(".aide");
+      if (aide) aide.classList.add("aide-douce");
+    }, 14000);
+
     document.getElementById("btn-ecritures").addEventListener("click", function () {
       document.getElementById("panneau-ecritures").classList.toggle("cache");
     });
@@ -458,6 +915,16 @@
     });
     document.getElementById("btn-question").addEventListener("click", poserQuestion);
     document.getElementById("champ-question").addEventListener("keydown", function (e) { if (e.key === "Enter") poserQuestion(); });
+    if (DYN.sortie) {
+      document.getElementById("btn-sortie").addEventListener("click", ouvrirSortie);
+      document.getElementById("btn-revenir").addEventListener("click", fermerSortie);
+      document.getElementById("btn-conserver").addEventListener("click", function () {
+        var toile = document.getElementById("toile-sortie");
+        var lien = document.createElement("a");
+        lien.download = "univers-syntropie-traversee.png";
+        lien.href = toile.toDataURL("image/png");
+        lien.click();
+      });
+    }
   });
 })();
-

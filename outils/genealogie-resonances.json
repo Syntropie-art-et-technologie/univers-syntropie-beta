@@ -1,0 +1,162 @@
+[
+ {
+  "fichier": "img-001.jpg",
+  "densite": 0.256,
+  "orientation": 76.7,
+  "coherence": 0.018,
+  "intervalle": 6.8,
+  "traversees": 30.2
+ },
+ {
+  "fichier": "img-002.jpg",
+  "densite": 0.215,
+  "orientation": 142.6,
+  "coherence": 0.166,
+  "intervalle": 10.7,
+  "traversees": 20.4
+ },
+ {
+  "fichier": "img-003.jpg",
+  "densite": 0.248,
+  "orientation": 90.8,
+  "coherence": 0.021,
+  "intervalle": 9.4,
+  "traversees": 26.2
+ },
+ {
+  "fichier": "img-004.jpg",
+  "densite": 0.311,
+  "orientation": 121.3,
+  "coherence": 0.136,
+  "intervalle": 9.5,
+  "traversees": 24.8
+ },
+ {
+  "fichier": "img-005.jpg",
+  "densite": 0.229,
+  "orientation": 130.6,
+  "coherence": 0.082,
+  "intervalle": 10.0,
+  "traversees": 22.2
+ },
+ {
+  "fichier": "img-006.jpg",
+  "densite": 0.329,
+  "orientation": 127.1,
+  "coherence": 0.113,
+  "intervalle": 7.3,
+  "traversees": 28.4
+ },
+ {
+  "fichier": "img-007.jpg",
+  "densite": 0.219,
+  "orientation": 110.3,
+  "coherence": 0.109,
+  "intervalle": 9.7,
+  "traversees": 27.0
+ },
+ {
+  "fichier": "img-008.jpg",
+  "densite": 0.286,
+  "orientation": 99.5,
+  "coherence": 0.107,
+  "intervalle": 7.2,
+  "traversees": 32.6
+ },
+ {
+  "fichier": "img-009.jpg",
+  "densite": 0.263,
+  "orientation": 110.3,
+  "coherence": 0.116,
+  "intervalle": 7.1,
+  "traversees": 32.0
+ },
+ {
+  "fichier": "img-010.jpg",
+  "densite": 0.22,
+  "orientation": 110.4,
+  "coherence": 0.155,
+  "intervalle": 10.3,
+  "traversees": 25.6
+ },
+ {
+  "fichier": "img-011.jpg",
+  "densite": 0.179,
+  "orientation": 130.0,
+  "coherence": 0.05,
+  "intervalle": 11.3,
+  "traversees": 24.0
+ },
+ {
+  "fichier": "img-012.jpg",
+  "densite": 0.282,
+  "orientation": 71.0,
+  "coherence": 0.06,
+  "intervalle": 7.8,
+  "traversees": 29.2
+ },
+ {
+  "fichier": "img-013.jpg",
+  "densite": 0.255,
+  "orientation": 123.5,
+  "coherence": 0.067,
+  "intervalle": 8.1,
+  "traversees": 28.8
+ },
+ {
+  "fichier": "img-014.jpg",
+  "densite": 0.318,
+  "orientation": 116.9,
+  "coherence": 0.16,
+  "intervalle": 5.3,
+  "traversees": 43.0
+ },
+ {
+  "fichier": "img-015.jpg",
+  "densite": 0.23,
+  "orientation": 138.8,
+  "coherence": 0.153,
+  "intervalle": 8.3,
+  "traversees": 29.4
+ },
+ {
+  "fichier": "img-016.jpg",
+  "densite": 0.218,
+  "orientation": 130.4,
+  "coherence": 0.08,
+  "intervalle": 10.4,
+  "traversees": 25.8
+ },
+ {
+  "fichier": "img-017.jpg",
+  "densite": 0.247,
+  "orientation": 94.4,
+  "coherence": 0.061,
+  "intervalle": 9.4,
+  "traversees": 26.8
+ },
+ {
+  "fichier": "img-018.jpg",
+  "densite": 0.304,
+  "orientation": 124.2,
+  "coherence": 0.094,
+  "intervalle": 6.3,
+  "traversees": 36.4
+ },
+ {
+  "fichier": "img-019.jpg",
+  "densite": 0.264,
+  "orientation": 122.6,
+  "coherence": 0.157,
+  "intervalle": 7.2,
+  "traversees": 33.8
+ },
+ {
+  "fichier": "img-020.jpg",
+  "densite": 0.271,
+  "orientation": 103.0,
+  "coherence": 0.102,
+  "intervalle": 8.4,
+  "traversees": 28.6
+ }
+]
