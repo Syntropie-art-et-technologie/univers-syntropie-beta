@@ -115,3 +115,28 @@ Vérifications après révision :
 - Syntaxe des trois scripts vérifiée par `node --check` ; zéro occurrence de « Prix à valider », des anciens écrans d'entrée et de `localStorage` dans le code de l'application.
 - **Fumée navigateur headless** (Chromium + SwiftShader, A-Frame 1.6.0 injecté à l'octet près depuis le fichier officiel — le proxy de la machine refuse le CDN à Chromium, limite de l'environnement de test) : seuil direct sans porte ni questionnaire ; HUD de session actif ; **120 panneaux visibles sur 377** à l'ouverture, compte identique à la logique ; champ de traces à **0 point** au départ ; poème lointain déplacé de **1,68 unité en 3 s** ; contemplation simulée devant une image libre → attraction déclenchée, rencontre poème-image produite, **1 modification durable** et **20 traces-mémoire** visibles ; composition de sortie ouverte avec le bloc de signature complet (date du jour, durée, compteurs de la traversée) ; captures du seuil et de la sortie relues visuellement.
 - Écart consigné : l'erreur CORS sur la police MSDF par défaut d'A-Frame (`cdn.aframe.io/fonts/Roboto-msdf.json`) apparaît dans la fumée locale comme dans la version précédente — le chargement de la police vit chez l'hébergeur du CDN, hors du code de la révision ; les textes des poèmes se lisent sur le site en ligne, comme Jackson les a relus lors des passes orthographiques.
+
+---
+
+## Passe du 20 décembre 2026 (après-midi) — retrait des titres des poèmes et quatrième passe orthographique
+
+Instruction de Jackson : « retirez dans l'univers syntropie des titres à qui correspondent les poèmes, ils sont en jaune ; maintenir que les écrits » — complétée par : « il y a encore des erreurs orthographiques aussi », avec capture montrant un titre jaune « Rve » tronqué à l'écran et le fragment « La vérité est la puissance en acte. / Pour faire fonctionner la conscience, ».
+
+**Retrait des titres** (code : `assets/js/univers.js`) :
+
+- Le panneau de poésie dans l'espace portait, sous le texte du poème, un `a-text` doré `#f0d48a` affichant « — » suivi du nom du poème source du fragment (`e.poeme`) : cet élément sort de la construction de la scène. Le panneau garde son fond, le texte du poème (classe `ecr-texte`) et son point lumineux de rencontre.
+- Le panneau de lecture (`ouvrirEcriture`) ouvrait par un `<h3>` portant le nom du poème : le panneau ouvre désormais directement sur le texte du fragment. La ligne « Source : … » demeure, comme citation de provenance.
+- Éléments conservés tels quels, comme éléments d'interface et de citation : le compteur de poésies du HUD, le journal des écritures (index des fragments rencontrés, avec le nom du poème en référence et le bouton « Rejoindre »), la composition de sortie et sa signature (le titre du poème le plus rencontré y vit en italique dorée, dans l'image composée par le visiteur).
+
+**Quatrième passe orthographique — audit complet et neuf** : relecture intégrale des 133 fragments affichés, comparés à leurs sources (le fichier `poesie/envois/cinq-poemes-page-blanche.txt` pour *J'écris à toi*, *Processus*, *Formation*, *La puissance de l'amour* et *Rêve* ; le blog public, lu en texte complet lors de l'expansion, pour *Que faire avec l'âme ?* et *Guérison*), et relecture des textes d'interface (`index.html`, chaînes du HUD et des panneaux dans `univers.js`, thèmes des 18 séries, README).
+
+- **Vérifications prioritaires demandées par Jackson** : le fragment reve-05 — « La vérité est la puissance en acte. / Pour faire fonctionner la conscience, » — correspond mot pour mot au poème *Rêve* de la source ; le titre « Rve » de la capture : les données portent « Rêve », correctement orthographié ; la troncation venait du rendu du titre doré à l'écran (police MSDF d'A-Frame), et le retrait des titres supprime cet affichage à sa racine.
+- **Résultat : 0 erreur nouvelle relevée dans les textes affichés, 0 correction appliquée par cette passe.** Cumul des quatre passes : 15 corrections (passes 1 et 2).
+- **Cas réservés confirmés intacts dans les données, sans exception** : ame-15 (« Différent de tout qu'a toujours venu. »), ame-19 sans « pas » (« Une image n'existe avant d'être aperçue. »), ame-25 (« Plus jeune que toujours. »), ame-17 aux données / ame-73 au chantier (« Un arbre, un corps, un libre. »), ame-26 aux données / ame-82 au chantier (« Même retourner au temps… »), ame-32 en minuscule initiale (« glisser, permettre le contact. »), registre oral de *J'écris à toi* (jecris-09 « t'es », jecris-15 « Je veux pas », jecris-18 « c'est pas »).
+- **Source contre affichage** : le fichier source des cinq poèmes porte, dans *Processus*, les formes « Nous ammeliorons », « de leur réalisations », « pour tous les questions » ; l'affichage de l'Univers porte les formes corrigées des passes précédentes (« améliorons », « leurs réalisations », « toutes les questions »). La source elle-même demeure à l'état où Jackson l'a écrite ; sa correction éventuelle relève de son geste d'auteur.
+
+Vérifications de la passe :
+
+- `node tests/test_univers.js` — **129 tests verts, 0 échec** : les 127 tests de la révision critique, plus 2 tests nouveaux qui verrouillent la règle des titres (le panneau dans l'espace affiche le texte sans le titre ; le panneau de lecture ouvre sur le texte, sans titre de poème).
+- `node --check` sur `univers.js` après édition.
+- Archive de déploiement régénérée ; le redéploiement Netlify suit la voie du chat principal (crédits de l'équipe suspendus au relevé du 20 décembre, renouvellement du cycle le 16 janvier 2027).

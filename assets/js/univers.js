@@ -188,7 +188,6 @@
       html += '<a-plane width="7.2" height="2.9" color="#101736" material="opacity: 0.62; transparent: true; side: double"' +
         ' animation="property: scale; dir: alternate; dur: 2600; delay: ' + Math.round(e.phase * 2600) + '; loop: true; easing: easeInOutSine; to: 1.04 1.04 1.04"></a-plane>';
       html += '<a-text class="ecr-texte" value="' + echap(texteEspace) + '" align="center" color="#e8eef7" width="6.4" position="0 0.18 0.02"></a-text>';
-      html += '<a-text value="' + echap("— " + e.poeme) + '" align="center" color="#f0d48a" width="5.4" position="0 -1.12 0.02"></a-text>';
       html += '<a-sphere id="ecr-point-' + e.id + '" radius="0.09" position="0 -1.32 0" color="#7fb2d9" material="emissive: #7fb2d9; emissiveIntensity: 0.9"' +
         ' animation="property: scale; dir: alternate; dur: 1300; delay: ' + Math.round(e.phase * 1300) + '; loop: true; easing: easeInOutSine; to: 1.5 1.5 1.5"></a-sphere>';
       html += '</a-entity></a-entity>';
@@ -708,7 +707,7 @@
     } else {
       corpsTexte = "<p class='fragment'>" + vers(e.texte) + "</p>";
     }
-    p.innerHTML = "<h3>" + e.poeme + "</h3>" + corpsTexte +
+    p.innerHTML = corpsTexte +
       "<p class='source'>Source : " + e.source + "</p>" +
       (fait ? "<p class='validee'>Poésie rencontrée — elle résonne dans ton parcours.</p>"
             : "<p>Ce fragment circule dans l'espace ; ta proximité le fait entrer dans ton journal.</p>") +

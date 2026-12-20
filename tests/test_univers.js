@@ -356,6 +356,15 @@ verifie("le fragment de sortie vient du poème le plus rencontré",
 verifie("sans entité née, la composition garde la place de la forme à venir",
   sortie.entite === null);
 
+/* 17. Panneaux de poésie : seuls les écrits, aucun titre affiché
+   (instruction de Jackson, 20 décembre 2026 — les titres des poèmes,
+   affichés en jaune, sortent des panneaux ; les textes demeurent) */
+const srcUnivers = fs.readFileSync(path.join(__dirname, "..", "assets", "js", "univers.js"), "utf8");
+verifie("le panneau dans l'espace affiche le texte du poème sans son titre",
+  srcUnivers.indexOf('echap("— " + e.poeme)') === -1 && srcUnivers.indexOf("ecr-texte") !== -1);
+verifie("le panneau de lecture ouvre sur le texte, sans titre de poème",
+  srcUnivers.indexOf('"<h3>" + e.poeme') === -1);
+
 console.log(`\n${ok} tests verts, ${ko} échecs`);
 process.exit(ko ? 1 : 0);
 
