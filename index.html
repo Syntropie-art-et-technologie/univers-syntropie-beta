@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Univers Syntropie — beta · Sculpture cybernétique</title>
+<meta name="description" content="Version beta de travail de l'univers Syntropie : sculpture cybernétique, entités transsubjectives, cinq salles de pédagogie esthétique et phénoménologique nourries par les archives d'images de Syntropie.">
+<link rel="stylesheet" href="assets/css/univers.css">
+<script src="https://aframe.io/releases/1.6.0/aframe.min.js"></script>
+<script src="assets/js/logique.js"></script>
+<script src="assets/js/univers.js"></script>
+</head>
+<body>
+
+<div id="scene-conteneur" aria-hidden="true"></div>
+
+<!-- Porte de la sculpture cybernétique -->
+<section id="ecran-porte" class="ecran">
+  <div class="carte">
+    <h1>Univers Syntropie</h1>
+    <p><strong>La sculpture cybernétique ouvre son système relationnel aux participants.</strong>
+    L'expérience syntropique donne accès au système vivant de Syntropie : ses concepts, ses archives
+    d'images générées, ses machines et son réseau de relations. Le paiement de l'accès participant
+    soutient le système et fait entrer chaque personne dans son fonctionnement.</p>
+    <div class="niveaux">
+      <div class="niveau">
+        <h3>1 · Dialogue</h3>
+        <p>Conversation avec le concierge épistémique, nourri par le corpus vivant de Syntropie.</p>
+        <span class="prix">Prix à valider par Jackson</span>
+      </div>
+      <div class="niveau">
+        <h3>2 · Immersion</h3>
+        <p>Entrée dans l'univers immersif : une entité transsubjective, un avatar né de ta personnalité,
+        cinq salles de pédagogie esthétique et phénoménologique.</p>
+        <span class="prix">Prix à valider par Jackson</span>
+      </div>
+      <div class="niveau">
+        <h3>3 · Articulation continue</h3>
+        <p>Participation durable au système relationnel : diagnostics, projets et coopérations avec Syntropie.</p>
+        <span class="prix">Prix à valider par Jackson</span>
+      </div>
+    </div>
+    <p id="txt-porte-etat">Cette beta de travail circule librement pendant la phase de construction.
+    Les paiements arriveront avec la validation de Jackson.</p>
+    <div class="actions">
+      <button id="btn-entrer" class="cache">Entrer dans l'univers</button>
+      <button id="btn-creer">Créer mon entité transsubjective</button>
+    </div>
+  </div>
+</section>
+
+<!-- Création d'avatar depuis la personnalité -->
+<section id="ecran-avatar" class="ecran cache">
+  <div class="carte">
+    <h2>Naissance d'une entité transsubjective</h2>
+    <p>Tes réponses dessinent la forme de ton entité : élément, couleur, rythme et matière composent
+    un avatar qui te prolonge dans l'univers et augmente ta possibilité de créer tes réalités.</p>
+    <form id="form-avatar">
+      <fieldset>
+        <legend>Ton nom d'entité (champ libre, génération automatique en laissant vide)</legend>
+        <input type="text" name="nom" maxlength="28" placeholder="Ex. Ondéa">
+      </fieldset>
+      <fieldset>
+        <legend>Élément qui te traverse</legend>
+        <label class="opt"><input type="radio" name="element" value="eau" required> Eau</label>
+        <label class="opt"><input type="radio" name="element" value="terre"> Terre</label>
+        <label class="opt"><input type="radio" name="element" value="feu"> Feu</label>
+        <label class="opt"><input type="radio" name="element" value="air"> Air</label>
+        <label class="opt"><input type="radio" name="element" value="lumiere"> Lumière</label>
+      </fieldset>
+      <fieldset>
+        <legend>Couleur de résonance</legend>
+        <label class="opt"><input type="radio" name="couleur" value="#7fb2d9" required> Bleu morphique</label>
+        <label class="opt"><input type="radio" name="couleur" value="#d98a4a"> Ocre</label>
+        <label class="opt"><input type="radio" name="couleur" value="#7fae6e"> Vert syntropique</label>
+        <label class="opt"><input type="radio" name="couleur" value="#b06ea5"> Violet</label>
+        <label class="opt"><input type="radio" name="couleur" value="#d95f4a"> Rouge braise</label>
+        <label class="opt"><input type="radio" name="couleur" value="#e8e4d8"> Blanc os</label>
+      </fieldset>
+      <fieldset>
+        <legend>Rythme intérieur</legend>
+        <label class="opt"><input type="radio" name="rythme" value="lent" required> Lent</label>
+        <label class="opt"><input type="radio" name="rythme" value="pulsant"> Pulsant</label>
+        <label class="opt"><input type="radio" name="rythme" value="continu"> Continu</label>
+      </fieldset>
+      <fieldset>
+        <legend>Matière de ton entité</legend>
+        <label class="opt"><input type="radio" name="matiere" value="verre" required> Verre</label>
+        <label class="opt"><input type="radio" name="matiere" value="metal"> Métal</label>
+        <label class="opt"><input type="radio" name="matiere" value="pierre"> Pierre</label>
+        <label class="opt"><input type="radio" name="matiere" value="nuage"> Nuage</label>
+      </fieldset>
+      <fieldset>
+        <legend>Un mot-intention pour ton parcours</legend>
+        <input type="text" name="intention" maxlength="40" placeholder="Ex. traversée, écoute, jardin…">
+      </fieldset>
+      <div class="actions">
+        <button type="submit">Donner naissance à mon entité et entrer</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- Barre haute -->
+<header id="barre-haut" class="cache">
+  <span class="titre">UNIVERS SYNTROPIE · BETA</span>
+  <span id="hud-entite"></span>
+  <button id="btn-quetes">Journal de quêtes</button>
+  <button id="btn-dialogue">Dialogue avec le système</button>
+</header>
+<div id="barre-niveau-fond"><div id="barre-niveau"></div></div>
+<p class="aide">Déplacement : Z Q S D ou flèches · Regard : souris · Chaque salle valide une quête.</p>
+
+<!-- Panneau salle -->
+<aside id="panneau-salle" class="panneau cache"></aside>
+
+<!-- Journal de quêtes -->
+<aside id="panneau-quetes" class="panneau cache">
+  <h3>Journal de quêtes — pédagogie esthétique et phénoménologique</h3>
+  <ul id="liste-quetes"></ul>
+</aside>
+
+<!-- Dialogue avec le système -->
+<aside id="panneau-dialogue" class="panneau cache">
+  <h3>Dialogue avec le système — concierge épistémique</h3>
+  <div class="rangee">
+    <input type="text" id="champ-question" placeholder="Pose une question au système Syntropie…">
+    <button id="btn-question">Demander</button>
+  </div>
+  <div id="zone-reponse"><p>Le concierge répond depuis le pack de connaissances publié de Syntropie, avec la source de chaque passage.</p></div>
+</aside>
+
+</body>
+</html>
