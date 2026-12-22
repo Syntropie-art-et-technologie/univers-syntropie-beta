@@ -166,7 +166,7 @@
   var ECRITURES = D.ECRITURES_BRUTES.map(function (e, i) {
     return {
       id: e.id, poeme: e.poeme, texte: e.texte,
-      source: "Poème « " + e.poeme + " » — blog de Jackson Cardoso Leite",
+      source: e.poeme ? "Poème « " + e.poeme + " » — blog de Jackson Cardoso Leite" : "Mot-clé — Univers Syntropie, Jackson Cardoso Leite",
       rayon: 10 + ((i * 41) % 45),
       angle: Math.round(i * (360 / D.ECRITURES_BRUTES.length) + (i % 5) * 4.3),
       vitesse: (i % 2 === 0 ? 1 : -1) * (0.55 + (i % 5) * 0.22),
@@ -890,8 +890,8 @@
     }
     return {
       parcours: etat.parcours.slice(),
-      fragment: poemeChoisi.texte,
-      poeme: poemeChoisi.poeme,
+      fragment: poemeChoisi ? poemeChoisi.texte : "",
+      poeme: poemeChoisi ? poemeChoisi.poeme : "",
       traces: tracesActives(etat, t),
       modifications: Object.keys(etat.modifications).length,
       evenements: etat.evenements.length,

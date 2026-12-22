@@ -1,5 +1,6 @@
-/* Données générées de l'Univers Syntropie — écritures poétiques de Jackson
-   Cardoso Leite (blog public, étiquette Poésie) et sélection d'images des
+/* Données générées de l'Univers Syntropie — mots-clés de Jackson Cardoso
+   Leite (fichier Mots.txt, 22 décembre 2026 : chaque ligne du fichier est
+   une entité de mot unique dans l'espace) et sélection d'images des
    archives (images-experiences-visuelles, INVENTAIRE.md). Régénération :
    voir le document de chantier dans Syntropie > IA, dossier 06. */
 (function (racine) {
@@ -7,669 +8,209 @@
   var DONNEES = {
  "ECRITURES_BRUTES": [
   {
-   "id": "jecris-01",
-   "poeme": "J'écris à toi",
-   "texte": "J'écris à toi,\nToi, qui es présent,"
+   "id": "mot-01",
+   "poeme": "",
+   "texte": "Champs énérgétiques,"
   },
   {
-   "id": "jecris-02",
-   "poeme": "J'écris à toi",
-   "texte": "Toi, qui vis et qui meurs en moi,\nToi,"
+   "id": "mot-02",
+   "poeme": "",
+   "texte": "morphiques,"
   },
   {
-   "id": "jecris-03",
-   "poeme": "J'écris à toi",
-   "texte": "J'écris dans mon corps,\nVecteur d'expression,"
+   "id": "mot-03",
+   "poeme": "",
+   "texte": "gravitationelles et"
   },
   {
-   "id": "jecris-04",
-   "poeme": "J'écris à toi",
-   "texte": "J'évite d'y penser,\nJe libère ma conscience de toi,"
+   "id": "mot-04",
+   "poeme": "",
+   "texte": "vibrationelles"
   },
   {
-   "id": "jecris-05",
-   "poeme": "J'écris à toi",
-   "texte": "Quand même, tu es là,\nToi."
+   "id": "mot-05",
+   "poeme": "",
+   "texte": "Rythme"
   },
   {
-   "id": "jecris-06",
-   "poeme": "J'écris à toi",
-   "texte": "C'est presque une obsession,\nJe dois échapper à cette sensation,"
+   "id": "mot-06",
+   "poeme": "",
+   "texte": "Harmonie"
   },
   {
-   "id": "jecris-07",
-   "poeme": "J'écris à toi",
-   "texte": "Sans raison ni fond,\nMais toi, tu vis et persistes"
+   "id": "mot-07",
+   "poeme": "",
+   "texte": "Mélodie"
   },
   {
-   "id": "jecris-08",
-   "poeme": "J'écris à toi",
-   "texte": "En moi,\nJe vais te chercher chez les autres,"
+   "id": "mot-08",
+   "poeme": "",
+   "texte": "enfilage"
   },
   {
-   "id": "jecris-09",
-   "poeme": "J'écris à toi",
-   "texte": "Comme toi, t'es ce que d'autres ont été avant en moi,\nMais moi, je vis et persiste,"
+   "id": "mot-09",
+   "poeme": "",
+   "texte": "feutrage"
   },
   {
-   "id": "jecris-10",
-   "poeme": "J'écris à toi",
-   "texte": "Pour la vie, pour l'esprit,\nPour le corps, pour le désir."
+   "id": "mot-10",
+   "poeme": "",
+   "texte": "emmêlement"
   },
   {
-   "id": "jecris-11",
-   "poeme": "J'écris à toi",
-   "texte": "Force, pulsion et passion.\nJe veux t'oublier"
+   "id": "mot-11",
+   "poeme": "",
+   "texte": "suivi"
   },
   {
-   "id": "jecris-12",
-   "poeme": "J'écris à toi",
-   "texte": "Pour ne pas souffrir de ta distance et de ce doute fatal...\nPour échapper à cette prison."
+   "id": "mot-12",
+   "poeme": "",
+   "texte": "tri"
   },
   {
-   "id": "jecris-13",
-   "poeme": "J'écris à toi",
-   "texte": "Je veux vivre, respirer l'air pur du jour,\nMarcher entre les arbres et sentir l'espoir,"
+   "id": "mot-13",
+   "poeme": "",
+   "texte": "threading"
   },
   {
-   "id": "jecris-14",
-   "poeme": "J'écris à toi",
-   "texte": "Toi, tu ne représentes pas ça pour moi,\nTu représentes la douleur, et je ne veux pas de cette angoisse."
+   "id": "mot-14",
+   "poeme": "",
+   "texte": "felting"
   },
   {
-   "id": "jecris-15",
-   "poeme": "J'écris à toi",
-   "texte": "Attends, reste, s'il te plaît,\nJe veux pas te laisser,"
+   "id": "mot-15",
+   "poeme": "",
+   "texte": "tangling"
   },
   {
-   "id": "jecris-16",
-   "poeme": "J'écris à toi",
-   "texte": "Je ne veux pas pécher,\nAttends..."
+   "id": "mot-16",
+   "poeme": "",
+   "texte": "tracking"
   },
   {
-   "id": "jecris-17",
-   "poeme": "J'écris à toi",
-   "texte": "Je veux t'embrasser\nJusqu'au jour suivant..."
+   "id": "mot-17",
+   "poeme": "",
+   "texte": "sorting"
   },
   {
-   "id": "jecris-18",
-   "poeme": "J'écris à toi",
-   "texte": "Mais c'est pas permis !\nC'est pas désirable ni envisageable, même aux yeux du destin !"
+   "id": "mot-18",
+   "poeme": "",
+   "texte": "racines et parcours"
   },
   {
-   "id": "jecris-19",
-   "poeme": "J'écris à toi",
-   "texte": "Et qui suis-je face à l'avenir ?\nQuelqu'un d'autre m'attend,"
+   "id": "mot-19",
+   "poeme": "",
+   "texte": "web / réseau de processus"
   },
   {
-   "id": "jecris-20",
-   "poeme": "J'écris à toi",
-   "texte": "Quelqu'un de meilleur,\nQuand j'irai mieux, et quand le vent, enfin, se lèvera,"
+   "id": "mot-20",
+   "poeme": "",
+   "texte": "articulatoires / transversaux"
   },
   {
-   "id": "jecris-21",
-   "poeme": "J'écris à toi",
-   "texte": "Il faut, enfin, que nous tentions de vivre."
+   "id": "mot-21",
+   "poeme": "",
+   "texte": "sélection"
   },
   {
-   "id": "processus-01",
-   "poeme": "Processus",
-   "texte": "Le temps infini, la disposition infinie.\nL'intuition guidée par la perfection."
+   "id": "mot-22",
+   "poeme": "",
+   "texte": "apprentissage"
   },
   {
-   "id": "processus-02",
-   "poeme": "Processus",
-   "texte": "Les machines se configurent avec perfection pour notre équilibre, notre bonheur et notre bien-être sur Terre.\nLa vie est parfaitement réalisée en nous."
+   "id": "mot-23",
+   "poeme": "",
+   "texte": "transmission des pratiques"
   },
   {
-   "id": "processus-03",
-   "poeme": "Processus",
-   "texte": "La conscience possède un pouvoir infiniment gracieux de renouveler le monde pour le bien.\nQue la paix, la dignité et la stabilité intérieure soient toujours dans nos esprits."
+   "id": "mot-24",
+   "poeme": "",
+   "texte": "subjectivité polyphonique"
   },
   {
-   "id": "processus-04",
-   "poeme": "Processus",
-   "texte": "Notre perfection s'engendre dans la pratique processuelle,\nNous améliorons nos actions à chaque instant de leurs réalisations."
+   "id": "mot-25",
+   "poeme": "",
+   "texte": "champs de virtualités"
   },
   {
-   "id": "processus-05",
-   "poeme": "Processus",
-   "texte": "L'amour est la réponse pour toutes les questions.\nLa vie est parfaite."
+   "id": "mot-26",
+   "poeme": "",
+   "texte": "tentacularité"
   },
   {
-   "id": "formation-01",
-   "poeme": "Formation",
-   "texte": "L'amour, le désir,\nLa liberté, l'affection."
+   "id": "mot-27",
+   "poeme": "",
+   "texte": "Trame"
   },
   {
-   "id": "formation-02",
-   "poeme": "Formation",
-   "texte": "La raison, la forme,\nL'équilibre, la vie !"
+   "id": "mot-28",
+   "poeme": "",
+   "texte": "Relais de narratives morphiques-sémiotiques transversale"
   },
   {
-   "id": "formation-03",
-   "poeme": "Formation",
-   "texte": "La poésie, la dynamique,\nLe vers, la mélodie."
+   "id": "mot-29",
+   "poeme": "",
+   "texte": "Restructuration cognitive"
   },
   {
-   "id": "formation-04",
-   "poeme": "Formation",
-   "texte": "La séquence, l'image,\nLe film, le récit."
+   "id": "mot-30",
+   "poeme": "",
+   "texte": "Connexions"
   },
   {
-   "id": "formation-05",
-   "poeme": "Formation",
-   "texte": "La composition, l'ordre,\nLe sujet, la puissance."
+   "id": "mot-31",
+   "poeme": "",
+   "texte": "Intégrations"
   },
   {
-   "id": "formation-06",
-   "poeme": "Formation",
-   "texte": "La structure, l'instance,\nLe système, l'information."
+   "id": "mot-32",
+   "poeme": "",
+   "texte": "Intégrations cérébrales perception-action"
   },
   {
-   "id": "formation-07",
-   "poeme": "Formation",
-   "texte": "Le contexte, la communication,\nLa vibration, le corps."
+   "id": "mot-33",
+   "poeme": "",
+   "texte": "pulsion"
   },
   {
-   "id": "formation-08",
-   "poeme": "Formation",
-   "texte": "La vie infiniment\nDite comme vraie !"
+   "id": "mot-34",
+   "poeme": "",
+   "texte": "affection"
   },
   {
-   "id": "puissance-01",
-   "poeme": "La puissance de l'amour",
-   "texte": "Après avoir confirmé que la réalisation de l'amour est possible,\nIl faut transfigurer ce qu'il doit être pour reconnaître la vérité."
+   "id": "mot-35",
+   "poeme": "",
+   "texte": "cognition"
   },
   {
-   "id": "puissance-02",
-   "poeme": "La puissance de l'amour",
-   "texte": "La vérité est le chemin à poursuivre par chacun,\nChacun.e connaît le sien."
+   "id": "mot-36",
+   "poeme": "",
+   "texte": "modulation"
   },
   {
-   "id": "puissance-03",
-   "poeme": "La puissance de l'amour",
-   "texte": "Une barque dans la mer,\nDans une direction."
+   "id": "mot-37",
+   "poeme": "",
+   "texte": "répétition"
   },
   {
-   "id": "puissance-04",
-   "poeme": "La puissance de l'amour",
-   "texte": "L'imagination est la création de la vérité dans un sens spécifique.\nParler avec un est parler avec un tout,"
+   "id": "mot-38",
+   "poeme": "",
+   "texte": "transposition"
   },
   {
-   "id": "puissance-05",
-   "poeme": "La puissance de l'amour",
-   "texte": "Dans la mesure où chacun.e est une multitude.\nL'amour exige une méthodologie, semble-t-il,"
+   "id": "mot-39",
+   "poeme": "",
+   "texte": "juxtaposition"
   },
   {
-   "id": "puissance-06",
-   "poeme": "La puissance de l'amour",
-   "texte": "Pour le pratiquer, il faut des technicités.\nUn nombre de règles dans des structures conventionnelles,"
+   "id": "mot-40",
+   "poeme": "",
+   "texte": "Dynamique"
   },
   {
-   "id": "puissance-07",
-   "poeme": "La puissance de l'amour",
-   "texte": "Et qui respectent, en même temps, des normes éthiques de leur application.\nL'éthique étant ce qui est agréable au sens d'une société générale,"
-  },
-  {
-   "id": "puissance-08",
-   "poeme": "La puissance de l'amour",
-   "texte": "Dans un contexte partagé où les individus formulent\nLeurs circuits de transindividuation."
-  },
-  {
-   "id": "reve-01",
-   "poeme": "Rêve",
-   "texte": "Pour vivre. Pour créer ce que nous sommes.\nPour trouver et configurer la liberté."
-  },
-  {
-   "id": "reve-02",
-   "poeme": "Rêve",
-   "texte": "Pour absorber tout ce qui est possible pour nous.\nPour transfigurer la forme."
-  },
-  {
-   "id": "reve-03",
-   "poeme": "Rêve",
-   "texte": "Pour vivre plus que quelque chose,\nEt avoir le sentiment d'être rempli par la totalité des faits."
-  },
-  {
-   "id": "reve-04",
-   "poeme": "Rêve",
-   "texte": "Grandir, devenir plus fort, plus puissant.\nSuivre une ligne, l'exposer."
-  },
-  {
-   "id": "reve-05",
-   "poeme": "Rêve",
-   "texte": "La vérité est la puissance en acte.\nPour faire fonctionner la conscience,"
-  },
-  {
-   "id": "reve-06",
-   "poeme": "Rêve",
-   "texte": "Et suivre la raison en train de construire.\nAugmenter le sens critique…"
-  },
-  {
-   "id": "reve-07",
-   "poeme": "Rêve",
-   "texte": "Il faut expérimenter !\nFaire sentir."
-  },
-  {
-   "id": "reve-08",
-   "poeme": "Rêve",
-   "texte": "Bonheur, chaleur,\nLe rythme de la chanson"
-  },
-  {
-   "id": "reve-09",
-   "poeme": "Rêve",
-   "texte": "Et les pulsions qui nous traversent.\nC'est facile, assez facile,"
-  },
-  {
-   "id": "reve-10",
-   "poeme": "Rêve",
-   "texte": "D'oublier ou de se rappeler,\nMais décider…"
-  },
-  {
-   "id": "reve-11",
-   "poeme": "Rêve",
-   "texte": "Aussi facile.\nMonter des questions,"
-  },
-  {
-   "id": "reve-12",
-   "poeme": "Rêve",
-   "texte": "Suivre des plans d'une vie en constante expansion.\nPour faire et générer aussi des réponses comme des sensibilités"
-  },
-  {
-   "id": "reve-13",
-   "poeme": "Rêve",
-   "texte": "Pour vivre, et réagir, et créer,\nPour avoir des structures sensorielles dans la conscience,"
-  },
-  {
-   "id": "reve-14",
-   "poeme": "Rêve",
-   "texte": "Qui seront capables de s'articuler avec les questions d'une forme agentielle.\nTout contexte est agentiel."
-  },
-  {
-   "id": "ame-01",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Ça dépend de l'objectif."
-  },
-  {
-   "id": "ame-02",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Ça dépend de la raison."
-  },
-  {
-   "id": "ame-03",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "À des constructions transversales."
-  },
-  {
-   "id": "ame-04",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "À l'écoute des émotions."
-  },
-  {
-   "id": "ame-05",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Une histoire racontée il y a des années."
-  },
-  {
-   "id": "ame-06",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Une puissance vibratile dans le paysage cosmique du présent."
-  },
-  {
-   "id": "ame-07",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "La communication avec une chronologie d'impulsions"
-  },
-  {
-   "id": "ame-08",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Vers des rythmes vivants."
-  },
-  {
-   "id": "ame-09",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Faire vivre des intensités ;"
-  },
-  {
-   "id": "ame-10",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Animer l'esprit, l'âme et le corps,"
-  },
-  {
-   "id": "ame-11",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Donner des réponses aux plus profondes sensations."
-  },
-  {
-   "id": "ame-12",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Établir une cohérence entre des composantes,"
-  },
-  {
-   "id": "ame-13",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Vivre pour une cause."
-  },
-  {
-   "id": "ame-14",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Pour permettre la création d'un nouveau moyen d'être,"
-  },
-  {
-   "id": "ame-15",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Différent de tout qu'a toujours venu."
-  },
-  {
-   "id": "ame-16",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Être guidée."
-  },
-  {
-   "id": "ame-17",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Un arbre, un corps, un libre."
-  },
-  {
-   "id": "ame-18",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Expérimenter les effets des images."
-  },
-  {
-   "id": "ame-19",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Une image n'existe avant d'être aperçue."
-  },
-  {
-   "id": "ame-20",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Une image est son effet dans la conscience."
-  },
-  {
-   "id": "ame-21",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Le sacré est dans l'effet."
-  },
-  {
-   "id": "ame-22",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Les effets sont abstraits."
-  },
-  {
-   "id": "ame-23",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Configurer est mettre une cause dans l'énergie d'un effet."
-  },
-  {
-   "id": "ame-24",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Être jeune, très jeune,"
-  },
-  {
-   "id": "ame-25",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Plus jeune que toujours."
-  },
-  {
-   "id": "ame-26",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Même retourner au temps, pour retrouver des sensations,"
-  },
-  {
-   "id": "ame-27",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Donner de la voix aux émotions perdues."
-  },
-  {
-   "id": "ame-28",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Une exploration."
-  },
-  {
-   "id": "ame-29",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Connaître, arriver, comprendre,"
-  },
-  {
-   "id": "ame-30",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Fluctuer, cartographier, faire immanence."
-  },
-  {
-   "id": "ame-31",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "Faire rhizome, carte, traverser des affects,"
-  },
-  {
-   "id": "ame-32",
-   "poeme": "Que faire avec l'âme ?",
-   "texte": "glisser, permettre le contact."
-  },
-  {
-   "id": "guerison-01",
-   "poeme": "Guérison",
-   "texte": "Direction. Expérimentation. Définition."
-  },
-  {
-   "id": "guerison-02",
-   "poeme": "Guérison",
-   "texte": "Il faut distinguer le vrai du faux."
-  },
-  {
-   "id": "guerison-03",
-   "poeme": "Guérison",
-   "texte": "Regard. Obstination. Persévérance. Amour."
-  },
-  {
-   "id": "guerison-04",
-   "poeme": "Guérison",
-   "texte": "Un mouvement dans l'âme."
-  },
-  {
-   "id": "guerison-05",
-   "poeme": "Guérison",
-   "texte": "La pratique définit la direction."
-  },
-  {
-   "id": "guerison-06",
-   "poeme": "Guérison",
-   "texte": "Organisation, forme, structure, ordre."
-  },
-  {
-   "id": "guerison-07",
-   "poeme": "Guérison",
-   "texte": "Raison, perception,"
-  },
-  {
-   "id": "guerison-08",
-   "poeme": "Guérison",
-   "texte": "Nous voulons la dynamique dans l'esprit."
-  },
-  {
-   "id": "guerison-09",
-   "poeme": "Guérison",
-   "texte": "La vitesse, la souplesse, l'harmonie et le geste subtil."
-  },
-  {
-   "id": "guerison-10",
-   "poeme": "Guérison",
-   "texte": "La pratique fait avancer la raison"
-  },
-  {
-   "id": "guerison-11",
-   "poeme": "Guérison",
-   "texte": "Si la pratique est ancrée dans une direction agréable."
-  },
-  {
-   "id": "guerison-12",
-   "poeme": "Guérison",
-   "texte": "L'agréable, chacun.e le définira pour soi,"
-  },
-  {
-   "id": "guerison-13",
-   "poeme": "Guérison",
-   "texte": "Mais toutes les personnes ont besoin d'eau pour vivre."
-  },
-  {
-   "id": "guerison-14",
-   "poeme": "Guérison",
-   "texte": "L'eau peut être stylisée de diverses manières,"
-  },
-  {
-   "id": "guerison-15",
-   "poeme": "Guérison",
-   "texte": "Les jus, par exemple, en sont une."
-  },
-  {
-   "id": "guerison-16",
-   "poeme": "Guérison",
-   "texte": "Les tâches sont là pour être réalisées,"
-  },
-  {
-   "id": "guerison-17",
-   "poeme": "Guérison",
-   "texte": "Il faut que nous les aimions"
-  },
-  {
-   "id": "guerison-18",
-   "poeme": "Guérison",
-   "texte": "Et les fassions avec excellence."
-  },
-  {
-   "id": "guerison-19",
-   "poeme": "Guérison",
-   "texte": "La méthode doit être bien développée,"
-  },
-  {
-   "id": "guerison-20",
-   "poeme": "Guérison",
-   "texte": "Et surtout permettre le changement."
-  },
-  {
-   "id": "guerison-21",
-   "poeme": "Guérison",
-   "texte": "Le goût pour les jus, chacun a le sien,"
-  },
-  {
-   "id": "guerison-22",
-   "poeme": "Guérison",
-   "texte": "Un jus, le plus intéressant qui soit, ne serait pas agréable à tous."
-  },
-  {
-   "id": "guerison-23",
-   "poeme": "Guérison",
-   "texte": "Avoir un objectif semble apporter plus de clarté"
-  },
-  {
-   "id": "guerison-24",
-   "poeme": "Guérison",
-   "texte": "Pour guider la direction de la barque."
-  },
-  {
-   "id": "guerison-25",
-   "poeme": "Guérison",
-   "texte": "Les directions sont établies collectivement,"
-  },
-  {
-   "id": "guerison-26",
-   "poeme": "Guérison",
-   "texte": "Dans les agencements, d'ordre relationnel."
-  },
-  {
-   "id": "guerison-27",
-   "poeme": "Guérison",
-   "texte": "Toujours, la communication semble être la technique par laquelle"
-  },
-  {
-   "id": "guerison-28",
-   "poeme": "Guérison",
-   "texte": "La direction est produite dans les esprits."
-  },
-  {
-   "id": "guerison-29",
-   "poeme": "Guérison",
-   "texte": "Les communications sont ancrées dans les institutions,"
-  },
-  {
-   "id": "guerison-30",
-   "poeme": "Guérison",
-   "texte": "Chaque institution est inscrite dans un paysage, écosystème agentiel,"
-  },
-  {
-   "id": "guerison-31",
-   "poeme": "Guérison",
-   "texte": "Machinique, transversal."
-  },
-  {
-   "id": "guerison-32",
-   "poeme": "Guérison",
-   "texte": "Il faut, nous semble-t-il, qu'il soit organisé."
-  },
-  {
-   "id": "guerison-33",
-   "poeme": "Guérison",
-   "texte": "Par organisation, un système cohérent d'informations en transversalité."
-  },
-  {
-   "id": "guerison-34",
-   "poeme": "Guérison",
-   "texte": "Chaque fois qu'un mot est utilisé, il réacquiert un sens."
-  },
-  {
-   "id": "guerison-35",
-   "poeme": "Guérison",
-   "texte": "Comme une note dans la musique, il est en relation synchronique et diachronique"
-  },
-  {
-   "id": "guerison-36",
-   "poeme": "Guérison",
-   "texte": "Avec toutes les autres notes d'une pièce."
-  },
-  {
-   "id": "guerison-37",
-   "poeme": "Guérison",
-   "texte": "La conscience doit être configurée"
-  },
-  {
-   "id": "guerison-38",
-   "poeme": "Guérison",
-   "texte": "Pour produire de bonnes perceptions,"
-  },
-  {
-   "id": "guerison-39",
-   "poeme": "Guérison",
-   "texte": "La bonne intuition est le fruit d'une conscience harmonieuse."
-  },
-  {
-   "id": "guerison-40",
-   "poeme": "Guérison",
-   "texte": "Il y a, semble-t-il, des principes généraux pour tous les corps vivants ;"
-  },
-  {
-   "id": "guerison-41",
-   "poeme": "Guérison",
-   "texte": "Évidemment, les mots sont relatifs, mais si nous suivons le sens général que nous avons"
-  },
-  {
-   "id": "guerison-42",
-   "poeme": "Guérison",
-   "texte": "Du mot « amour », alors, il semble que ce soit un principe général de l'âme humaine."
-  },
-  {
-   "id": "guerison-43",
-   "poeme": "Guérison",
-   "texte": "La pratique est le moment où la conscience s'ajuste."
-  },
-  {
-   "id": "guerison-44",
-   "poeme": "Guérison",
-   "texte": "Chaque instance est réglée sur une structure interne"
-  },
-  {
-   "id": "guerison-45",
-   "poeme": "Guérison",
-   "texte": "Ordonnée par des conventions établies par la diversité des pratiques et des partages."
+   "id": "mot-41",
+   "poeme": "",
+   "texte": "Mouvement"
   }
  ],
  "IMAGES": [
@@ -3307,6 +2848,15 @@
    "totalImages": 368,
    "totalFragments": 133,
    "note": "Trois séries nouvelles depuis les planches 15 (bio-art), 21 (encre et croquis biomécaniques) et 27 (installations pastel florales) ; dynamiques de vie : dérive des anneaux et des séries, champ de particules, sillage de l'entité, halos de résonance."
+  },
+  {
+   "vague": 3,
+   "date": "2026-12-22",
+   "imagesAjoutees": 0,
+   "fragmentsAjoutes": -92,
+   "totalImages": 368,
+   "totalFragments": 41,
+   "note": "Consigne de Jackson du 22 décembre 2026 : les 133 fragments de poésies sortent de l'espace ; 41 mots-clés entrent en circulation, un par ligne de son fichier Mots.txt, chaque entité porte une seule ligne, aucun ensemble généré. Les images circulent par la dérive lente des séries et des anneaux, les mots par leurs orbites lentes."
   }
  ],
  "DYNAMIQUE": {

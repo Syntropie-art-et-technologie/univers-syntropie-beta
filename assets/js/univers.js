@@ -115,6 +115,125 @@
       (visibleInitial(p) ? "" : ' visible="false"') + "></a-plane>";
   }
 
+  /* ---------- Gameplay : circulation de jeu, sans cliquer ----------
+     Consigne de Jackson du 22 décembre 2026 : la circulation devient
+     celle d'un jeu — le regard suit la souris librement, sans clic
+     maintenu ni glisser ; les touches portent un déplacement
+     continu, avec course et hauteur. Deux composants A-Frame :
+     regard-libre (sur la caméra) et deplacement-jeu (sur le rig). */
+  if (window.AFRAME) {
+    AFRAME.registerComponent("regard-libre", {
+      init: function () {
+        var self = this;
+        this.yawCible = 0; this.pitchCible = 0;
+        this.yaw = 0; this.pitch = 0;
+        this.dernierX = null; this.dernierY = null;
+        this.tactile = null;
+        var SENS = 0.0023, LIM = 1.45;
+        function surInterface(e) {
+          var t = e.target;
+          return !!(t && t.closest && t.closest("aside, header, button, a, input, textarea, select"));
+        }
+        this._souris = function (e) {
+          if (surInterface(e)) { self.dernierX = null; self.dernierY = null; return; }
+          var dx = (typeof e.movementX === "number") ? e.movementX : (self.dernierX === null ? 0 : e.clientX - self.dernierX);
+          var dy = (typeof e.movementY === "number") ? e.movementY : (self.dernierY === null ? 0 : e.clientY - self.dernierY);
+          self.dernierX = e.clientX; self.dernierY = e.clientY;
+          self.yawCible -= dx * SENS;
+          self.pitchCible -= dy * SENS;
+          self.pitchCible = Math.max(-LIM, Math.min(LIM, self.pitchCible));
+        };
+        window.addEventListener("mousemove", this._souris);
+        this._tactileDebut = function (e) {
+          if (e.touches.length === 1) self.tactile = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        };
+        this._tactileBouger = function (e) {
+          if (!self.tactile || e.touches.length !== 1) return;
+          var t = e.touches[0];
+          self.yawCible -= (t.clientX - self.tactile.x) * 0.0042;
+          self.pitchCible -= (t.clientY - self.tactile.y) * 0.0042;
+          self.pitchCible = Math.max(-LIM, Math.min(LIM, self.pitchCible));
+          self.tactile = { x: t.clientX, y: t.clientY };
+        };
+        window.addEventListener("touchstart", this._tactileDebut, { passive: true });
+        window.addEventListener("touchmove", this._tactileBouger, { passive: true });
+        /* Un clic sur la scène capture la souris (mode jeu intégral) ;
+           Échap la libère. Le regard libre fonctionne sans ce clic. */
+        this._clic = function (e) {
+          var scene = document.querySelector("a-scene");
+          if (scene && scene.canvas && e.target === scene.canvas && scene.canvas.requestPointerLock) scene.canvas.requestPointerLock();
+        };
+        window.addEventListener("click", this._clic);
+      },
+      tick: function (t, dt) {
+        var k = 1 - Math.exp(-(dt || 16) * 0.012);
+        this.yaw += (this.yawCible - this.yaw) * k;
+        this.pitch += (this.pitchCible - this.pitch) * k;
+        var o = this.el.object3D;
+        o.rotation.order = "YXZ";
+        o.rotation.y = this.yaw;
+        o.rotation.x = this.pitch;
+        o.rotation.z = 0;
+      },
+      remove: function () {
+        window.removeEventListener("mousemove", this._souris);
+        window.removeEventListener("touchstart", this._tactileDebut);
+        window.removeEventListener("touchmove", this._tactileBouger);
+        window.removeEventListener("click", this._clic);
+      }
+    });
+
+    AFRAME.registerComponent("deplacement-jeu", {
+      init: function () {
+        var self = this;
+        this.touchesPressees = {};
+        this.vit = { x: 0, y: 0, z: 0 };
+        function saisieEnCours() {
+          var a = document.activeElement;
+          return !!a && (a.tagName === "INPUT" || a.tagName === "TEXTAREA");
+        }
+        this._bas = function (e) {
+          if (saisieEnCours() || e.metaKey || e.ctrlKey) return;
+          self.touchesPressees[e.code] = true;
+          if (e.code === "Space") e.preventDefault();
+        };
+        this._haut = function (e) { self.touchesPressees[e.code] = false; };
+        window.addEventListener("keydown", this._bas);
+        window.addEventListener("keyup", this._haut);
+      },
+      tick: function (t, dtMs) {
+        var dt = Math.min(0.05, (dtMs || 16) / 1000);
+        var p = this.touchesPressees;
+        var cam = document.querySelector("a-camera");
+        var yaw = cam ? cam.object3D.rotation.y : 0;
+        var avant = ((p.KeyW || p.ArrowUp) ? 1 : 0) - ((p.KeyS || p.ArrowDown) ? 1 : 0);
+        var cote = ((p.KeyD || p.ArrowRight) ? 1 : 0) - ((p.KeyA || p.ArrowLeft) ? 1 : 0);
+        var haut = (p.Space ? 1 : 0) - (p.KeyC ? 1 : 0);
+        var course = (p.ShiftLeft || p.ShiftRight) ? 13 : 6;
+        var sy = Math.sin(yaw), cy = Math.cos(yaw);
+        var dx = (-sy * avant + cy * cote), dz = (-cy * avant - sy * cote);
+        var norm = Math.hypot(dx, dz);
+        if (norm > 1) { dx /= norm; dz /= norm; }
+        var k = 1 - Math.exp(-dt * 6);
+        this.vit.x += (dx * course - this.vit.x) * k;
+        this.vit.z += (dz * course - this.vit.z) * k;
+        this.vit.y += (haut * 4.5 - this.vit.y) * k;
+        var o = this.el.object3D;
+        o.position.x += this.vit.x * dt;
+        o.position.z += this.vit.z * dt;
+        o.position.y += this.vit.y * dt;
+        var rMax = L.ESPACE.rayon - 2;
+        var r = Math.hypot(o.position.x, o.position.z);
+        if (r > rMax) { o.position.x *= rMax / r; o.position.z *= rMax / r; }
+        o.position.y = Math.max(0.4, Math.min(14, o.position.y));
+      },
+      remove: function () {
+        window.removeEventListener("keydown", this._bas);
+        window.removeEventListener("keyup", this._haut);
+      }
+    });
+  }
+
   /* ---------- Construction de la scène : un grand espace unique ---------- */
   function construireScene() {
     var conteneur = document.getElementById("scene-conteneur");
@@ -185,15 +304,15 @@
       var texteEspace = L.texteVisibleEspace(e, 0);
       html += '<a-entity id="ecr-' + e.id + '">';
       html += '<a-entity id="ecr-corps-' + e.id + '">';
-      html += '<a-plane width="7.2" height="2.9" color="#101736" material="opacity: 0.62; transparent: true; side: double"' +
-        ' animation="property: scale; dir: alternate; dur: 2600; delay: ' + Math.round(e.phase * 2600) + '; loop: true; easing: easeInOutSine; to: 1.04 1.04 1.04"></a-plane>';
-      html += '<a-text class="ecr-texte" value="' + echap(texteEspace) + '" align="center" color="#e8eef7" width="6.4" position="0 0.18 0.02"></a-text>';
-      html += '<a-sphere id="ecr-point-' + e.id + '" radius="0.09" position="0 -1.32 0" color="#7fb2d9" material="emissive: #7fb2d9; emissiveIntensity: 0.9"' +
-        ' animation="property: scale; dir: alternate; dur: 1300; delay: ' + Math.round(e.phase * 1300) + '; loop: true; easing: easeInOutSine; to: 1.5 1.5 1.5"></a-sphere>';
+      /* Consigne de Jackson du 22 décembre 2026 : les mots fluctuent
+         seuls dans l'espace — aucun écran derrière le mot, aucun point
+         bleu ; la pulsation porte le texte lui-même. */
+      html += '<a-text class="ecr-texte" value="' + echap(texteEspace) + '" align="center" color="#e8eef7" width="6.4" position="0 0 0.02"' +
+        ' animation="property: scale; dir: alternate; dur: 2600; delay: ' + Math.round(e.phase * 2600) + '; loop: true; easing: easeInOutSine; to: 1.04 1.04 1.04"></a-text>';
       html += '</a-entity></a-entity>';
     });
 
-    html += '<a-entity id="rig" position="0 0 13"><a-camera wasd-controls="acceleration: 30" look-controls="pointerLockEnabled: false"><a-cursor color="#cfe3f5"></a-cursor></a-camera></a-entity>';
+    html += '<a-entity id="rig" position="0 0 13" deplacement-jeu><a-camera regard-libre><a-cursor color="#cfe3f5"></a-cursor></a-camera></a-entity>';
     html += "</a-scene>";
     conteneur.innerHTML = html;
 
@@ -499,15 +618,13 @@
     moteur.focus = lectureId;
     L.ECRITURES.forEach(function (e) {
       var m = moteur.poemes[e.id];
-      if (!m.plan) return;
+      if (!m.texte) return;
       var d = Math.hypot(pos.x - m.x, pos.z - m.z);
       if (lectureId && d < 16) {
         var plein = e.id === lectureId;
-        m.plan.setAttribute("material", "opacity", plein ? "0.88" : "0.2");
-        if (m.texte) m.texte.setAttribute("opacity", plein ? "1" : "0.3");
+        m.texte.setAttribute("opacity", plein ? "1" : "0.3");
       } else if (changement || lectureId) {
-        m.plan.setAttribute("material", "opacity", "0.62");
-        if (m.texte) m.texte.setAttribute("opacity", "1");
+        m.texte.setAttribute("opacity", "1");
       }
     });
   }
@@ -669,16 +786,16 @@
       var tr = etat.entite.traits;
       hud.innerHTML = "<strong>" + etat.entite.nom + "</strong> · entité née du parcours — immobilité " + tr.immobilite +
         " %, retours " + tr.retours + ", poèmes " + tr.presPoemes + " %, images " + tr.presImages +
-        " % · niveau d'articulation : <strong>" + niv + "</strong> (" + etat.ecrituresRencontrees.length + "/" + total + " poésies rencontrées)";
+        " % · niveau d'articulation : <strong>" + niv + "</strong> (" + etat.ecrituresRencontrees.length + "/" + total + " mots-clés rencontrés)";
     } else {
-      hud.textContent = "L'entité se compose de ton parcours… · " + etat.ecrituresRencontrees.length + "/" + total + " poésies rencontrées";
+      hud.textContent = "L'entité se compose de ton parcours… · " + etat.ecrituresRencontrees.length + "/" + total + " mots-clés rencontrés";
     }
     document.getElementById("barre-niveau").style.width = (etat.ecrituresRencontrees.length / total * 100) + "%";
     var liste = document.getElementById("liste-ecritures");
     liste.innerHTML = L.ECRITURES.map(function (e) {
       var fait = etat.ecrituresRencontrees.indexOf(e.id) !== -1;
       var apercu = e.texte.split("\n")[0];
-      return '<li class="' + (fait ? "fait" : "") + '"><span>' + (fait ? "✓" : "○") + " " + e.poeme + " — " + apercu + '</span>' +
+      return '<li class="' + (fait ? "fait" : "") + '"><span>' + (fait ? "✓" : "○") + " " + (e.poeme ? e.poeme + " — " : "") + apercu + '</span>' +
         '<button data-rejoindre="' + e.id + '">Rejoindre</button></li>';
     }).join("");
     liste.querySelectorAll("[data-rejoindre]").forEach(function (b) {
@@ -827,7 +944,7 @@
     ctx.fillStyle = "#f0d48a";
     ctx.font = "italic 21px Georgia, serif";
     ctx.textAlign = "center";
-    ctx.fillText("— " + compo.poeme, W / 2, yT);
+    ctx.fillText(compo.poeme ? "— " + compo.poeme : "— Univers Syntropie", W / 2, yT);
     ctx.fillStyle = "#e8eef7";
     ctx.font = "24px Georgia, serif";
     var lignes = [];
@@ -852,7 +969,7 @@
       "<p>Paris, 2026–</p>" +
       "<p>Sculpture cybernétique évolutive</p>" +
       "<p>État de l'œuvre · " + dateEtat + "</p>" +
-      "<p>Traversée · " + dureeTxt + " · " + compo.rencontres + " poésies rencontrées · " +
+      "<p>Traversée · " + dureeTxt + " · " + compo.rencontres + " mots-clés rencontrés · " +
       compo.evenements + " rencontre(s) poème-image · " + compo.modifications + " modification(s) durable(s) de la session" +
       (compo.perte ? " · une image du commencement est devenue inaccessible" : "") + "</p>";
     document.getElementById("ecran-sortie").classList.remove("cache");

@@ -24,13 +24,11 @@ verifie("séparabilités présentes (anneaux, arcs, seuils)",
   L.SEPARATIONS.anneaux.length >= 3 && L.SEPARATIONS.arcs.length >= 4 && L.SEPARATIONS.seuils.length >= 3);
 
 /* 3. Écritures : de véritables poésies de Jackson en circulation */
-verifie("au moins 100 écritures poétiques", L.ECRITURES.length >= 100);
-verifie("133 fragments au total", L.ECRITURES.length === 133);
-const poemesAttendus = ["J'écris à toi", "Processus", "Formation", "La puissance de l'amour", "Rêve", "Que faire avec l'âme ?", "Guérison"];
-verifie("les 7 poèmes du blog alimentent l'espace",
-  poemesAttendus.every(t => L.ECRITURES.some(x => x.poeme === t)));
-verifie("chaque écriture cite son poème comme source",
-  L.ECRITURES.every(x => x.source.indexOf(x.poeme) !== -1 && x.source.indexOf("blog") !== -1));
+verifie("41 mots-clés en circulation (Mots.txt, consigne du 22 déc. 2026)", L.ECRITURES.length === 41);
+verifie("chaque écriture est une ligne unique de Mots.txt",
+  L.ECRITURES.every(x => x.texte.length > 0 && x.texte.indexOf("\n") === -1));
+verifie("chaque écriture cite sa source Mot-clé",
+  L.ECRITURES.every(x => x.source.indexOf("Mot-clé") !== -1));
 verifie("aucun titre d'œuvre ni fragment du whiteboard parmi les écritures",
   !L.ECRITURES.some(x => ["geopolitique", "resonances-morphiques", "champs-morphiques", "trame", "syntropie", "devenir-flux"].includes(x.id)));
 verifie("chaque écriture a une orbite dans tout l'espace (rayon, angle, vitesse, hauteur)",
@@ -80,7 +78,7 @@ verifie("les panneaux du labyrinthe portent une phase de vibration",
 
 /* 5. Progression : la rencontre des poésies (seuils 0 / 25 % / 55 % / 85 %) */
 verifie("seuils proportionnés au nombre d'écritures",
-  L.NIVEAUX[0].seuil === 0 && L.NIVEAUX[1].seuil === 34 && L.NIVEAUX[2].seuil === 74 && L.NIVEAUX[3].seuil === 114);
+  L.NIVEAUX[0].seuil === 0 && L.NIVEAUX[1].seuil === 11 && L.NIVEAUX[2].seuil === 23 && L.NIVEAUX[3].seuil === 35);
 const etat = L.nouvelEtat();
 verifie("niveau initial Dialogue", L.niveauPour(0) === "Dialogue");
 L.rencontrerEcriture(etat, L.ECRITURES[0].id);
@@ -89,14 +87,14 @@ L.rencontrerEcriture(etat, L.ECRITURES[0].id);
 verifie("rencontre idempotente", etat.ecrituresRencontrees.length === 1);
 L.rencontrerEcriture(etat, "id-inconnu");
 verifie("id inconnu ignoré", etat.ecrituresRencontrees.length === 1);
-L.ECRITURES.slice(1, 34).forEach(x => L.rencontrerEcriture(etat, x.id));
-verifie("34 poésies → Exploration", L.niveauPour(etat.ecrituresRencontrees.length) === "Exploration");
-L.ECRITURES.slice(34, 74).forEach(x => L.rencontrerEcriture(etat, x.id));
-verifie("74 poésies → Immersion", L.niveauPour(etat.ecrituresRencontrees.length) === "Immersion");
-L.ECRITURES.slice(74, 114).forEach(x => L.rencontrerEcriture(etat, x.id));
-verifie("114 poésies → Articulation continue", L.niveauPour(etat.ecrituresRencontrees.length) === "Articulation continue");
-L.ECRITURES.slice(114).forEach(x => L.rencontrerEcriture(etat, x.id));
-verifie("les 133 poésies sont rencontrables", etat.ecrituresRencontrees.length === 133);
+L.ECRITURES.slice(1, 11).forEach(x => L.rencontrerEcriture(etat, x.id));
+verifie("11 mots-clés → Exploration", L.niveauPour(etat.ecrituresRencontrees.length) === "Exploration");
+L.ECRITURES.slice(11, 23).forEach(x => L.rencontrerEcriture(etat, x.id));
+verifie("23 mots-clés → Immersion", L.niveauPour(etat.ecrituresRencontrees.length) === "Immersion");
+L.ECRITURES.slice(23, 35).forEach(x => L.rencontrerEcriture(etat, x.id));
+verifie("35 mots-clés → Articulation continue", L.niveauPour(etat.ecrituresRencontrees.length) === "Articulation continue");
+L.ECRITURES.slice(35).forEach(x => L.rencontrerEcriture(etat, x.id));
+verifie("les 41 mots-clés sont rencontrables", etat.ecrituresRencontrees.length === 41);
 
 /* 6. Migration de l'ancien état (écritures titres et whiteboard) */
 const ancien = { entite: e2, ecrituresRencontrees: ["trame", "geopolitique", "noise"], sallesValidees: ["godard"] };
@@ -121,8 +119,8 @@ const r2 = L.rechercher(pack.unites, "énergie morphique réseau", 2);
 verifie("recherche énergie morphique répond", r2.length > 0);
 
 /* 8. Expansion par vagues et dynamiques de vie (vague 2) */
-verifie("registre d'expansion présent, deux vagues consignées",
-  Array.isArray(L.EXPANSIONS) && L.EXPANSIONS.length === 2);
+verifie("registre d'expansion présent, trois vagues consignées",
+  Array.isArray(L.EXPANSIONS) && L.EXPANSIONS.length === 3);
 verifie("la vague 2 ajoute 40 images",
   L.EXPANSIONS[1].imagesAjoutees === 40 && L.EXPANSIONS[1].fragmentsAjoutes === 0);
 verifie("les totaux du registre suivent les données réelles",
@@ -275,22 +273,22 @@ verifie("chaque écriture porte un comportement lu dans sa structure",
   L.ECRITURES.every(e => comportements.includes(e.comportement)));
 const distComp = {};
 L.ECRITURES.forEach(e => { distComp[e.comportement] = (distComp[e.comportement] || 0) + 1; });
-verifie("les six comportements vivent dans le corpus",
-  distComp.perte >= 1 && distComp.repetitif >= 1 && distComp.bref >= 10 && distComp.long >= 1 && distComp.dense >= 5);
+verifie("le corpus des mots-clés vit en bref et en errant (39 + 2)",
+  distComp.bref === 39 && distComp.errant === 2);
 const eBref = L.ECRITURES.find(e => e.comportement === "bref");
-const eLong = L.ECRITURES.find(e => e.comportement === "long");
-verifie("le poème bref traverse plus vite que son orbite de base",
+const eLong = { vitesse: 1, comportement: "long", rayon: 20, phase: 0, texte: "entrée synthétique" };
+verifie("le texte bref traverse plus vite que son orbite de base",
   Math.abs(L.vitesseEffective(eBref, {})) > Math.abs(eBref.vitesse));
-verifie("le poème long ralentit à l'approche du lecteur",
+verifie("le texte long ralentit à l'approche du lecteur",
   Math.abs(L.vitesseEffective(eLong, { distanceVisiteur: 3 })) < Math.abs(eLong.vitesse) &&
   Math.abs(L.vitesseEffective(eLong, { distanceVisiteur: 30 })) === Math.abs(eLong.vitesse));
-verifie("la lecture stable immobilise le poème en lecture",
+verifie("la lecture stable immobilise le texte en lecture",
   L.vitesseEffective(eBref, { lecture: true }) === 0 && L.vitesseEffective(eBref, { gelDense: true }) === 0);
-const eRep = L.ECRITURES.find(e => e.comportement === "repetitif");
-verifie("le poème répétitif respire en allers et retours sur son orbite",
+const eRep = { vitesse: 1, comportement: "repetitif", rayon: 20, phase: 0, texte: "entrée synthétique" };
+verifie("le texte répétitif respire en allers et retours sur son orbite",
   L.rayonEffectif(eRep, 0) !== L.rayonEffectif(eRep, 11.75) &&
   L.rayonEffectif(eBref, 0) === eBref.rayon && L.rayonEffectif(eBref, 30) === eBref.rayon);
-const ePerte = L.ECRITURES.find(e => e.comportement === "perte");
+const ePerte = { vitesse: 1, comportement: "perte", rayon: 20, phase: 0, texte: "première ligne\nseconde ligne" };
 verifie("le poème de perte circule par sa première ligne, sa suite attend une nouvelle rencontre",
   L.texteVisibleEspace(ePerte, 0) === ePerte.texte.split("\n")[0] &&
   L.texteVisibleEspace(ePerte, 1) === ePerte.texte.split("\n")[0] &&
@@ -364,6 +362,18 @@ verifie("le panneau dans l'espace affiche le texte du poème sans son titre",
   srcUnivers.indexOf('echap("— " + e.poeme)') === -1 && srcUnivers.indexOf("ecr-texte") !== -1);
 verifie("le panneau de lecture ouvre sur le texte, sans titre de poème",
   srcUnivers.indexOf('"<h3>" + e.poeme') === -1);
+
+/* 18. Gameplay : circulation de jeu, sans cliquer
+   (instruction de Jackson, 22 décembre 2026 — le regard suit la
+   souris librement ; le déplacement est continu, touches enfoncées) */
+verifie("le regard libre porte la caméra, sans look-controls",
+  srcUnivers.indexOf("regard-libre") !== -1 && srcUnivers.indexOf("look-controls") === -1);
+verifie("le déplacement de jeu porte le rig, sans wasd-controls",
+  srcUnivers.indexOf("deplacement-jeu") !== -1 && srcUnivers.indexOf("wasd-controls") === -1);
+verifie("le regard suit la souris en mouvement, sans bouton maintenu",
+  srcUnivers.indexOf("mousemove") !== -1 && srcUnivers.indexOf("movementX") !== -1);
+verifie("la capture de la souris reste une option de jeu, jamais une obligation",
+  srcUnivers.indexOf("requestPointerLock") !== -1);
 
 console.log(`\n${ok} tests verts, ${ko} échecs`);
 process.exit(ko ? 1 : 0);
