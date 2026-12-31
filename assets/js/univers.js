@@ -206,18 +206,28 @@
         var p = this.touchesPressees;
         var cam = document.querySelector("a-camera");
         var yaw = cam ? cam.object3D.rotation.y : 0;
+        var pitch = cam ? cam.object3D.rotation.x : 0;
         var avant = ((p.KeyW || p.ArrowUp) ? 1 : 0) - ((p.KeyS || p.ArrowDown) ? 1 : 0);
         var cote = ((p.KeyD || p.ArrowRight) ? 1 : 0) - ((p.KeyA || p.ArrowLeft) ? 1 : 0);
         var haut = (p.Space ? 1 : 0) - (p.KeyC ? 1 : 0);
         var course = (p.ShiftLeft || p.ShiftRight) ? 13 : 6;
+        /* Le déplacement se remodèle à chaque instant sur la direction
+           pointée par la caméra (correction de Jackson, 31 décembre 2026) :
+           l'avant est le vecteur de visée complet, cap et inclinaison —
+           regarder vers le haut et avancer fait monter vers le point
+           regardé, regarder vers le bas fait descendre vers lui. Le côté
+           est l'axe latéral de la caméra. Les axes fixes du monde ne
+           portent plus que Espace / C, montée et descente franches. */
         var sy = Math.sin(yaw), cy = Math.cos(yaw);
-        var dx = (-sy * avant + cy * cote), dz = (-cy * avant - sy * cote);
-        var norm = Math.hypot(dx, dz);
-        if (norm > 1) { dx /= norm; dz /= norm; }
+        var sp = Math.sin(pitch), cp = Math.cos(pitch);
+        var fx = -sy * cp, fy = sp, fz = -cy * cp;
+        var dx = (fx * avant + cy * cote), dy = (fy * avant), dz = (fz * avant - sy * cote);
+        var norm = Math.hypot(dx, dy, dz);
+        if (norm > 1) { dx /= norm; dy /= norm; dz /= norm; }
         var k = 1 - Math.exp(-dt * 6);
         this.vit.x += (dx * course - this.vit.x) * k;
         this.vit.z += (dz * course - this.vit.z) * k;
-        this.vit.y += (haut * 4.5 - this.vit.y) * k;
+        this.vit.y += (dy * course + haut * 4.5 - this.vit.y) * k;
         var o = this.el.object3D;
         o.position.x += this.vit.x * dt;
         o.position.z += this.vit.z * dt;

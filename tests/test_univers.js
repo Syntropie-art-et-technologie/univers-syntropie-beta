@@ -374,6 +374,8 @@ verifie("le regard suit la souris en mouvement, sans bouton maintenu",
   srcUnivers.indexOf("mousemove") !== -1 && srcUnivers.indexOf("movementX") !== -1);
 verifie("la capture de la souris reste une option de jeu, jamais une obligation",
   srcUnivers.indexOf("requestPointerLock") !== -1);
+verifie("le déplacement se remodèle sur la direction pointée, inclinaison comprise",
+  srcUnivers.indexOf("rotation.x") !== -1 && srcUnivers.indexOf("Math.sin(pitch)") !== -1);
 
 console.log(`\n${ok} tests verts, ${ko} échecs`);
 process.exit(ko ? 1 : 0);
