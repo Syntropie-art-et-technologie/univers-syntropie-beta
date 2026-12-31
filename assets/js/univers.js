@@ -204,7 +204,7 @@
       tick: function (t, dtMs) {
         var dt = Math.min(0.05, (dtMs || 16) / 1000);
         var p = this.touchesPressees;
-        var cam = document.querySelector("a-camera");
+        var cam = document.querySelector("#camera");
         var yaw = cam ? cam.object3D.rotation.y : 0;
         var pitch = cam ? cam.object3D.rotation.x : 0;
         var avant = ((p.KeyW || p.ArrowUp) ? 1 : 0) - ((p.KeyS || p.ArrowDown) ? 1 : 0);
@@ -322,7 +322,12 @@
       html += '</a-entity></a-entity>';
     });
 
-    html += '<a-entity id="rig" position="0 0 13" deplacement-jeu><a-camera regard-libre><a-cursor color="#cfe3f5"></a-cursor></a-camera></a-entity>';
+    /* La caméra est une entité portant le seul composant camera : la
+       primitive caméra d'A-Frame attache par défaut ses propres
+       contrôles de regard et de déplacement, qui entraient en conflit
+       avec regard-libre et deplacement-jeu (vecteurs fixes, mesurés le
+       31 décembre 2026). Hauteur d'œil 1,6 m portée par la position. */
+    html += '<a-entity id="rig" position="0 0 13" deplacement-jeu><a-entity id="camera" camera position="0 1.6 0" regard-libre><a-cursor color="#cfe3f5"></a-cursor></a-entity></a-entity>';
     html += "</a-scene>";
     conteneur.innerHTML = html;
 

@@ -376,6 +376,8 @@ verifie("la capture de la souris reste une option de jeu, jamais une obligation"
   srcUnivers.indexOf("requestPointerLock") !== -1);
 verifie("le déplacement se remodèle sur la direction pointée, inclinaison comprise",
   srcUnivers.indexOf("rotation.x") !== -1 && srcUnivers.indexOf("Math.sin(pitch)") !== -1);
+verifie("la caméra échappe aux contrôles par défaut d'A-Frame (primitive a-camera proscrite)",
+  srcUnivers.indexOf("<a-camera") === -1 && srcUnivers.indexOf('id="camera" camera') !== -1);
 
 console.log(`\n${ok} tests verts, ${ko} échecs`);
 process.exit(ko ? 1 : 0);
